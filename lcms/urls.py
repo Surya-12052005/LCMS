@@ -17,6 +17,13 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+# ---------------------------------------------------------------------------
+# Admin branding
+# ---------------------------------------------------------------------------
+admin.site.site_header  = 'Legal Case Management System'
+admin.site.site_title   = 'LCMS'
+admin.site.index_title  = 'Dashboard'
+
 urlpatterns = [
     path('admin/', admin.site.urls),
 ]
