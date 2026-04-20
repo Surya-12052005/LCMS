@@ -1,3 +1,423 @@
 from django.db import models
 
-# Create your models here.
+
+# ---------------------------------------------------------------------------
+# 1. CLIENT
+# ---------------------------------------------------------------------------
+
+class Client(models.Model):
+    name = models.CharField(max_length=200, db_index=True)
+    phone = models.CharField(
+        max_length=10,
+        blank=True,
+        db_index=True,
+    )
+    email = models.EmailField(
+        blank=True,
+        db_index=True
+    )
+    address = models.TextField(blank=True)
+    referred_person = models.CharField(
+                        max_length=200, 
+                        blank=True, 
+                        null=True, 
+                        verbose_name="Referred Person"
+                      )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['name']
+        verbose_name = 'Client'
+        verbose_name_plural = 'Clients'
+
+        indexes = [
+            models.Index(fields=['name']),
+            models.Index(fields=['phone']),
+            models.Index(fields=['email']),
+        ]
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=['phone', 'email'],
+                name='unique_client_contact',
+                condition=~models.Q(phone='') & ~models.Q(email='')
+            )
+        ]
+
+    def __str__(self):
+        return self.name
+    
+# ---------------------------------------------------------------------------
+# 2. COURT
+# ---------------------------------------------------------------------------
+
+class Court(models.Model):
+    name = models.CharField(max_length=200)
+
+    class Meta:
+        ordering = ['name']
+        verbose_name        = 'Court'
+        verbose_name_plural = 'Courts'
+
+    def __str__(self):
+        return f"{self.name}"
+
+# ---------------------------------------------------------------------------
+# 3. ADVOCATE
+# ---------------------------------------------------------------------------
+
+class Advocate(models.Model):
+    name = models.CharField(max_length=200, db_index=True)
+    phone = models.CharField(
+        max_length=10,
+        blank=True,
+        db_index=True,
+    )
+    email = models.EmailField(
+        blank=True,
+        db_index=True
+    )
+    address = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['name']
+        verbose_name = 'Advocate'
+        verbose_name_plural = 'Advocates'
+
+        indexes = [
+            models.Index(fields=['name']),
+            models.Index(fields=['phone']),
+            models.Index(fields=['email']),
+        ]
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=['phone', 'email'],
+                name='unique_advocate_contact',
+                condition=~models.Q(phone='') & ~models.Q(email='')
+            )
+        ]
+
+    def __str__(self):
+        return self.name
+
+# ---------------------------------------------------------------------------
+# 4. CASE TYPE
+# ---------------------------------------------------------------------------
+
+class CaseType(models.Model):
+    name = models.CharField(max_length=200, unique=True)
+
+    class Meta:
+        ordering = ['name']
+        verbose_name = 'Case Type'
+        verbose_name_plural = 'Case Types'
+
+    def __str__(self):
+        return self.name
+
+# ---------------------------------------------------------------------------
+# 5. CLIENT SIDE
+# ---------------------------------------------------------------------------
+
+class ClientSide(models.Model):
+    name = models.CharField(max_length=200, unique=True)
+
+    class Meta:
+        ordering = ['name']
+        verbose_name = 'Client Side'
+        verbose_name_plural = 'Client Sides'
+
+    def __str__(self):
+        return self.name
+
+# ---------------------------------------------------------------------------
+# 6. POLICE STATION
+# ---------------------------------------------------------------------------
+
+class PoliceStation(models.Model):
+    name = models.CharField(max_length=200, unique=True)
+
+    class Meta:
+        ordering = ['name']
+        verbose_name = 'Police Station'
+        verbose_name_plural = 'Police Stations'
+
+    def __str__(self):
+        return self.name
+
+# ---------------------------------------------------------------------------
+# 7. CASE
+# ---------------------------------------------------------------------------
+
+class Case(models.Model):
+    STATUS_CHOICES = [
+        ('active',    'Active'),
+        ('decided',   'Decided'),
+        ('abandoned', 'Abandoned'),
+    ]
+
+    BILLING_TYPE_CHOICES = [
+        ('fixed',       'Fixed Fee'),
+        ('per_hearing', 'Per Hearing'),
+        ('mixed', 'Mixed'),
+    ]
+
+    # ---- core ----
+    client          = models.ForeignKey(
+                          Client,
+                          on_delete=models.PROTECT,
+                          related_name='cases'
+                      )
+    court           = models.ForeignKey(
+                          Court,
+                          on_delete=models.PROTECT,
+                          related_name='cases'
+                      )
+    advocate        = models.ForeignKey(
+                          Advocate,
+                          on_delete=models.PROTECT, 
+                          related_name='cases'
+                      )
+    cnr_number      = models.CharField(
+                          max_length=20,
+                          blank=True, null=True,
+                          unique=True,
+                          verbose_name="CNR number"
+                      )
+    case_number      = models.CharField(
+                          max_length=20,
+                          unique=True,
+                      )
+    file_name        = models.CharField(
+                          max_length=100,
+                          blank=True, null=True,
+                          unique=True,
+                      )
+    case_type       = models.ForeignKey(CaseType, on_delete=models.PROTECT)
+    client_side     = models.ForeignKey(ClientSide, on_delete=models.PROTECT)
+    filing_date     = models.DateField(blank=True, null=True)
+    status          = models.CharField(
+                          max_length=15,
+                          choices=STATUS_CHOICES,
+                          default='active'
+                      )
+    under_section   = models.CharField(
+                          max_length=500,
+                          blank=True,
+                      )
+    police_station   = models.ForeignKey(
+                          PoliceStation,
+                          on_delete=models.PROTECT,
+                          blank=True,
+                          null=True
+                          )
+    fir_number       = models.CharField(
+                          max_length=20,
+                          blank=True, null=True,
+                          unique=True,
+                          verbose_name="FIR number"
+                      )
+    notes       = models.TextField(blank=True)
+
+    # ---- opposing side (flat) ----
+    opposing_party_name     = models.CharField(max_length=200, blank=True)
+    opposing_counsel_name   = models.CharField(max_length=200, blank=True)
+    opposing_counsel_phone  = models.CharField(max_length=15,  blank=True)
+
+    # ---- billing configuration (flat) ----
+    billing_type        = models.CharField(
+                              max_length=20,
+                              choices=BILLING_TYPE_CHOICES,
+                              default='fixed'
+                          )
+    fixed_amount        = models.DecimalField(
+                              max_digits=10, decimal_places=2, default=0,
+                              help_text="Total fixed fee agreed for the case"
+                          )
+    per_hearing_amount  = models.DecimalField(
+                              max_digits=10, decimal_places=2, default=0,
+                              help_text="Fee charged per hearing appearance"
+                          )
+    created_at  = models.DateTimeField(auto_now_add=True)
+    updated_at  = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name        = 'Case'
+        verbose_name_plural = 'Cases'
+
+    def __str__(self):
+        return f"{self.case_number}"
+
+    # ---- helper properties ----
+    @property
+    def total_billed(self):
+        """Sum of all payments received for this case."""
+        return self.payments.aggregate(
+            total=models.Sum('amount')
+        )['total'] or 0
+
+    @property
+    def total_expenses(self):
+        """Sum of all expenses recorded for this case."""
+        return self.expenses.aggregate(
+            total=models.Sum('amount')
+        )['total'] or 0
+
+    @property
+    def next_hearing(self):
+        """Returns the nearest upcoming hearing date, if any."""
+        from django.utils import timezone
+        return self.hearings.filter(
+            hearing_date__gte=timezone.now().date()
+        ).order_by('hearing_date').first()
+
+# ---------------------------------------------------------------------------
+# 8. HEARING
+# ---------------------------------------------------------------------------
+
+class Hearing(models.Model):
+    PURPOSE_CHOICES = [
+        ('arguments',  'Arguments'),
+        ('evidence',   'Evidence / Examination'),
+        ('framing',    'Framing of Issues'),
+        ('order',      'Order'),
+        ('judgment',   'Judgment'),
+        ('filing',     'Filing / Presentation'),
+        ('admission',  'Admission'),
+        ('misc',       'Miscellaneous'),
+    ]
+
+    ATTENDANCE_CHOICES = [
+        ('present',    'Present'),
+        ('absent',     'Absent'),
+        ('adj_court',  'Adjourned by Court'),
+        ('adj_party',  'Adjourned on Request'),
+    ]
+
+    case         = models.ForeignKey(
+                       Case,
+                       on_delete=models.PROTECT,
+                       related_name='hearings'
+                   )
+    hearing_date = models.DateField()
+    purpose      = models.CharField(max_length=20, choices=PURPOSE_CHOICES, default='misc')
+    next_date    = models.DateField(blank=True, null=True)
+    next_purpose = models.CharField(max_length=100, blank=True)
+    attendance   = models.CharField(
+                       max_length=15,
+                       choices=ATTENDANCE_CHOICES,
+                       default='present'
+                   )
+    created_at   = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-hearing_date']
+        verbose_name        = 'Hearing'
+        verbose_name_plural = 'Hearings'
+
+    def __str__(self):
+        return f"{self.case.case_number} — {self.hearing_date} ({self.get_purpose_display()})"
+
+# ---------------------------------------------------------------------------
+# 9. PAYMENT
+# ---------------------------------------------------------------------------
+
+class Payment(models.Model):
+    PAYMENT_MODE_CHOICES = [
+        ('cash',    'Cash'),
+        ('upi',     'UPI'),
+        ('bank',    'Bank Transfer / NEFT / RTGS'),
+        ('cheque',  'Cheque'),
+        ('other',   'Other'),
+    ]
+
+    case             = models.ForeignKey(
+                           Case,
+                           on_delete=models.PROTECT,
+                           related_name='payments'
+                       )
+    hearing          = models.ForeignKey(
+                           Hearing,
+                           on_delete=models.SET_NULL,
+                           blank=True, null=True,
+                           related_name='payments',
+                           help_text="Link to a hearing for per-hearing billing; leave blank for fixed fee"
+                       )
+    payment_date     = models.DateField()
+    amount           = models.DecimalField(max_digits=10, decimal_places=2)
+    payment_mode     = models.CharField(
+                           max_length=10,
+                           choices=PAYMENT_MODE_CHOICES,
+                           default='cash'
+                       )
+    reference_number = models.CharField(
+                           max_length=100,
+                           blank=True,
+                           help_text="UTR number, cheque number, UPI ref etc."
+                       )
+    notes            = models.TextField(blank=True)
+    created_at       = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-payment_date']
+        verbose_name        = 'Payment'
+        verbose_name_plural = 'Payments'
+
+    def __str__(self):
+        return f"₹{self.amount} — {self.case.case_number} ({self.payment_date})"
+
+
+# ---------------------------------------------------------------------------
+# 10. EXPENSE TYPE
+# ---------------------------------------------------------------------------
+
+class ExpenseType(models.Model):
+    name = models.CharField(max_length=200, unique=True)
+
+    class Meta:
+        ordering = ['name']
+        verbose_name = 'Expense Type'
+        verbose_name_plural = 'Expense Types'
+
+    def __str__(self):
+        return self.name
+
+# ---------------------------------------------------------------------------
+# 10. EXPENSE
+# ---------------------------------------------------------------------------
+
+class Expense(models.Model):
+    case = models.ForeignKey(
+        'Case',  # Use string reference if Case is defined later or in another app
+        on_delete=models.PROTECT,
+        related_name='expenses'
+    )
+    expense_type = models.ForeignKey(
+        ExpenseType,
+        on_delete=models.PROTECT,
+        related_name='expenses'
+    )
+    amount = models.DecimalField(max_digits=10, decimal_places=2)
+    expense_date = models.DateField()
+    description = models.CharField(
+        max_length=300,
+        blank=True
+    )
+    is_reimbursable = models.BooleanField(
+        default=True,
+        help_text="Will this expense be charged back to the client?"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-expense_date', '-created_at']
+        verbose_name = 'Expense'
+        verbose_name_plural = 'Expenses'
+
+    def __str__(self):
+        return f"₹{self.amount} [{self.expense_type.name}] — {self.case.case_number} ({self.expense_date})"
