@@ -58,6 +58,18 @@ Before you begin, ensure you have the following installed:
    python manage.py createsuperuser
    ```
 
+6. **Populate the database with sample data (optional):**
+
+   ```bash
+   python manage.py seed_data
+   ```
+
+   Generate sample data for local development and testing. For additional options and customization:
+   
+   ```bash
+   python manage.py seed_data --help
+   ```
+
 ## Running the App
 Start the development server:
 ```bash
