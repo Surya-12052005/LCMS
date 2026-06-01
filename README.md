@@ -6,22 +6,24 @@ A web-based Legal Case Management System built using Django for managing legal c
 - [Local Setup](#local-setup)
 - [Running the App](#running-the-app)
 - [Project Structure](#project-structure)
-<!-- - [Running Tests](#running-tests) -->
-<!-- - [Features](#features) -->
 <!-- - [Environment Variables](#environment-variables) -->
-
-<!-- ## Features
-- User authentication and profiles.
-- RESTful API endpoints for [Insert Feature].
-- Automated background tasks with Celery (if applicable).
-- Responsive frontend using [Insert Framework]. -->
+<!-- - [Running Tests](#running-tests) -->
 
 ## Prerequisites
 Before you begin, ensure you have the following installed:
-- Python 3.12+
-- pip
-- venv
-<!-- - [Database Name] (e.g., PostgreSQL, MySQL) -->
+
+- Python
+- uv - An extremely fast Python package and project manager, written in Rust.
+
+Install uv:
+
+```bash
+# macOS/Linux
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Windows (PowerShell)
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
 
 ## Local Setup
 
@@ -31,49 +33,37 @@ Before you begin, ensure you have the following installed:
    cd lcms
    ```
 
-2. **Create and activate a virtual environment:**
+2. **Install dependencies:**
    ```bash
-   # Windows
-   python -m venv .venv
-   .\.venv\Scripts\activate
-
-   # macOS/Linux
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-3. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
+   uv sync
    ```
 
 4. **Apply migrations:**
    ```bash
-   python manage.py makemigrations
-   python manage.py migrate
+   uv run manage.py migrate
    ```
 
 5. **Create a superuser (for admin access):**
    ```bash
-   python manage.py createsuperuser
+   uv run manage.py createsuperuser
    ```
 
 6. **Populate the database with sample data (optional):**
 
    ```bash
-   python manage.py seed_data
+   uv run manage.py seed_data
    ```
 
    Generate sample data for local development and testing. For additional options and customization:
    
    ```bash
-   python manage.py seed_data --help
+   uv run manage.py seed_data --help
    ```
 
 ## Running the App
 Start the development server:
 ```bash
-python manage.py runserver
+uv run manage.py runserver
 ```
 The app will be available at `http://127.0.0.1:8000/`
 
@@ -88,7 +78,7 @@ DATABASE_URL=postgres://user:password@localhost:5432/dbname
 ## Running Tests
 To run the automated tests for this system, use:
 ```bash
-python manage.py test
+uv run manage.py test
 ``` -->
 
 ## Project Structure
