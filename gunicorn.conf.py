@@ -18,7 +18,7 @@ env = environ.Env()
 # port using the IPv4 interface (`0.0.0.0`). We configure the binding manually to make it bind
 # to the IPv6 interface (`::`) instead, so that the app works in IPv6-only environments too.
 # (IPv4 connections will still work so long as `IPV6_V6ONLY` hasn't been enabled.)
-bind = [f"[::]:{env.int('PORT', default=5006)}"]
+bind = [f'[::]:{env.int("PORT", default=5006)}']
 
 # The default `sync` worker is more suited to CPU/network-bandwidth bound workloads, so we
 # instead use the thread based worker type for improved support of blocking I/O workloads:
@@ -31,12 +31,12 @@ bind = [f"[::]:{env.int('PORT', default=5006)}"]
 # Note: When changing the number of dynos/workers/threads you will want to make sure you
 # do not exceed the maximum number of connections to external services such as DBs:
 # https://devcenter.heroku.com/articles/python-concurrency-and-database-connections
-worker_class = "gthread"
+worker_class = 'gthread'
 
 # gunicorn will start this many worker processes. The Python buildpack automatically sets a
 # default for WEB_CONCURRENCY at dyno boot, based on the number of CPUs and available RAM:
 # https://devcenter.heroku.com/articles/python-concurrency
-workers = env.int("WEB_CONCURRENCY", default=1)
+workers = env.int('WEB_CONCURRENCY', default=1)
 
 # Each `gthread` worker process will use a pool of this many threads.
 threads = 5
@@ -59,14 +59,14 @@ graceful_timeout = 20
 keepalive = 95
 
 # Enable logging of incoming requests to stdout.
-accesslog = "-"
+accesslog = '-'
 
 # Adjust which fields are included in the access log, and make it use the Heroku logfmt
 # style. The `X-Request-Id` and `X-Forwarded-For` headers are set by the Heroku Router:
 # https://devcenter.heroku.com/articles/http-routing#heroku-headers
 access_log_format = 'gunicorn method=%(m)s path="%(U)s" status=%(s)s duration=%(M)sms request_id=%({x-request-id}i)s fwd="%({x-forwarded-for}i)s" user_agent="%(a)s"'
 
-if env.bool("DEBUG", default=True):
+if env.bool('DEBUG', default=True):
     # Automatically restart gunicorn when the app source changes in development.
     reload = True
 else:
@@ -85,4 +85,4 @@ else:
     # (https://devcenter.heroku.com/articles/http-routing#heroku-headers) so that HTTPS requests
     # are correctly marked as secure. This allows the WSGI app (in our case, Django) to distinguish
     # between HTTP and HTTPS requests for features like HTTP->HTTPS URL redirection.
-    forwarded_allow_ips = "*"
+    forwarded_allow_ips = '*'

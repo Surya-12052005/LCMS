@@ -1,5 +1,5 @@
-from datetime import timedelta
 import random
+from datetime import timedelta
 
 from django.core.management.base import BaseCommand
 from django.utils import timezone
@@ -19,42 +19,40 @@ from core.models import (
     PoliceStation,
 )
 
-fake = Faker("en_IN")
+fake = Faker('en_IN')
+
 
 def indian_mobile():
-    prefix = random.choices(
-        ["9", "8", "7", "6"],
-        weights=[40, 30, 20, 10]
-    )[0]
+    prefix = random.choices(['9', '8', '7', '6'], weights=[40, 30, 20, 10])[0]
 
-    return prefix + fake.unique.numerify("#########")
+    return prefix + fake.unique.numerify('#########')
 
 
 class Command(BaseCommand):
-    help = "Generate realistic dummy data for LCMS"
+    help = 'Generate realistic dummy data for LCMS'
 
     def add_arguments(self, parser):
         parser.add_argument(
-            "--clients",
+            '--clients',
             type=int,
             default=50,
         )
 
         parser.add_argument(
-            "--cases",
+            '--cases',
             type=int,
             default=100,
         )
 
         parser.add_argument(
-            "--flush",
-            action="store_true",
-            help="Delete existing data before seeding",
+            '--flush',
+            action='store_true',
+            help='Delete existing data before seeding',
         )
 
     def handle(self, *args, **options):
-        if options["flush"]:
-            self.stdout.write("Deleting existing data...")
+        if options['flush']:
+            self.stdout.write('Deleting existing data...')
 
             Payment.objects.all().delete()
             Expense.objects.all().delete()
@@ -63,10 +61,10 @@ class Command(BaseCommand):
             Client.objects.all().delete()
             Advocate.objects.all().delete()
 
-        clients_count = options["clients"]
-        cases_count = options["cases"]
+        clients_count = options['clients']
+        cases_count = options['cases']
 
-        self.stdout.write(self.style.SUCCESS("Creating master data..."))
+        self.stdout.write(self.style.SUCCESS('Creating master data...'))
 
         courts = self.create_courts()
         case_types = self.create_case_types()
@@ -77,7 +75,7 @@ class Command(BaseCommand):
         advocates = self.create_advocates()
         clients = self.create_clients(clients_count)
 
-        self.stdout.write(self.style.SUCCESS("Creating cases..."))
+        self.stdout.write(self.style.SUCCESS('Creating cases...'))
 
         for i in range(1, cases_count + 1):
             case = self.create_case(
@@ -96,7 +94,7 @@ class Command(BaseCommand):
 
         self.stdout.write(
             self.style.SUCCESS(
-                f"Successfully created {clients_count} clients and {cases_count} cases."
+                f'Successfully created {clients_count} clients and {cases_count} cases.'
             )
         )
 
@@ -106,11 +104,11 @@ class Command(BaseCommand):
 
     def create_courts(self):
         data = [
-            "District Court Gautam Buddha Nagar",
-            "Family Court Noida",
-            "Civil Court Greater Noida",
-            "Allahabad High Court",
-            "District Court Ghaziabad",
+            'District Court Gautam Buddha Nagar',
+            'Family Court Noida',
+            'Civil Court Greater Noida',
+            'Allahabad High Court',
+            'District Court Ghaziabad',
         ]
 
         objs = []
@@ -122,15 +120,15 @@ class Command(BaseCommand):
 
     def create_case_types(self):
         data = [
-            "Civil Suit",
-            "Criminal Case",
-            "Bail Application",
-            "Consumer Complaint",
-            "Property Dispute",
-            "Cheque Bounce",
-            "Divorce Petition",
-            "Motor Accident Claim",
-            "Writ Petition",
+            'Civil Suit',
+            'Criminal Case',
+            'Bail Application',
+            'Consumer Complaint',
+            'Property Dispute',
+            'Cheque Bounce',
+            'Divorce Petition',
+            'Motor Accident Claim',
+            'Writ Petition',
         ]
 
         objs = []
@@ -142,12 +140,12 @@ class Command(BaseCommand):
 
     def create_client_sides(self):
         data = [
-            "Plaintiff",
-            "Defendant",
-            "Petitioner",
-            "Respondent",
-            "Complainant",
-            "Accused",
+            'Plaintiff',
+            'Defendant',
+            'Petitioner',
+            'Respondent',
+            'Complainant',
+            'Accused',
         ]
 
         objs = []
@@ -159,12 +157,12 @@ class Command(BaseCommand):
 
     def create_police_stations(self):
         data = [
-            "Sector 20 Noida",
-            "Sector 39 Noida",
-            "Knowledge Park",
-            "Beta 2 Greater Noida",
-            "Surajpur",
-            "Bisrakh",
+            'Sector 20 Noida',
+            'Sector 39 Noida',
+            'Knowledge Park',
+            'Beta 2 Greater Noida',
+            'Surajpur',
+            'Bisrakh',
         ]
 
         objs = []
@@ -176,12 +174,12 @@ class Command(BaseCommand):
 
     def create_expense_types(self):
         data = [
-            "Court Fee",
-            "Travel",
-            "Photocopy",
-            "Documentation",
-            "Stamp Paper",
-            "Filing Charges",
+            'Court Fee',
+            'Travel',
+            'Photocopy',
+            'Documentation',
+            'Stamp Paper',
+            'Filing Charges',
         ]
 
         objs = []
@@ -204,7 +202,7 @@ class Command(BaseCommand):
         for _ in range(10):
             advocates.append(
                 Advocate.objects.create(
-                    name=f"Adv. {fake.name()}",
+                    name=f'Adv. {fake.name()}',
                     phone=indian_mobile(),
                     email=fake.unique.email(),
                     address=fake.address(),
@@ -229,8 +227,8 @@ class Command(BaseCommand):
                     address=fake.address(),
                     referred_person=random.choice(
                         [
-                            "",
-                            "",
+                            '',
+                            '',
                             fake.name(),
                         ]
                     ),
@@ -254,49 +252,43 @@ class Command(BaseCommand):
         police_stations,
     ):
         filing_date = fake.date_between(
-            start_date="-3y",
-            end_date="today",
+            start_date='-3y',
+            end_date='today',
         )
 
         case_type = random.choice(case_types)
 
         sections = {
-            "Cheque Bounce": "NI Act 138",
-            "Criminal Case": "IPC 420",
-            "Divorce Petition": "HMA 13",
-            "Property Dispute": "Transfer of Property Act",
-            "Consumer Complaint": "Consumer Protection Act",
+            'Cheque Bounce': 'NI Act 138',
+            'Criminal Case': 'IPC 420',
+            'Divorce Petition': 'HMA 13',
+            'Property Dispute': 'Transfer of Property Act',
+            'Consumer Complaint': 'Consumer Protection Act',
         }
 
         year = timezone.now().year
 
-        case_number = f"CASE-{year}-{index:06d}"
+        case_number = f'CASE-{year}-{index:06d}'
 
-        cnr_number = (
-            f"UPGB"
-            f"{fake.unique.random_number(digits=12)}"
-        )
+        cnr_number = f'UPGB{fake.unique.random_number(digits=12)}'
 
-        file_name = f"FILE-{year}-{index:06d}"
+        file_name = f'FILE-{year}-{index:06d}'
 
         fir_number = None
 
         if random.random() < 0.70:
-            fir_number = (
-                f"FIR-{year}-"
-                f"{fake.unique.random_number(digits=8)}"
-            )
+            fir_number = f'FIR-{year}-{fake.unique.random_number(digits=8)}'
 
         billing_type = random.choice(
             [
-                "fixed",
-                "per_hearing",
-                "mixed",
+                'fixed',
+                'per_hearing',
+                'mixed',
             ]
         )
 
         status = random.choices(
-            ["active", "decided", "abandoned"],
+            ['active', 'decided', 'abandoned'],
             weights=[70, 20, 10],
         )[0]
 
@@ -307,28 +299,18 @@ class Command(BaseCommand):
             case_type=case_type,
             client_side=random.choice(client_sides),
             police_station=random.choice(police_stations),
-
             filing_date=filing_date,
             status=status,
-
             case_number=case_number,
             cnr_number=cnr_number,
             file_name=file_name,
             fir_number=fir_number,
-
-            under_section=sections.get(
-                case_type.name,
-                ""
-            ),
-
+            under_section=sections.get(case_type.name, ''),
             opposing_party_name=fake.name(),
-            opposing_counsel_name=f"Adv. {fake.name()}",
+            opposing_counsel_name=f'Adv. {fake.name()}',
             opposing_counsel_phone=indian_mobile(),
-
             notes=fake.paragraph(),
-
             billing_type=billing_type,
-
             fixed_amount=random.choice(
                 [
                     25000,
@@ -337,7 +319,6 @@ class Command(BaseCommand):
                     100000,
                 ]
             ),
-
             per_hearing_amount=random.choice(
                 [
                     1000,
@@ -360,27 +341,21 @@ class Command(BaseCommand):
         current_date = case.filing_date
 
         purpose_flow = [
-            "filing",
-            "admission",
-            "framing",
-            "evidence",
-            "arguments",
-            "order",
-            "judgment",
+            'filing',
+            'admission',
+            'framing',
+            'evidence',
+            'arguments',
+            'order',
+            'judgment',
         ]
 
         for i in range(hearing_count):
-            current_date += timedelta(
-                days=random.randint(20, 60)
-            )
+            current_date += timedelta(days=random.randint(20, 60))
 
-            next_date = current_date + timedelta(
-                days=random.randint(15, 45)
-            )
+            next_date = current_date + timedelta(days=random.randint(15, 45))
 
-            purpose = purpose_flow[
-                min(i, len(purpose_flow) - 1)
-            ]
+            purpose = purpose_flow[min(i, len(purpose_flow) - 1)]
 
             hearing = Hearing.objects.create(
                 case=case,
@@ -389,19 +364,19 @@ class Command(BaseCommand):
                 next_date=next_date,
                 next_purpose=random.choice(
                     [
-                        "Evidence",
-                        "Arguments",
-                        "Order",
-                        "Judgment",
+                        'Evidence',
+                        'Arguments',
+                        'Order',
+                        'Judgment',
                     ]
                 ),
                 attendance=random.choice(
                     [
-                        "present",
-                        "present",
-                        "present",
-                        "adj_court",
-                        "adj_party",
+                        'present',
+                        'present',
+                        'present',
+                        'adj_court',
+                        'adj_party',
                     ]
                 ),
             )
@@ -420,10 +395,7 @@ class Command(BaseCommand):
         for _ in range(payment_count):
             linked_hearing = None
 
-            if (
-                case.billing_type == "per_hearing"
-                and hearings
-            ):
+            if case.billing_type == 'per_hearing' and hearings:
                 linked_hearing = random.choice(hearings)
 
             Payment.objects.create(
@@ -431,7 +403,7 @@ class Command(BaseCommand):
                 hearing=linked_hearing,
                 payment_date=fake.date_between(
                     start_date=case.filing_date,
-                    end_date="today",
+                    end_date='today',
                 ),
                 amount=random.choice(
                     [
@@ -444,10 +416,10 @@ class Command(BaseCommand):
                 ),
                 payment_mode=random.choice(
                     [
-                        "cash",
-                        "upi",
-                        "bank",
-                        "cheque",
+                        'cash',
+                        'upi',
+                        'bank',
+                        'cheque',
                     ]
                 ),
                 reference_number=str(
@@ -476,10 +448,8 @@ class Command(BaseCommand):
                 ),
                 expense_date=fake.date_between(
                     start_date=case.filing_date,
-                    end_date="today",
+                    end_date='today',
                 ),
                 description=fake.sentence(),
-                is_reimbursable=random.choice(
-                    [True, True, True, False]
-                ),
+                is_reimbursable=random.choice([True, True, True, False]),
             )
