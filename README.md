@@ -81,6 +81,14 @@ To run the automated tests for this system, use:
 uv run manage.py test
 ``` -->
 
+## Running Linting & Formatting
+Run the following commands from the project root:
+```bash
+uv run ruff check        # Lint all files in the current directory.
+uv run ruff check --fix  # Lint all files in the current directory and fix any fixable errors.
+uv run ruff format       # Format all files in the current directory.
+```
+
 ## Project Structure
 
 ```text
