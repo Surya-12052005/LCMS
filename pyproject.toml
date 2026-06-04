@@ -13,4 +13,5 @@ dependencies = [
 [dependency-groups]
 dev = [
     "faker>=40.19.1",
+    "ruff>=0.15.15",
 ]
