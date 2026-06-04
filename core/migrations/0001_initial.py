@@ -5,17 +5,23 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
             name='CaseType',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID',
+                    ),
+                ),
                 ('name', models.CharField(max_length=200, unique=True)),
             ],
             options={
@@ -27,7 +33,15 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='ClientSide',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID',
+                    ),
+                ),
                 ('name', models.CharField(max_length=200, unique=True)),
             ],
             options={
@@ -39,7 +53,15 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='Court',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID',
+                    ),
+                ),
                 ('name', models.CharField(max_length=200)),
             ],
             options={
@@ -51,7 +73,15 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='ExpenseType',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID',
+                    ),
+                ),
                 ('name', models.CharField(max_length=200, unique=True)),
             ],
             options={
@@ -63,7 +93,15 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='PoliceStation',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID',
+                    ),
+                ),
                 ('name', models.CharField(max_length=200, unique=True)),
             ],
             options={
@@ -75,7 +113,15 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='Advocate',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID',
+                    ),
+                ),
                 ('name', models.CharField(db_index=True, max_length=200)),
                 ('phone', models.CharField(blank=True, db_index=True, max_length=10)),
                 ('email', models.EmailField(blank=True, db_index=True, max_length=254)),
@@ -87,19 +133,48 @@ class Migration(migrations.Migration):
                 'verbose_name': 'Advocate',
                 'verbose_name_plural': 'Advocates',
                 'ordering': ['name'],
-                'indexes': [models.Index(fields=['name'], name='core_advoca_name_7204ac_idx'), models.Index(fields=['phone'], name='core_advoca_phone_8a5830_idx'), models.Index(fields=['email'], name='core_advoca_email_ceb12b_idx')],
-                'constraints': [models.UniqueConstraint(condition=models.Q(models.Q(('phone', ''), _negated=True), models.Q(('email', ''), _negated=True)), fields=('phone', 'email'), name='unique_advocate_contact')],
+                'indexes': [
+                    models.Index(fields=['name'], name='core_advoca_name_7204ac_idx'),
+                    models.Index(fields=['phone'], name='core_advoca_phone_8a5830_idx'),
+                    models.Index(fields=['email'], name='core_advoca_email_ceb12b_idx'),
+                ],
+                'constraints': [
+                    models.UniqueConstraint(
+                        condition=models.Q(
+                            models.Q(('phone', ''), _negated=True),
+                            models.Q(('email', ''), _negated=True),
+                        ),
+                        fields=('phone', 'email'),
+                        name='unique_advocate_contact',
+                    )
+                ],
             },
         ),
         migrations.CreateModel(
             name='Client',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID',
+                    ),
+                ),
                 ('name', models.CharField(db_index=True, max_length=200)),
                 ('phone', models.CharField(blank=True, db_index=True, max_length=10)),
                 ('email', models.EmailField(blank=True, db_index=True, max_length=254)),
                 ('address', models.TextField(blank=True)),
-                ('referred_person', models.CharField(blank=True, max_length=200, null=True, verbose_name='Referred Person')),
+                (
+                    'referred_person',
+                    models.CharField(
+                        blank=True,
+                        max_length=200,
+                        null=True,
+                        verbose_name='Referred Person',
+                    ),
+                ),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
                 ('updated_at', models.DateTimeField(auto_now=True)),
             ],
@@ -107,36 +182,158 @@ class Migration(migrations.Migration):
                 'verbose_name': 'Client',
                 'verbose_name_plural': 'Clients',
                 'ordering': ['name'],
-                'indexes': [models.Index(fields=['name'], name='core_client_name_76d9ae_idx'), models.Index(fields=['phone'], name='core_client_phone_e857f7_idx'), models.Index(fields=['email'], name='core_client_email_9bd669_idx')],
-                'constraints': [models.UniqueConstraint(condition=models.Q(models.Q(('phone', ''), _negated=True), models.Q(('email', ''), _negated=True)), fields=('phone', 'email'), name='unique_client_contact')],
+                'indexes': [
+                    models.Index(fields=['name'], name='core_client_name_76d9ae_idx'),
+                    models.Index(fields=['phone'], name='core_client_phone_e857f7_idx'),
+                    models.Index(fields=['email'], name='core_client_email_9bd669_idx'),
+                ],
+                'constraints': [
+                    models.UniqueConstraint(
+                        condition=models.Q(
+                            models.Q(('phone', ''), _negated=True),
+                            models.Q(('email', ''), _negated=True),
+                        ),
+                        fields=('phone', 'email'),
+                        name='unique_client_contact',
+                    )
+                ],
             },
         ),
         migrations.CreateModel(
             name='Case',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('cnr_number', models.CharField(blank=True, max_length=20, null=True, unique=True, verbose_name='CNR number')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID',
+                    ),
+                ),
+                (
+                    'cnr_number',
+                    models.CharField(
+                        blank=True,
+                        max_length=20,
+                        null=True,
+                        unique=True,
+                        verbose_name='CNR number',
+                    ),
+                ),
                 ('case_number', models.CharField(max_length=20, unique=True)),
-                ('file_name', models.CharField(blank=True, max_length=100, null=True, unique=True)),
+                (
+                    'file_name',
+                    models.CharField(
+                        blank=True, max_length=100, null=True, unique=True
+                    ),
+                ),
                 ('filing_date', models.DateField(blank=True, null=True)),
-                ('status', models.CharField(choices=[('active', 'Active'), ('decided', 'Decided'), ('abandoned', 'Abandoned')], default='active', max_length=15)),
+                (
+                    'status',
+                    models.CharField(
+                        choices=[
+                            ('active', 'Active'),
+                            ('decided', 'Decided'),
+                            ('abandoned', 'Abandoned'),
+                        ],
+                        default='active',
+                        max_length=15,
+                    ),
+                ),
                 ('under_section', models.CharField(blank=True, max_length=500)),
-                ('fir_number', models.CharField(blank=True, max_length=20, null=True, unique=True, verbose_name='FIR number')),
+                (
+                    'fir_number',
+                    models.CharField(
+                        blank=True,
+                        max_length=20,
+                        null=True,
+                        unique=True,
+                        verbose_name='FIR number',
+                    ),
+                ),
                 ('notes', models.TextField(blank=True)),
                 ('opposing_party_name', models.CharField(blank=True, max_length=200)),
                 ('opposing_counsel_name', models.CharField(blank=True, max_length=200)),
                 ('opposing_counsel_phone', models.CharField(blank=True, max_length=15)),
-                ('billing_type', models.CharField(choices=[('fixed', 'Fixed Fee'), ('per_hearing', 'Per Hearing'), ('mixed', 'Mixed')], default='fixed', max_length=20)),
-                ('fixed_amount', models.DecimalField(decimal_places=2, default=0, help_text='Total fixed fee agreed for the case', max_digits=10)),
-                ('per_hearing_amount', models.DecimalField(decimal_places=2, default=0, help_text='Fee charged per hearing appearance', max_digits=10)),
+                (
+                    'billing_type',
+                    models.CharField(
+                        choices=[
+                            ('fixed', 'Fixed Fee'),
+                            ('per_hearing', 'Per Hearing'),
+                            ('mixed', 'Mixed'),
+                        ],
+                        default='fixed',
+                        max_length=20,
+                    ),
+                ),
+                (
+                    'fixed_amount',
+                    models.DecimalField(
+                        decimal_places=2,
+                        default=0,
+                        help_text='Total fixed fee agreed for the case',
+                        max_digits=10,
+                    ),
+                ),
+                (
+                    'per_hearing_amount',
+                    models.DecimalField(
+                        decimal_places=2,
+                        default=0,
+                        help_text='Fee charged per hearing appearance',
+                        max_digits=10,
+                    ),
+                ),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
                 ('updated_at', models.DateTimeField(auto_now=True)),
-                ('advocate', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='cases', to='core.advocate')),
-                ('case_type', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to='core.casetype')),
-                ('client', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='cases', to='core.client')),
-                ('client_side', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, to='core.clientside')),
-                ('court', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='cases', to='core.court')),
-                ('police_station', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, to='core.policestation')),
+                (
+                    'advocate',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        related_name='cases',
+                        to='core.advocate',
+                    ),
+                ),
+                (
+                    'case_type',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT, to='core.casetype'
+                    ),
+                ),
+                (
+                    'client',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        related_name='cases',
+                        to='core.client',
+                    ),
+                ),
+                (
+                    'client_side',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        to='core.clientside',
+                    ),
+                ),
+                (
+                    'court',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        related_name='cases',
+                        to='core.court',
+                    ),
+                ),
+                (
+                    'police_station',
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.PROTECT,
+                        to='core.policestation',
+                    ),
+                ),
             ],
             options={
                 'verbose_name': 'Case',
@@ -147,14 +344,42 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='Expense',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID',
+                    ),
+                ),
                 ('amount', models.DecimalField(decimal_places=2, max_digits=10)),
                 ('expense_date', models.DateField()),
                 ('description', models.CharField(blank=True, max_length=300)),
-                ('is_reimbursable', models.BooleanField(default=True, help_text='Will this expense be charged back to the client?')),
+                (
+                    'is_reimbursable',
+                    models.BooleanField(
+                        default=True,
+                        help_text='Will this expense be charged back to the client?',
+                    ),
+                ),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('case', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='expenses', to='core.case')),
-                ('expense_type', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='expenses', to='core.expensetype')),
+                (
+                    'case',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        related_name='expenses',
+                        to='core.case',
+                    ),
+                ),
+                (
+                    'expense_type',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        related_name='expenses',
+                        to='core.expensetype',
+                    ),
+                ),
             ],
             options={
                 'verbose_name': 'Expense',
@@ -165,14 +390,57 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='Hearing',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID',
+                    ),
+                ),
                 ('hearing_date', models.DateField()),
-                ('purpose', models.CharField(choices=[('arguments', 'Arguments'), ('evidence', 'Evidence / Examination'), ('framing', 'Framing of Issues'), ('order', 'Order'), ('judgment', 'Judgment'), ('filing', 'Filing / Presentation'), ('admission', 'Admission'), ('misc', 'Miscellaneous')], default='misc', max_length=20)),
+                (
+                    'purpose',
+                    models.CharField(
+                        choices=[
+                            ('arguments', 'Arguments'),
+                            ('evidence', 'Evidence / Examination'),
+                            ('framing', 'Framing of Issues'),
+                            ('order', 'Order'),
+                            ('judgment', 'Judgment'),
+                            ('filing', 'Filing / Presentation'),
+                            ('admission', 'Admission'),
+                            ('misc', 'Miscellaneous'),
+                        ],
+                        default='misc',
+                        max_length=20,
+                    ),
+                ),
                 ('next_date', models.DateField(blank=True, null=True)),
                 ('next_purpose', models.CharField(blank=True, max_length=100)),
-                ('attendance', models.CharField(choices=[('present', 'Present'), ('absent', 'Absent'), ('adj_court', 'Adjourned by Court'), ('adj_party', 'Adjourned on Request')], default='present', max_length=15)),
+                (
+                    'attendance',
+                    models.CharField(
+                        choices=[
+                            ('present', 'Present'),
+                            ('absent', 'Absent'),
+                            ('adj_court', 'Adjourned by Court'),
+                            ('adj_party', 'Adjourned on Request'),
+                        ],
+                        default='present',
+                        max_length=15,
+                    ),
+                ),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('case', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='hearings', to='core.case')),
+                (
+                    'case',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        related_name='hearings',
+                        to='core.case',
+                    ),
+                ),
             ],
             options={
                 'verbose_name': 'Hearing',
@@ -183,15 +451,60 @@ class Migration(migrations.Migration):
         migrations.CreateModel(
             name='Payment',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID',
+                    ),
+                ),
                 ('payment_date', models.DateField()),
                 ('amount', models.DecimalField(decimal_places=2, max_digits=10)),
-                ('payment_mode', models.CharField(choices=[('cash', 'Cash'), ('upi', 'UPI'), ('bank', 'Bank Transfer / NEFT / RTGS'), ('cheque', 'Cheque'), ('other', 'Other')], default='cash', max_length=10)),
-                ('reference_number', models.CharField(blank=True, help_text='UTR number, cheque number, UPI ref etc.', max_length=100)),
+                (
+                    'payment_mode',
+                    models.CharField(
+                        choices=[
+                            ('cash', 'Cash'),
+                            ('upi', 'UPI'),
+                            ('bank', 'Bank Transfer / NEFT / RTGS'),
+                            ('cheque', 'Cheque'),
+                            ('other', 'Other'),
+                        ],
+                        default='cash',
+                        max_length=10,
+                    ),
+                ),
+                (
+                    'reference_number',
+                    models.CharField(
+                        blank=True,
+                        help_text='UTR number, cheque number, UPI ref etc.',
+                        max_length=100,
+                    ),
+                ),
                 ('notes', models.TextField(blank=True)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('case', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='payments', to='core.case')),
-                ('hearing', models.ForeignKey(blank=True, help_text='Link to a hearing for per-hearing billing; leave blank for fixed fee', null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='payments', to='core.hearing')),
+                (
+                    'case',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        related_name='payments',
+                        to='core.case',
+                    ),
+                ),
+                (
+                    'hearing',
+                    models.ForeignKey(
+                        blank=True,
+                        help_text='Link to a hearing for per-hearing billing; leave blank for fixed fee',
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        related_name='payments',
+                        to='core.hearing',
+                    ),
+                ),
             ],
             options={
                 'verbose_name': 'Payment',
