@@ -29,7 +29,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/ekikai/lcms.git
+   git clone git@github.com:ekikai/lcms.git
    cd lcms
    ```
 
