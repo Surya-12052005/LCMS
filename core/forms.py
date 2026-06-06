@@ -2,6 +2,11 @@ from django.contrib.auth.forms import AuthenticationForm
 
 
 class CustomAuthenticationForm(AuthenticationForm):
+    error_messages = {
+        'invalid_login': 'Incorrect username or password.',
+        'inactive': 'This account has been disabled. Please contact support.',
+    }
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
