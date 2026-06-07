@@ -4,7 +4,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import CreateView
 
-from core.forms import CustomAuthenticationForm, SignUpForm
+from core.forms import LogInForm, SignUpForm
 
 
 def index(request):
@@ -12,7 +12,7 @@ def index(request):
 
 
 class CustomLoginView(LoginView):
-    authentication_form = CustomAuthenticationForm
+    authentication_form = LogInForm
     template_name = 'core/login.html'
     redirect_authenticated_user = True
 

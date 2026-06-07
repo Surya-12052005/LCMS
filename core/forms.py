@@ -55,7 +55,7 @@ class SignUpForm(UserCreationForm):
         )
 
 
-class CustomAuthenticationForm(AuthenticationForm):
+class LogInForm(AuthenticationForm):
     error_messages = {
         'invalid_login': 'Incorrect username or password.',
         'inactive': 'This account has been disabled. Please contact support.',
