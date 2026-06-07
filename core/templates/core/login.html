@@ -1,6 +1,6 @@
 {% extends 'core/base.html' %}
 
-{% block title %}Login | LCMS{% endblock %}
+{% block title %}Log in | LCMS{% endblock %}
 
 {% block content %}
 
@@ -8,36 +8,46 @@
     <div class="row justify-content-center">
         <div class="col-12 col-sm-10 col-md-8 col-lg-5 col-xl-4">
             <div class="text-center pt-3 pb-3">
-                <h4>Login to LCMS</h4>
+                <h4>Log in to LCMS</h4>
             </div>
             <form method="post">
                 {% csrf_token %}
                 {% if form.non_field_errors %}
                     <div class="alert alert-danger alert-dismissible show" role="alert">
                         {% for error in form.non_field_errors %}
-                            <span>{{ error }}</span>
+                            <div class="small">{{ error }}</div>
                         {% endfor %}
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 {% endif %}
                 <div>
-                    <label class="form-label fw-semibold">
+                    <label for="{{ form.username.id_for_label }}" class="form-label fw-semibold">
                         Username
                     </label>
                     {{ form.username }}
+                    {% for error in form.username.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
                 </div>
                 <div class="mt-2">
-                    <label class="form-label fw-semibold">
+                    <label for="{{ form.password.id_for_label }}" class="form-label fw-semibold">
                         Password
                     </label>
                     {{ form.password }}
+                    {% for error in form.password.errors %}
+                        <div class="text-danger small mt-1">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
                 </div>
                 <div class="text-end mt-2">
                     <a href="#" class="small text-decoration-none">
                         Forgot password?
                     </a>
                 </div>
-                <button type="submit" class="btn btn-success w-100 mt-2">Login</button>
+                <button type="submit" class="btn btn-success w-100 mt-2">Log in</button>
             </form>
             <div class="d-flex align-items-center mt-2">
                 <hr class="flex-grow-1">
@@ -46,7 +56,7 @@
             </div>
             <div class="text-center">
                 <span>Need an account?
-                    <a href="#">Sign up</a>
+                    <a href="{% url 'signup' %}" class="text-decoration-none">Sign up</a>
                 </span>
             </div>
         </div>
