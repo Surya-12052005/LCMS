@@ -10,6 +10,9 @@ from core.models import Case
 
 
 def index(request):
+    if request.user.is_authenticated:
+        return render(request, 'core/dashboard.html')
+
     return render(request, 'core/index.html')
 
 
