@@ -1,9 +1,9 @@
 from django.contrib.auth import login
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, ListView
-from django.contrib.auth.mixins import LoginRequiredMixin
 
 from core.forms import LogInForm, SignUpForm
 from core.models import Case
@@ -41,8 +41,8 @@ class SignUpView(CreateView):
 
 class UserCaseListView(LoginRequiredMixin, ListView):
     model = Case
-    template_name = "core/cases.html"
-    context_object_name = "cases"
+    template_name = 'core/cases.html'
+    context_object_name = 'cases'
 
     def get_queryset(self):
         return self.request.user.cases.all()
