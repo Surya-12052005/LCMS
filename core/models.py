@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.models import User
 
 # ---------------------------------------------------------------------------
 # 1. CLIENT
@@ -168,6 +169,12 @@ class Case(models.Model):
         ('per_hearing', 'Per Hearing'),
         ('mixed', 'Mixed'),
     ]
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="cases",
+    )
 
     # ---- core ----
     client = models.ForeignKey(Client, on_delete=models.PROTECT, related_name='cases')
