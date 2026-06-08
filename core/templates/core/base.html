@@ -14,11 +14,11 @@
 </head>
 
 <body>
-    <div class="container mt-0">
-        <div class="text-center">
-            <span class="badge text-bg-warning">UAT Mode</span>
-        </div>
-    </div>
+    
+    {% block nav-bar %}{% endblock %}
+
+    {% block side-bar %}{% endblock %}
+
     {% block content %}{% endblock %}
 
     {% block script-bottom %}{% endblock %}
