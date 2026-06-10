@@ -1,0 +1,80 @@
+
+
+<!-- {% block title %}
+Dashboard | {{ user.username }}
+{% endblock %} -->
+
+{% block content %}
+
+<div class="d-flex">
+
+    <!-- ✅ Sidebar -->
+    <div class="bg-white border-end vh-100 p-2" style="width:270px;">
+        <ul class="nav flex-column">
+
+            <li class="nav-item mb-2">
+                <a class="nav-link d-flex align-items-center gap-2 text-secondary fw-medium rounded-3 ms-2 px-3 py-2" href="#">
+                    <i class="bi bi-person"></i> Advocate
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a class="nav-link d-flex align-items-center gap-2 text-secondary fw-medium rounded-3 ms-2 px-3 py-2" href="#">
+                    <i class="bi bi-card-text"></i> Case Type
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a class="nav-link d-flex align-items-center gap-2 text-secondary fw-medium rounded-3 ms-2 px-3 py-2" href="#">
+                    <i class="bi bi-briefcase"></i> Cases
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a class="nav-link d-flex align-items-center gap-2 text-secondary fw-medium rounded-3 ms-2 px-3 py-2" href="#">
+                    <i class="bi bi-bank"></i> Courts
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a class="nav-link d-flex align-items-center gap-2 text-secondary fw-medium rounded-3 ms-2 px-3 py-2" href="#">
+                    <i class="bi bi-tag"></i> Expenses Type
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a class="nav-link d-flex align-items-center gap-2 text-secondary fw-medium rounded-3 ms-2 px-3 py-2" href="#">
+                    <i class="bi bi-currency-dollar"></i> Expenses
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a class="nav-link d-flex align-items-center gap-2 text-secondary fw-medium rounded-3 ms-2 px-3 py-2" href="#">
+                    <i class="bi bi-calendar-event"></i> Hearing
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a class="nav-link d-flex align-items-center gap-2 text-secondary fw-medium rounded-3 ms-2 px-3 py-2" href="#">
+                    <i class="bi bi-wallet2"></i> Payments
+                </a>
+            </li>
+
+            <li class="nav-item mb-2">
+                <a class="nav-link d-flex align-items-center gap-2 text-secondary fw-medium rounded-3 ms-2 px-3 py-2" href="#">
+                    <i class="bi bi-calendar3"></i> Calendar
+                </a>
+            </li>
+
+        </ul>
+    </div>
+
+    <!-- ✅ Main Content
+    <div class="flex-grow-1 p-4">
+        <h3>Dashboard</h3>
+        <p>Welcome, {{ user.username }}</p>
+    </div> -->
+
+</div>
+
+{% endblock %}

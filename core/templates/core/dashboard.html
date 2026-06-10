@@ -1,36 +1,43 @@
 {% extends 'core/base.html' %}
 
-{% block title %}Dashboard | {{ user.username }}{% endblock %}
+{% block title %}DASHBOARD | {{ user.username }}{% endblock %}
 
 {% block nav-bar %}
-<nav class="navbar navbar-expand-lg bg-white border-bottom py-3">
+<nav class="navbar navbar-expand-lg bg-white border-bottom py-3 px-5">
 
-    <div class="border-end px-4 me-3">
+    <!-- Logo -->
+    <div class="border-end pe-3 me-3">
         <h3 class="fw-bold mb-0">LOGO</h3>
     </div>
 
+    <!-- Sidebar Toggle -->
     <button class="btn btn-light me-3" onclick="toggleSidebar()">
         <i class="fa-solid fa-bars"></i>
     </button>
 
-    <div class="ms-auto d-flex align-items-center gap-3">
+    <!-- Right Section -->
+    <div class="ms-auto d-flex align-items-center gap-2">
 
-        <button class="btn btn-light" onclick="showNotifications()">
+        <button class="btn btn-light">
             <i class="fa-regular fa-bell"></i>
         </button>
 
         <div class="dropdown">
-            <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2"
-                    data-bs-toggle="dropdown">
+            <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2 pe-2" data-bs-toggle="dropdown">
                 <i class="fa-solid fa-circle-user fs-4"></i>
-                <span>Admin User</span>
+                <span>{{ user.username }}</span>
             </button>
 
             <ul class="dropdown-menu dropdown-menu-end">
                 <li><a class="dropdown-item" href="#">Profile</a></li>
                 <li><a class="dropdown-item" href="#">Settings</a></li>
                 <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item text-danger" href="#">Logout</a></li>
+                <li>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="dropdown-item text-danger">Logout</button>
+                    </form>
+                </li>
             </ul>
         </div>
 
@@ -39,36 +46,25 @@
 </nav>
 {% endblock %}
 
-{% block side-bar %}{% endblock %}
+{% block script-bottom %}
+<script>
+    function toggleSidebar() {
+        alert("Sidebar button clicked");
+    }
 
-{% block content %}
-<div class="container-fluid">
-    <div class="row">
-
-        <!-- Sidebar -->
-        <div class="col-2 bg-dark min-vh-100 p-3">
-            <h4 class="text-white text-center mb-4">LCMS</h4>
-
-            <div class="nav flex-column nav-pills">
-                <a class="nav-link text-white" href="#">Dashboard</a>
-                <a class="nav-link text-white" href="#">Cases</a>
-                <a class="nav-link text-white" href="#">Advocates</a>
-                <a class="nav-link text-white" href="#">Clients</a>
-                <a class="nav-link text-white" href="#">Reports</a>
-                <a class="nav-link text-white" href="#">Settings</a>
-                <a class="nav-link text-white" href="/logout">Logout</a>
-            </div>
-        </div>
-
-        <!-- Main Content -->
-        <div class="col-10 p-4">
-            <h2>Dashboard</h2>
-            <p>Welcome to LCMS System</p>
-        </div>
-
-    </div>
-</div>
+    function showNotifications() {
+        alert("Notifications button clicked");
+    }
+</script>
 {% endblock %}
 
-{% block script-bottom %}
+{% block side-bar %}
+    {% include 'core/sideBar.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="container pt-4">
+    <h1>Welcome, {{ user.username }}!</h1>
+    <p>This is your dashboard.</p>
+</div>
 {% endblock %}
