@@ -3,10 +3,18 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, ListView
+from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import LogInForm, SignUpForm
-from core.models import Case
+from core.models import (
+    Advocate,
+    Case,
+    CaseType,
+    Client,
+    ClientSide,
+    Court,
+    PoliceStation,
+)
 
 
 def index(request):
@@ -46,6 +54,15 @@ class UserCaseListView(LoginRequiredMixin, ListView):
     model = Case
     template_name = 'core/cases.html'
     context_object_name = 'cases'
+
+    def get_queryset(self):
+        return self.request.user.cases.all()
+
+
+class UserCaseDeleteView(LoginRequiredMixin, DeleteView):
+    model = Case
+    template_name = 'core/case_delete.html'
+    success_url = reverse_lazy('cases')
 
     def get_queryset(self):
         return self.request.user.cases.all()
