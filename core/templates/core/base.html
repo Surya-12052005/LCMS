@@ -13,16 +13,22 @@
     <title>{% block title %}{% endblock %}</title>
 
     <!-- Custom Style -->
-    {% block style %}{% endblock %}
+      {% block style %}{% endblock %}
 </head>
 
 <body>
     
     {% block navbar %}{% endblock %}
 
-    {% block sidebar %}{% endblock %}
+      <div class="d-flex">
 
-    {% block content %}{% endblock %}
+        {% include 'core/components/sidebar.html' %}
+
+        <div class="flex-grow-1 p-4">
+            {% block content %}{% endblock %}
+        </div>
+
+    </div>
 
     {% block script-bottom %}{% endblock %}
 
