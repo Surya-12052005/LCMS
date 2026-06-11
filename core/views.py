@@ -68,3 +68,11 @@ class UserClientCreateView(LoginRequiredMixin, CreateView):
     def form_valid(self, form):
         form.instance.user = self.request.user
         return super().form_valid(form)
+
+class UserClientListView(LoginRequiredMixin, ListView):
+    model = Client
+    template_name = 'core/clients.html'
+    context_object_name = 'clients'
+
+    def get_queryset(self):
+        return self.request.user.clients.all()
