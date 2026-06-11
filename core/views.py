@@ -59,6 +59,12 @@ class UserCaseListView(LoginRequiredMixin, ListView):
         return self.request.user.cases.all()
 
 
+class UserClientUpdateView(LoginRequiredMixin, UpdateView):
+    model = Client
+    template_name = 'core/client_update.html'
+    fields = ['name', 'phone', 'email', 'address', 'referred_person']
+    success_url = reverse_lazy('clients')
+
 class UserClientCreateView(LoginRequiredMixin, CreateView):
     model = Client
     template_name = 'core/client_create.html'
