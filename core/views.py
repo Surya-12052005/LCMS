@@ -49,5 +49,7 @@ class UserCaseListView(LoginRequiredMixin, ListView):
 
     def get_queryset(self):
         return self.request.user.cases.select_related(
+            # police station is exclude as it is nullable.
             'client', 'court', 'advocate', 'case_type', 'client_side'
         ).all()
+    
