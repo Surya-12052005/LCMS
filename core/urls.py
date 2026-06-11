@@ -7,12 +7,26 @@ urlpatterns = [
     path('login/', views.CustomLoginView.as_view(), name='login'),
     path('logout/', views.CustomLogoutView.as_view(), name='logout'),
     path('signup/', views.SignUpView.as_view(), name='signup'),
-    path('cases/', views.UserCaseListView.as_view(), name='cases'),
-    path('cases/<int:pk>/delete/', views.UserCaseDeleteView.as_view(), name='case-delete'),
-    path('cases/<int:pk>/edit/', views.UserCaseUpdateView.as_view(), name='case-update'),
-    path('cases/new/', views.UserCaseCreateView.as_view(), name='case-create'),
-    path('clients/<int:pk>/delete/', views.UserClientDeleteView.as_view(), name='client-delete'),
-    path('clients/<int:pk>/edit/', views.UserClientUpdateView.as_view(), name='client-update'),
-    path('clients/new/', views.UserClientCreateView.as_view(), name='client-create'),
-    path('clients/', views.UserClientListView.as_view(), name='clients'),
+    path('cases/', views.UserCaseListView.as_view(), name='case-list'),
+    path('cases/create/', views.UserCaseCreateView.as_view(), name='case-create'),
+    # path('cases/<int:pk>/', views.UserCaseDetailView.as_view(), name='case-detail'),
+    path(
+        'cases/<int:pk>/update/', views.UserCaseUpdateView.as_view(), name='case-update'
+    ),
+    path(
+        'cases/<int:pk>/delete/', views.UserCaseDeleteView.as_view(), name='case-delete'
+    ),
+    path('clients/', views.UserClientListView.as_view(), name='client-list'),
+    path('clients/create/', views.UserClientCreateView.as_view(), name='client-create'),
+    # path('clients/<int:pk>/', views.UserClientDetailView.as_view(), name='client-detail'),
+    path(
+        'clients/<int:pk>/update/',
+        views.UserClientUpdateView.as_view(),
+        name='client-update',
+    ),
+    path(
+        'clients/<int:pk>/delete/',
+        views.UserClientDeleteView.as_view(),
+        name='client-delete',
+    ),
 ]

@@ -2,6 +2,16 @@ from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
 
+from core.models import (
+    Advocate,
+    Case,
+    CaseType,
+    Client,
+    ClientSide,
+    Court,
+    PoliceStation,
+)
+
 
 class SignUpForm(UserCreationForm):
     email = forms.EmailField(required=True)
@@ -79,3 +89,20 @@ class LogInForm(AuthenticationForm):
                 'class': 'form-control',
             }
         )
+
+
+class CaseForm(forms.ModelForm):
+    class Meta:
+        model = Case
+        exclude = ['user']
+
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop('user')
+        super().__init__(*args, **kwargs)
+
+        self.fields['client'].queryset = Client.objects.filter(user=user)
+        self.fields['court'].queryset = Court.objects.filter(user=user)
+        self.fields['advocate'].queryset = Advocate.objects.filter(user=user)
+        self.fields['case_type'].queryset = CaseType.objects.filter(user=user)
+        self.fields['client_side'].queryset = ClientSide.objects.filter(user=user)
+        self.fields['police_station'].queryset = PoliceStation.objects.filter(user=user)
