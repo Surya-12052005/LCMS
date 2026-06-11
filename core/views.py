@@ -3,10 +3,18 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, ListView
+from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import LogInForm, SignUpForm
-from core.models import Case
+from core.models import (
+    Advocate,
+    Case,
+    CaseType,
+    Client,
+    ClientSide,
+    Court,
+    PoliceStation,
+)
 
 
 def index(request):
@@ -49,3 +57,45 @@ class UserCaseListView(LoginRequiredMixin, ListView):
 
     def get_queryset(self):
         return self.request.user.cases.all()
+
+
+class UserCaseUpdateView(LoginRequiredMixin, UpdateView):
+    model = Case
+    template_name = 'core/case_update.html'
+    fields = [
+        'client',
+        'court',
+        'advocate',
+        'cnr_number',
+        'case_number',
+        'file_name',
+        'case_type',
+        'client_side',
+        'filing_date',
+        'status',
+        'under_section',
+        'police_station',
+        'fir_number',
+        'notes',
+        'opposing_party_name',
+        'opposing_counsel_name',
+        'opposing_counsel_phone',
+        'billing_type',
+        'fixed_amount',
+        'per_hearing_amount',
+    ]
+    success_url = reverse_lazy('cases')
+
+    def get_queryset(self):
+        return self.request.user.cases.all()
+
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        user = self.request.user
+        form.fields['client'].queryset = Client.objects.filter(user=user)
+        form.fields['court'].queryset = Court.objects.filter(user=user)
+        form.fields['advocate'].queryset = Advocate.objects.filter(user=user)
+        form.fields['case_type'].queryset = CaseType.objects.filter(user=user)
+        form.fields['client_side'].queryset = ClientSide.objects.filter(user=user)
+        form.fields['police_station'].queryset = PoliceStation.objects.filter(user=user)
+        return form
