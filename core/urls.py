@@ -8,6 +8,7 @@ urlpatterns = [
     path('logout/', views.CustomLogoutView.as_view(), name='logout'),
     path('signup/', views.SignUpView.as_view(), name='signup'),
     path('cases/', views.UserCaseListView.as_view(), name='cases'),
+    path('cases/new/', views.UserCaseCreateView.as_view(), name='case-create'),
     path('clients/<int:pk>/delete/', views.UserClientDeleteView.as_view(), name='client-delete'),
     path('clients/<int:pk>/edit/', views.UserClientUpdateView.as_view(), name='client-update'),
     path('clients/new/', views.UserClientCreateView.as_view(), name='client-create'),

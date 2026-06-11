@@ -59,6 +59,45 @@ class UserCaseListView(LoginRequiredMixin, ListView):
         return self.request.user.cases.all()
 
 
+class UserCaseCreateView(LoginRequiredMixin, CreateView):
+    model = Case
+    template_name = 'core/case_create.html'
+    fields = [
+        'client',
+        'court',
+        'advocate',
+        'cnr_number',
+        'case_number',
+        'file_name',
+        'case_type',
+        'client_side',
+        'filing_date',
+        'status',
+        'under_section',
+        'police_station',
+        'fir_number',
+        'notes',
+        'opposing_party_name',
+        'opposing_counsel_name',
+        'opposing_counsel_phone',
+        'billing_type',
+        'fixed_amount',
+        'per_hearing_amount',
+    ]
+    success_url = reverse_lazy('cases')
+
+    def get_form(self, form_class=None):
+        form = super().get_form(form_class)
+        user = self.request.user
+        # Restrict FK dropdowns to current user's own objects
+        form.fields['client'].queryset = Client.objects.filter(user=user)
+        form.fields['court'].queryset = Court.objects.filter(user=user)
+        form.fields['advocate'].queryset = Advocate.objects.filter(user=user)
+        form.fields['case_type'].queryset = CaseType.objects.filter(user=user)
+        form.fields['client_side'].queryset = ClientSide.objects.filter(user=user)
+        form.fields['police_station'].queryset = PoliceStation.objects.filter(user=user)
+        return form
+
 class UserClientDeleteView(LoginRequiredMixin, DeleteView):
     model = Client
     template_name = 'core/client_delete.html'
