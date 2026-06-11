@@ -48,4 +48,6 @@ class UserCaseListView(LoginRequiredMixin, ListView):
     context_object_name = 'cases'
 
     def get_queryset(self):
-        return self.request.user.cases.all()
+        return self.request.user.cases.select_related(
+            'client', 'court', 'advocate', 'case_type', 'client_side'
+        ).all()
