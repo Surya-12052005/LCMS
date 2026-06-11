@@ -1,5 +1,38 @@
+ {% block style %}
+      <style>
+    .custom-shadow {
+        background-color: transparent;
+        box-shadow: none;
+        transition: all 0.2s ease;
+    }
+
+    .custom-shadow:hover {
+        background-color: #f1f3f5;
+        color: #000 !important;
+    }
+
+
+    .custom-shadow:active {
+        background-color: #e9ecef;
+    }
+
+
+    .custom-shadow:focus {
+        box-shadow: none !important;
+        outline: none;
+    }
+
+
+    .nav-link i {
+        font-size: 18px;
+    }
+      </style>
+      {% endblock %}
+
+
+
 <!-- Navbar -->
-<nav class="navbar navbar-expand-lg bg-white border-bottom py-2 px-5">
+<nav class="navbar navbar-expand-lg bg-white border-bottom py-2 px-5 d-flex ">
 
     <!-- Logo -->
     <div class="border-end pe-3 me-3">
@@ -7,21 +40,23 @@
     </div>
 
     <!-- Sidebar Toggle -->
-    <button class="btn me-3" onclick="toggleSidebar()">
-        <i class="bi bi-layout-sidebar-inset"></i>
+    <button class="btn custom-shadow me-3 border-0 shadow-none" onclick="toggleSidebar()">
+     <i class="bi bi-layout-sidebar-inset"></i>
     </button>
 
     <!-- Right Section -->
     <div class="ms-auto d-flex align-items-center gap-2">
 
-        <button class="btn" onclick="showNotifications()">
+        <button class="btn custom-shadow border-0 no-focus" onclick="showNotifications()">
             <i class="bi bi-bell"></i>
         </button>
 
         <div class="dropdown">
-            <button class="btn dropdown-toggle d-flex align-items-center gap-2 pe-2" data-bs-toggle="dropdown">
-                <i class="bi bi-person"></i>
-                <span>{{ user.username }}</span>
+          <button class="btn dropdown-toggle d-flex align-items-center border-0 custom-shadow gap-2 pe-2"
+           data-bs-toggle="dropdown">
+            <i class="bi bi-person"></i>
+             <span>{{ user.username }}</span>
+            </button>
             </button>
 
             <ul class="dropdown-menu dropdown-menu-end">
@@ -33,6 +68,7 @@
                         {% csrf_token %}
                         <button type="submit" class="dropdown-item text-danger">Logout</button>
                     </form>
+                    <div class="dropdown-divider"></div>
                 </li>
             </ul>
         </div>
