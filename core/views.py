@@ -62,10 +62,12 @@ class UserCaseListView(LoginRequiredMixin, ListView):
 class UserCaseDeleteView(LoginRequiredMixin, DeleteView):
     model = Case
     template_name = 'core/case_delete.html'
-    
+
+
 class UserCaseUpdateView(LoginRequiredMixin, UpdateView):
     model = Case
     template_name = 'core/case_update.html'
+
 
 class UserCaseCreateView(LoginRequiredMixin, CreateView):
     model = Case
@@ -108,16 +110,19 @@ class UserCaseCreateView(LoginRequiredMixin, CreateView):
         form.fields['police_station'].queryset = PoliceStation.objects.filter(user=user)
         return form
 
+
 class UserClientDeleteView(LoginRequiredMixin, DeleteView):
     model = Client
     template_name = 'core/client_delete.html'
     success_url = reverse_lazy('clients')
+
 
 class UserClientUpdateView(LoginRequiredMixin, UpdateView):
     model = Client
     template_name = 'core/client_update.html'
     fields = ['name', 'phone', 'email', 'address', 'referred_person']
     success_url = reverse_lazy('clients')
+
 
 class UserClientCreateView(LoginRequiredMixin, CreateView):
     model = Client
@@ -128,6 +133,7 @@ class UserClientCreateView(LoginRequiredMixin, CreateView):
     def form_valid(self, form):
         form.instance.user = self.request.user
         return super().form_valid(form)
+
 
 class UserClientListView(LoginRequiredMixin, ListView):
     model = Client
