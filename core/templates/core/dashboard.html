@@ -1,49 +1,18 @@
 {% extends 'core/base.html' %}
 
-{% block title %}DASHBOARD | {{ user.username }}{% endblock %}
+{% block title %}Dashboard | {{ user.username }}{% endblock %}
 
-{% block nav-bar %}
-<nav class="navbar navbar-expand-lg bg-white border-bottom py-3 px-5">
+{% block navbar %}
+    {% include 'core/components/navbar.html' %}
+{% endblock %}
 
-    <!-- Logo -->
-    <div class="border-end pe-3 me-3">
-        <h3 class="fw-bold mb-0">LOGO</h3>
-    </div>
+{% block sidebar %}
+    {% include 'core/components/sidebar.html' %}
+{% endblock %}
 
-    <!-- Sidebar Toggle -->
-    <button class="btn btn-light me-3" onclick="toggleSidebar()">
-        <i class="fa-solid fa-bars"></i>
-    </button>
-
-    <!-- Right Section -->
-    <div class="ms-auto d-flex align-items-center gap-2">
-
-        <button class="btn btn-light">
-            <i class="fa-regular fa-bell"></i>
-        </button>
-
-        <div class="dropdown">
-            <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2 pe-2" data-bs-toggle="dropdown">
-                <i class="fa-solid fa-circle-user fs-4"></i>
-                <span>{{ user.username }}</span>
-            </button>
-
-            <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" href="#">Profile</a></li>
-                <li><a class="dropdown-item" href="#">Settings</a></li>
-                <li><hr class="dropdown-divider"></li>
-                <li>
-                    <form method="post" action="{% url 'logout' %}">
-                        {% csrf_token %}
-                        <button type="submit" class="dropdown-item text-danger">Logout</button>
-                    </form>
-                </li>
-            </ul>
-        </div>
-
-    </div>
-
-</nav>
+{% block content %}
+    <h1>Welcome, {{ user.username }}!</h1>
+    <p>This is your dashboard.</p>
 {% endblock %}
 
 {% block script-bottom %}
@@ -56,15 +25,4 @@
         alert("Notifications button clicked");
     }
 </script>
-{% endblock %}
-
-{% block side-bar %}
-    {% include 'core/sideBar.html' %}
-{% endblock %}
-
-{% block content %}
-<div class="container pt-4">
-    <h1>Welcome, {{ user.username }}!</h1>
-    <p>This is your dashboard.</p>
-</div>
 {% endblock %}
