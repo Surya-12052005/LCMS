@@ -11,17 +11,14 @@
         color: #000 !important;
     }
 
-
     .custom-shadow:active {
         background-color: #e9ecef;
     }
-
 
     .custom-shadow:focus {
         box-shadow: none !important;
         outline: none;
     }
-
 
     .nav-link i {
         font-size: 18px;
@@ -34,7 +31,7 @@
     <ul class="nav flex-column">
 
         <li class="nav-item mt-2 mb-2">
-            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'case-list %}">
+            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'case-list' %}">
                 <i class="bi bi-briefcase"></i> Cases
             </a>
         </li>
@@ -46,7 +43,7 @@
         </li>
 
         <li class="nav-item mb-2">
-            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'client-list %}">
+            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'client-list' %}">
                 <i class="bi bi-file-person"></i> Clients
             </a>
         </li>
