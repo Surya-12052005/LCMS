@@ -59,6 +59,10 @@ class UserCaseListView(LoginRequiredMixin, ListView):
         return self.request.user.cases.all()
 
 
+class UserCaseUpdateView(LoginRequiredMixin, UpdateView):
+    model = Case
+    template_name = 'core/case_update.html'
+
 class UserCaseCreateView(LoginRequiredMixin, CreateView):
     model = Case
     template_name = 'core/case_create.html'
@@ -86,10 +90,12 @@ class UserCaseCreateView(LoginRequiredMixin, CreateView):
     ]
     success_url = reverse_lazy('cases')
 
+    def get_queryset(self):
+        return self.request.user.cases.all()
+
     def get_form(self, form_class=None):
         form = super().get_form(form_class)
         user = self.request.user
-        # Restrict FK dropdowns to current user's own objects
         form.fields['client'].queryset = Client.objects.filter(user=user)
         form.fields['court'].queryset = Court.objects.filter(user=user)
         form.fields['advocate'].queryset = Advocate.objects.filter(user=user)
