@@ -59,6 +59,11 @@ class UserCaseListView(LoginRequiredMixin, ListView):
         return self.request.user.cases.all()
 
 
+class UserClientDeleteView(LoginRequiredMixin, DeleteView):
+    model = Client
+    template_name = 'core/client_delete.html'
+    success_url = reverse_lazy('clients')
+
 class UserClientUpdateView(LoginRequiredMixin, UpdateView):
     model = Client
     template_name = 'core/client_update.html'
