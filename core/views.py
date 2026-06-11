@@ -62,6 +62,10 @@ class UserCaseListView(LoginRequiredMixin, ListView):
 class UserCaseUpdateView(LoginRequiredMixin, UpdateView):
     model = Case
     template_name = 'core/case_update.html'
+
+class UserCaseCreateView(LoginRequiredMixin, CreateView):
+    model = Case
+    template_name = 'core/case_create.html'
     fields = [
         'client',
         'court',
@@ -99,3 +103,32 @@ class UserCaseUpdateView(LoginRequiredMixin, UpdateView):
         form.fields['client_side'].queryset = ClientSide.objects.filter(user=user)
         form.fields['police_station'].queryset = PoliceStation.objects.filter(user=user)
         return form
+
+class UserClientDeleteView(LoginRequiredMixin, DeleteView):
+    model = Client
+    template_name = 'core/client_delete.html'
+    success_url = reverse_lazy('clients')
+
+class UserClientUpdateView(LoginRequiredMixin, UpdateView):
+    model = Client
+    template_name = 'core/client_update.html'
+    fields = ['name', 'phone', 'email', 'address', 'referred_person']
+    success_url = reverse_lazy('clients')
+
+class UserClientCreateView(LoginRequiredMixin, CreateView):
+    model = Client
+    template_name = 'core/client_create.html'
+    fields = ['name', 'phone', 'email', 'address', 'referred_person']
+    success_url = reverse_lazy('clients')
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        return super().form_valid(form)
+
+class UserClientListView(LoginRequiredMixin, ListView):
+    model = Client
+    template_name = 'core/clients.html'
+    context_object_name = 'clients'
+
+    def get_queryset(self):
+        return self.request.user.clients.all()
