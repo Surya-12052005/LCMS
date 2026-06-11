@@ -65,5 +65,20 @@ class UserClientUpdateView(LoginRequiredMixin, UpdateView):
     fields = ['name', 'phone', 'email', 'address', 'referred_person']
     success_url = reverse_lazy('clients')
 
+class UserClientCreateView(LoginRequiredMixin, CreateView):
+    model = Client
+    template_name = 'core/client_create.html'
+    fields = ['name', 'phone', 'email', 'address', 'referred_person']
+    success_url = reverse_lazy('clients')
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        return super().form_valid(form)
+
+class UserClientListView(LoginRequiredMixin, ListView):
+    model = Client
+    template_name = 'core/clients.html'
+    context_object_name = 'clients'
+
     def get_queryset(self):
         return self.request.user.clients.all()
