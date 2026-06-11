@@ -59,6 +59,10 @@ class UserCaseListView(LoginRequiredMixin, ListView):
         return self.request.user.cases.all()
 
 
+class UserCaseDeleteView(LoginRequiredMixin, DeleteView):
+    model = Case
+    template_name = 'core/case_delete.html'
+    
 class UserCaseUpdateView(LoginRequiredMixin, UpdateView):
     model = Case
     template_name = 'core/case_update.html'
