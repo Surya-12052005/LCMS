@@ -188,3 +188,7 @@ class AdvocateListView(LoginRequiredMixin, ListView):
 
 def payments(request):
     return render(request, 'core/payments.html')
+
+
+def calendar(request):
+    return render(request, 'core/calendar.html')
