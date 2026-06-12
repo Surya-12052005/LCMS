@@ -37,9 +37,9 @@ urlpatterns = [
         views.CourtUpdateView.as_view(),
         name='court-update',
     ),
-    # path(
-    #     'courts/<int:pk>/delete/',
-    #     views.UserClientDeleteView.as_view(),
-    #     name='court-delete',
-    # ),
+    path(
+        'courts/<int:pk>/delete/',
+        views.CourtDeleteView.as_view(),
+        name='court-delete',
+    ),
 ]
