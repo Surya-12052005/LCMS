@@ -162,3 +162,8 @@ class CourtUpdateView(LoginRequiredMixin, UpdateView):
     model = Court
     form_class = CourtForm
     success_url = reverse_lazy('court-list')
+
+
+class CourtDeleteView(LoginRequiredMixin, DeleteView):
+    model = Court
+    success_url = reverse_lazy('court-list')
