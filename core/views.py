@@ -9,6 +9,7 @@ from core.forms import CaseForm, LogInForm, SignUpForm
 from core.models import (
     Case,
     Client,
+    Advocate,
 )
 
 
@@ -106,6 +107,14 @@ class UserClientListView(LoginRequiredMixin, ListView):
 
     def get_queryset(self):
         return self.request.user.clients.all()
+    
+    class UserAdvocateListView(LoginRequiredMixin, ListView):
+        model = Advocate
+        template_name = 'core/advocate.html'
+        context_object_name = 'advocates'
+
+        def get_queryset(self):
+            return self.request.user.advocates.all()
 
 
 class UserClientCreateView(LoginRequiredMixin, CreateView):
