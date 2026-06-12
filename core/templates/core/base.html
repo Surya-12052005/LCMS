@@ -20,15 +20,11 @@
     
     {% block navbar %}{% endblock %}
 
-      <div class="d-flex">
-
-        {% include 'core/components/sidebar.html' %}
-
+    <div class="d-flex">
+        {% block sidebar %}{% endblock %}
         <div class="flex-grow-1 p-4">
             {% block content %}{% endblock %}
         </div>
-
-    </div>
 
     {% block script-bottom %}{% endblock %}
 
