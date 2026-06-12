@@ -1,0 +1,18 @@
+{% extends 'core/dashboard.html' %}
+
+{% block title %}Create Court | LCMS{% endblock %}
+
+{% block content %}
+<h1>Create Court</h1>
+
+Frontend Team<br>
+Depending on the design this html page can be merged into courts.html, or kept seperate.<br>
+Access court related field by . dot operator followed by name of field<br>
+Check court model in models.py for field names<br>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Create court</button>
+</form>
+{% endblock %}
