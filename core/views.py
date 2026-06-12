@@ -5,7 +5,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
-from core.forms import CaseForm, LogInForm, SignUpForm
+from core.forms import CaseForm, CourtForm, LogInForm, SignUpForm
 from core.models import (
     Case,
     Client,
@@ -146,14 +146,19 @@ class CourtListView(LoginRequiredMixin, ListView):
 
     def get_queryset(self):
         return self.request.user.courts.all()
-    
+
 
 class CourtCreateView(LoginRequiredMixin, CreateView):
     model = Court
-    template_name = 'core/court_create.html'
-    fields = ['name']
+    form_class = CourtForm
     success_url = reverse_lazy('court-list')
 
     def form_valid(self, form):
         form.instance.user = self.request.user
         return super().form_valid(form)
+
+
+class CourtUpdateView(LoginRequiredMixin, UpdateView):
+    model = Court
+    form_class = CourtForm
+    success_url = reverse_lazy('court-list')

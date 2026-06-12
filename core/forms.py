@@ -106,3 +106,9 @@ class CaseForm(forms.ModelForm):
         self.fields['case_type'].queryset = CaseType.objects.filter(user=user)
         self.fields['client_side'].queryset = ClientSide.objects.filter(user=user)
         self.fields['police_station'].queryset = PoliceStation.objects.filter(user=user)
+
+
+class CourtForm(forms.ModelForm):
+    class Meta:
+        model = Court
+        exclude = ['user']
