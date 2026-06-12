@@ -1,0 +1,1183 @@
+{% extends 'core/dashboard.html' %} {% block style % }
+<style>
+    .form-control,
+    .form-select,
+    .input-group-text{
+        height:48px;
+    }
+    
+    
+    .main-content{
+        padding:24px;
+    }
+            body {
+                background: #f8fafc;
+                font-family: Inter, sans-serif;
+            }
+    
+            .dashboard-card {
+                border: none;
+                border-radius: 16px;
+                box-shadow: 0 2px 12px rgba(0, 0, 0, .05);
+            }
+    
+            .stat-icon {
+                width: 56px;
+                height: 56px;
+                border-radius: 14px;
+    
+                display: flex;
+                justify-content: center;
+                align-items: center;
+    
+                font-size: 22px;
+            }
+    
+            .main-content {
+                padding: 30px;
+            }
+    
+    
+            .table th{
+        font-size:12px;
+        font-weight:600;
+        color:#64748b;
+        padding-top:18px;
+        padding-bottom:18px;
+    }
+    
+    .table td{
+        padding-top:18px;
+        padding-bottom:18px;
+        vertical-align:middle;
+    }
+    
+    .table tbody tr:hover{
+        background:#f8fafc;
+        cursor:pointer;
+    }
+    
+    .payment-card{
+        min-height:auto;
+    }
+    .details-card{
+        position:sticky;
+        top:20px;
+    }
+    
+    
+    
+    .table tbody tr{
+        height:72px;
+    }
+    
+    
+    
+    .pagination .page-link{
+        border-radius:8px !important;
+        margin:0 2px;
+    }
+    
+    .pagination .active .page-link{
+        background:#0d6efd;
+        border-color:#0d6efd;
+    }
+    
+    
+    .table tbody tr.active-row{
+        background:#eff6ff;
+    }
+</style>
+
+{% endblock %} {% block content %}
+<div class="container-fluid main-content">
+
+    <!-- HEADER START -->
+
+    <div class="d-flex justify-content-between align-items-start mb-4">
+
+        <div>
+            <h1 class="fw-bold mb-1">Payments</h1>
+
+            <p class="text-secondary mb-0">
+                Track and manage all payment transactions.
+            </p>
+        </div>
+
+        <button class="btn btn-primary px-4 py-2 rounded-3" data-bs-toggle="modal" data-bs-target="#paymentModal">
+
+            <i class="bi bi-plus-lg me-2"></i> Record Payment
+
+        </button>
+
+    </div>
+
+    <!-- HEADER END -->
+
+    <!-- STATS ROW START -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card dashboard-card">
+
+                <div class="card-body d-flex align-items-center">
+
+                    <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+
+                    <div class="ms-3">
+
+                        <small class="text-muted">
+                                Total Payments
+                            </small>
+
+                        <h3 class="fw-bold mb-0">
+                                $24,560
+                            </h3>
+
+                        <small class="text-muted">
+                                All time payments
+                            </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card dashboard-card">
+
+                <div class="card-body d-flex align-items-center">
+
+                    <div class="stat-icon bg-success bg-opacity-10 text-success">
+                        <i class="bi bi-arrow-down-circle"></i>
+                    </div>
+
+                    <div class="ms-3">
+
+                        <small class="text-muted">
+                                Completed
+                            </small>
+
+                        <h3 class="fw-bold mb-0">
+                                $22,450
+                            </h3>
+
+                        <small class="text-muted">
+                                91.4% of total
+                            </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card dashboard-card">
+
+                <div class="card-body d-flex align-items-center">
+
+                    <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+
+                    <div class="ms-3">
+
+                        <small class="text-muted">
+                                Pending
+                            </small>
+
+                        <h3 class="fw-bold mb-0">
+                                $1,890
+                            </h3>
+
+                        <small class="text-muted">
+                                7.7% of total
+                            </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card dashboard-card">
+
+                <div class="card-body d-flex align-items-center">
+
+                    <div class="stat-icon" style="background:#ede9fe;color:#7c3aed;">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </div>
+
+                    <div class="ms-3">
+
+                        <small class="text-muted">
+                                Refunded
+                            </small>
+
+                        <h3 class="fw-bold mb-0">
+                                $220
+                            </h3>
+
+                        <small class="text-muted">
+                                0.9% of total
+                            </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- STATS ROW END -->
+
+    <!-- FILTER SECTION -->
+
+    <div class="card dashboard-card mt-4">
+
+        <div class="card-body">
+
+            <div class="row g-3">
+
+                <!-- Search -->
+
+                <div class="col-lg-4">
+
+                    <div class="input-group">
+
+                        <span class="input-group-text bg-white border-end-0">
+                        <i class="bi bi-search text-secondary"></i>
+                    </span>
+
+                        <input type="text" id="searchInput" class="form-control border-start-0" placeholder="Search payments by case, receipt, or payer...">
+
+                    </div>
+
+                </div>
+
+                <!-- Date Range -->
+
+                <div class="col-lg-3">
+
+                    <div class="input-group">
+
+                        <span class="input-group-text bg-white">
+            <i class="bi bi-calendar3"></i>
+        </span>
+
+                        <input type="date" class="form-control" id="dateFilter">
+
+                    </div>
+
+                </div>
+                <!-- Status -->
+
+                <div class="col-lg-2">
+
+
+                    <select class="form-select" id="statusFilter">
+
+                        <option value="">
+                            All Status
+                        </option>
+
+                        <option value="Completed">
+                            Completed
+                        </option>
+
+                        <option value="Pending">
+                            Pending
+                        </option>
+
+                        <option value="Refunded">
+                            Refunded
+                        </option>
+
+                    </select>
+
+
+
+                </div>
+
+                <!-- Method -->
+
+                <div class="col-lg-2">
+
+                    <select class="form-select" id="methodFilter">
+
+                        <option value="">
+                            All Methods
+                        </option>
+
+                        <option value="Visa">
+                            Visa
+                        </option>
+
+                        <option value="Mastercard">
+                            Mastercard
+                        </option>
+
+                        <option value="Bank Transfer">
+                            Bank Transfer
+                        </option>
+
+                        <option value="E-Wallet">
+                            E-Wallet
+                        </option>
+
+                    </select>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="row mt-1 g g-4">
+
+        <!-- TABLE SECTION -->
+
+        <div class="col-lg-9">
+
+            <div class="card dashboard-card">
+
+                <div class="card-body p-0">
+
+                    <div class="table-responsive">
+
+                        <table class="table align-middle mb-0">
+
+                            <thead class="border-bottom">
+
+                                <tr>
+
+                                    <th class="ps-4">RECEIPT ID</th>
+                                    <th>CASE / PAYER</th>
+                                    <th>AMOUNT</th>
+                                    <th>METHOD</th>
+                                    <th>DATE</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIONS</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="paymentTableBody"></tbody>
+                        </table>
+
+                        <div class="d-flex justify-content-between align-items-center p-3 border-top">
+
+                            <small class="text-muted">
+        Showing 1 to 8 of 56 payments
+    </small>
+
+                            <nav>
+                                <ul class="pagination pagination-sm mb-0" id="pagination"></ul>
+                            </nav>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+
+
+        <!-- DETAILS PANEL -->
+
+        <div class="col-lg-3">
+
+            <div class="card dashboard-card">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <h5 class="fw-semibold mb-0">
+                        Payment Details
+                    </h5>
+
+                        <span id="detailStatus" class="badge bg-success-subtle text-success">
+Completed
+</span>
+
+                    </div>
+
+                    <hr>
+
+                    <small class="text-muted">
+                    Receipt ID
+                </small>
+
+
+
+                    <div class="d-flex align-items-center">
+
+                        <h6 id="detailReceipt">PAY-2025-0001</h6>
+
+                        <i class="bi bi-copy ms-2" onclick="copyReceipt()" style="cursor:pointer;color:#0d6efd;">
+</i>
+
+                    </div>
+
+                    <br>
+
+                    <small class="text-muted">
+                    Amount
+                </small>
+
+                    <h4 id="detailAmount">$550.00</h4>
+
+                    <br>
+
+                    <small class="text-muted">
+                    Method
+                </small>
+
+                    <p id="detailMethod">Visa •••• 4242</p>
+
+                    <hr>
+
+                    <h6 class="fw-semibold">
+                    Payer Information
+                </h6>
+
+                    <p id="detailPayer">John Doe</p>
+
+
+                    <small id="detailEmail">john@email.com</small>
+
+                    <hr>
+
+                    <h6 class="fw-semibold">
+                    Case Information
+                </h6>
+
+                    <p id="detailCase">Case #128</p>
+                    <small class="text-primary">
+                    View Case Details
+                </small>
+
+                    <hr>
+
+                    <button id="downloadReceiptBtn" class="btn btn-outline-primary w-100" onclick="downloadReceipt()">
+
+                        <i class="bi bi-download"></i> Download Receipt
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Record Payment Modal -->
+
+<div class="modal fade" id="paymentModal" tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+Record Payment
+</h5>
+
+                <button type="button" class="btn-close" data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            Receipt ID
+                        </label>
+
+                        <input type="text" class="form-control" id="newReceipt">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            Case Number
+                        </label>
+
+                        <input type="text" class="form-control" id="newCase">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            Payer Name
+                        </label>
+
+                        <input type="text" class="form-control" id="newPayer">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            Amount
+                        </label>
+
+                        <input type="number" class="form-control" id="newAmount">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            Method
+                        </label>
+
+                        <select class="form-select" id="newMethod">
+
+                            <option>Visa</option>
+                            <option>Mastercard</option>
+                            <option>Bank Transfer</option>
+                            <option>E-Wallet</option>
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">
+                            Status
+                        </label>
+
+                        <select class="form-select" id="newStatus">
+
+                            <option>Completed</option>
+                            <option>Pending</option>
+                            <option>Refunded</option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button class="btn btn-secondary" data-bs-dismiss="modal">
+                    Cancel
+                </button>
+
+                <button class="btn btn-primary" onclick="savePayment()">
+                    Save Payment
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %} {% block script-bottom %}
+<script>
+    const payments = [
+    {
+    id:"PAY-2025-0001",
+    caseNo:"Case #128",
+    payer:"John Doe",
+    amount:550,
+    method:"Visa",
+    date:"2025-05-20",
+    time:"10:15 AM",
+    status:"Completed",
+    email:"john.doe@email.com"
+    },
+    {
+    id:"PAY-2025-0002",
+    caseNo:"Case #126",
+    payer:"Jane Smith",
+    amount:300,
+    method:"Mastercard",
+    date:"2025-05-19",
+    time:"02:30 PM",
+    status:"Completed",
+    email:"jane@email.com"
+    },
+    {
+    id:"PAY-2025-0003",
+    caseNo:"Case #130",
+    payer:"Alex Johnson",
+    amount:750,
+    method:"Bank Transfer",
+    date:"2025-05-18",
+    time:"11:05 AM",
+    status:"Pending",
+    email:"alex@email.com"
+    },
+    {
+    id:"PAY-2025-0004",
+    caseNo:"Case #125",
+    payer:"Chris Brown",
+    amount:500,
+    method:"Visa",
+    date:"2025-05-17",
+    time:"09:20 AM",
+    status:"Completed",
+    email:"chris@email.com"
+    },
+    {
+    id:"PAY-2025-0005",
+    caseNo:"Case #122",
+    payer:"Emma Wilson",
+    amount:250,
+    method:"E-Wallet",
+    date:"2025-05-16",
+    time:"04:45 PM",
+    status:"Refunded",
+    email:"emma@email.com"
+    },
+    {
+    id:"PAY-2025-0006",
+    caseNo:"Case #129",
+    payer:"Robert King",
+    amount:620,
+    method:"Mastercard",
+    date:"2025-05-15",
+    time:"01:10 PM",
+    status:"Completed",
+    email:"robert@email.com"
+    },
+    {
+    id:"PAY-2025-0007",
+    caseNo:"Case #127",
+    payer:"Smith Cooper",
+    amount:410,
+    method:"Bank Transfer",
+    date:"2025-05-14",
+    time:"12:00 PM",
+    status:"Completed",
+    email:"smith@email.com"
+    },
+    {
+    id:"PAY-2025-0008",
+    caseNo:"Case #124",
+    payer:"Taylor Swift",
+    amount:580,
+    method:"Visa",
+    date:"2025-05-13",
+    time:"11:30 AM",
+    status:"Completed",
+    email:"taylor@email.com"
+    },
+    {
+    id:"PAY-2025-0009",
+    caseNo:"Case #121",
+    payer:"Mike Ross",
+    amount:900,
+    method:"Visa",
+    date:"2025-05-12",
+    time:"03:15 PM",
+    status:"Pending",
+    email:"mike@email.com"
+    },
+    {
+    id:"PAY-2025-0010",
+    caseNo:"Case #120",
+    payer:"David Miller",
+    amount:720,
+    method:"Bank Transfer",
+    date:"2025-05-11",
+    time:"10:45 AM",
+    status:"Completed",
+    email:"david@email.com"
+    }
+    ];
+    
+    
+    let editingPaymentId = null;
+    
+    let currentPage = 1;
+    const rowsPerPage = 8;
+    
+    
+    
+    
+    
+    function getFilteredPayments(){
+    
+    const search =
+    document.getElementById("searchInput")
+    .value.toLowerCase();
+    
+    const status =
+    document.getElementById("statusFilter")
+    .value;
+    
+    const method =
+    document.getElementById("methodFilter")
+    .value;
+    
+    
+    const selectedDate =
+    document.getElementById("dateFilter").value;
+    
+    
+    return payments.filter(payment=>{
+    
+    const matchesSearch =
+    payment.id.toLowerCase().includes(search) ||
+    payment.payer.toLowerCase().includes(search) ||
+    payment.caseNo.toLowerCase().includes(search);
+    
+    const matchesStatus =
+    !status || payment.status===status;
+    
+    const matchesMethod =
+    !method || payment.method===method;
+    
+    const matchesDate =
+    !selectedDate || payment.date === selectedDate;
+    
+    return matchesSearch &&
+           matchesStatus &&
+           matchesMethod &&
+           matchesDate;
+    });
+    
+    }
+    
+    
+    
+    function renderTable(){
+    
+    const filtered =
+    getFilteredPayments();
+    
+    const start =
+    (currentPage-1)*rowsPerPage;
+    
+    const end =
+    start+rowsPerPage;
+    
+    const pageData =
+    filtered.slice(start,end);
+    
+    let html = "";
+    
+    pageData.forEach(payment=>{
+    
+    html += `
+    <tr data-id="${payment.id}" style="cursor:pointer">
+    
+    <td>${payment.id}</td>
+    
+    <td>
+    <strong>${payment.caseNo}</strong><br>
+    <small>${payment.payer}</small>
+    </td>
+    
+    <td>$${payment.amount}</td>
+    
+    <td>${payment.method}</td>
+    
+    <td>
+    ${new Date(payment.date).toLocaleDateString('en-GB',{
+    day:'2-digit',
+    month:'short',
+    year:'numeric'
+    })}<br>
+    <small>${payment.time}</small>
+    </td>
+    
+    <td>
+    <span class="badge bg-success-subtle text-success">
+    ${payment.status}
+    </span>
+    </td>
+    
+    <td>
+    
+    <button
+    class="btn btn-sm btn-outline-primary"
+    onclick="editPayment('${payment.id}')">
+    
+    <i class="bi bi-pencil"></i>
+    
+    </button>
+    
+    </td>
+       
+    </tr>
+    `;
+    });
+    
+    document.getElementById("paymentTableBody").innerHTML = html;
+    
+    
+    
+    
+    document.querySelectorAll("#paymentTableBody tr").forEach(row=>{
+    
+    row.addEventListener("click",function(){
+    
+    const id = this.dataset.id;
+    
+    const payment =
+    payments.find(p=>p.id===id);
+    
+    
+    function showPaymentDetails(payment){
+    
+        document.getElementById("detailReceipt").textContent =
+        payment.id;
+    
+        document.getElementById("detailAmount").textContent =
+        "$" + payment.amount.toFixed(2);
+    
+        document.getElementById("detailMethod").textContent =
+        payment.method;
+    
+        document.getElementById("detailPayer").textContent =
+        payment.payer;
+    
+        document.getElementById("detailEmail").textContent =
+        payment.email;
+    
+        document.getElementById("detailCase").textContent =
+        payment.caseNo;
+    
+        document.getElementById("detailStatus").textContent =
+        payment.status;
+    }
+    showPaymentDetails(payment);
+    
+    });
+    
+    });
+    
+    function copyReceipt(){
+    
+        const receipt =
+        document.getElementById("detailReceipt").textContent;
+    
+        navigator.clipboard.writeText(receipt);
+    
+        alert("Receipt ID copied!");
+    }
+    
+    renderPagination(filtered.length);
+    
+    }
+    
+    
+    
+    
+    
+    
+    //const matchesDate =
+    //!selectedDate || payment.date === selectedDate;
+    
+    
+    function renderPagination(totalRows){
+    
+    const totalPages =
+    Math.ceil(totalRows/rowsPerPage);
+    
+    let html = "";
+    
+    for(let i=1;i<=totalPages;i++){
+    
+    html += `
+    <li class="page-item ${i===currentPage?'active':''}">
+    <button
+    class="page-link"
+    onclick="changePage(${i})">
+    ${i}
+    </button>
+    </li>
+    `;
+    
+    }
+    
+    document.getElementById("pagination")
+    .innerHTML = html;
+    
+    }
+    
+    function changePage(page){
+    
+    currentPage = page;
+    
+    renderTable();
+    
+    }
+    document
+    .getElementById("searchInput")
+    .addEventListener("input",()=>{
+    
+    currentPage = 1;
+    renderTable();
+    
+    });
+    
+    document
+    .getElementById("statusFilter")
+    .addEventListener("change",()=>{
+    
+    currentPage = 1;
+    renderTable();
+    
+    });
+    
+    
+    document
+    .getElementById("dateFilter")
+    .addEventListener("change",()=>{
+    
+        currentPage = 1;
+        renderTable();
+    
+    });
+    
+    
+    
+    document
+    .getElementById("methodFilter")
+    .addEventListener("change",()=>{
+    
+    currentPage = 1;
+    renderTable();
+    
+    });
+    
+    
+    
+    function showPaymentDetails(payment){
+    
+        document.getElementById("detailReceipt").textContent =
+        payment.id;
+    
+        document.getElementById("detailAmount").textContent =
+        "$" + payment.amount;
+    
+        document.getElementById("detailMethod").textContent =
+        payment.method;
+    
+        document.getElementById("detailPayer").textContent =
+        payment.payer;
+    
+        document.getElementById("detailEmail").textContent =
+        payment.email;
+    
+        document.getElementById("detailCase").textContent =
+        payment.caseNo;
+    }
+    
+    
+    function copyReceipt(){
+    
+        console.log("Copy clicked");
+    
+        const receipt =
+        document.getElementById("detailReceipt").textContent;
+    
+        navigator.clipboard.writeText(receipt);
+    
+        alert("Copied: " + receipt);
+    }
+    
+    
+    
+    function downloadReceipt(){
+    
+        const receipt =
+        document.getElementById("detailReceipt").textContent;
+    
+        const amount =
+        document.getElementById("detailAmount").textContent;
+    
+        const payer =
+        document.getElementById("detailPayer").textContent;
+    
+        const method =
+        document.getElementById("detailMethod").textContent;
+    
+        const content = `
+    Receipt ID: ${receipt}
+    
+    Payer: ${payer}
+    
+    Amount: ${amount}
+    
+    Method: ${method}
+    `;
+    
+        const blob = new Blob(
+            [content],
+            { type: "text/plain" }
+        );
+    
+        const link =
+        document.createElement("a");
+    
+        link.href =
+        URL.createObjectURL(blob);
+    
+        link.download =
+        receipt + ".txt";
+    
+        link.click();
+    }
+    
+    
+    
+    
+    
+    
+    function savePayment(){
+    
+        if(editingPaymentId){
+    
+            const payment =
+            payments.find(
+                p => p.id === editingPaymentId
+            );
+    
+            payment.caseNo =
+            document.getElementById("newCase").value;
+    
+            payment.payer =
+            document.getElementById("newPayer").value;
+    
+            payment.amount =
+            Number(
+                document.getElementById("newAmount").value
+            );
+    
+            payment.method =
+            document.getElementById("newMethod").value;
+    
+            payment.status =
+            document.getElementById("newStatus").value;
+    
+            editingPaymentId = null;
+    
+            renderTable();
+    
+            bootstrap.Modal.getInstance(
+                document.getElementById("paymentModal")
+            ).hide();
+    
+            return;
+        }
+    
+        const newPayment = {
+    
+            id: document.getElementById("newReceipt").value,
+    
+            caseNo: document.getElementById("newCase").value,
+    
+            payer: document.getElementById("newPayer").value,
+    
+            amount: Number(
+                document.getElementById("newAmount").value
+            ),
+    
+            method: document.getElementById("newMethod").value,
+    
+            status: document.getElementById("newStatus").value,
+    
+            email: "newpayer@email.com",
+    
+            date: new Date()
+                .toISOString()
+                .split("T")[0],
+    
+            time: new Date()
+                .toLocaleTimeString([],{
+                    hour:'2-digit',
+                    minute:'2-digit'
+                })
+    
+        };
+    
+        payments.unshift(newPayment);
+    
+        renderTable();
+    
+        bootstrap.Modal.getInstance(
+            document.getElementById("paymentModal")
+        ).hide();
+    }
+    
+    function editPayment(id){
+    
+    const payment =
+    payments.find(p => p.id === id);
+    
+    editingPaymentId = id;
+    
+    document.getElementById("newReceipt").value =
+    payment.id;
+    
+    document.getElementById("newCase").value =
+    payment.caseNo;
+    
+    document.getElementById("newPayer").value =
+    payment.payer;
+    
+    document.getElementById("newAmount").value =
+    payment.amount;
+    
+    document.getElementById("newMethod").value =
+    payment.method;
+    
+    document.getElementById("newStatus").value =
+    payment.status;
+    
+    const modal =
+    new bootstrap.Modal(
+    document.getElementById("paymentModal")
+    );
+    
+    modal.show();
+    
+    }
+    renderTable();
+</script>
+
+
+{% endblock %}
