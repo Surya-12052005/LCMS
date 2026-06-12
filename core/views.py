@@ -146,3 +146,14 @@ class CourtListView(LoginRequiredMixin, ListView):
 
     def get_queryset(self):
         return self.request.user.courts.all()
+    
+
+class CourtCreateView(LoginRequiredMixin, CreateView):
+    model = Court
+    template_name = 'core/court_create.html'
+    fields = ['name']
+    success_url = reverse_lazy('court-list')
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        return super().form_valid(form)
