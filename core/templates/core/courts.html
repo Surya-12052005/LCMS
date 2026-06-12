@@ -14,6 +14,7 @@ Check court model in models.py for field names<br>
     {% for court in courts %}
         <li>{{ court }}</li>
         <a href="{% url 'court-update' court.pk %}" class="btn btn-success btn-sm">Edit</a>
+        <a href="{% url 'court-delete' court.pk %}" class="btn btn-danger btn-sm">Delete</a>
     {% empty %}
         <li>No court found.</li>
     {% endfor %}
