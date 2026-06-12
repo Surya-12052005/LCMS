@@ -178,6 +178,12 @@ class CourtDeleteView(LoginRequiredMixin, DeleteView):
     success_url = reverse_lazy('court-list')
 
 
+class AdvocateListView(LoginRequiredMixin, ListView):
+    model = Advocate
+    context_object_name = 'advocates'
+
+    def get_queryset(self):
+        return self.request.user.advocates.all()
 
 
 def payments(request):

@@ -17,7 +17,7 @@ urlpatterns = [
         'cases/<int:pk>/delete/', views.UserCaseDeleteView.as_view(), name='case-delete'
     ),
     path('clients/', views.UserClientListView.as_view(), name='client-list'),
-    path('advocates/', views.UserAdvocateListView.as_view(), name='advocate-list'),
+    path('advocates/', views.AdvocateListView.as_view(), name='advocate-list'),
     path('clients/create/', views.UserClientCreateView.as_view(), name='client-create'),
     # path('clients/<int:pk>/', views.UserClientDetailView.as_view(), name='client-detail'),
     path(
