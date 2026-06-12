@@ -1,0 +1,15 @@
+{% extends 'core/dashboard.html' %}
+
+{% block title %}Advocates | LCMS{% endblock %}
+
+{% block content %}
+<h1>My Advocates</h1>
+
+<ul>
+    {% for advocate in advocates %}
+    <li>{{ advocate }}</li>
+    {% empty %}
+    <li>No advocates found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
