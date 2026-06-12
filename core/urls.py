@@ -42,4 +42,5 @@ urlpatterns = [
         views.CourtDeleteView.as_view(),
         name='court-delete',
     ),
+    path('payments/', views.payments, name='payments'),
 ]
