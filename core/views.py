@@ -176,3 +176,9 @@ class CourtUpdateView(LoginRequiredMixin, UpdateView):
 class CourtDeleteView(LoginRequiredMixin, DeleteView):
     model = Court
     success_url = reverse_lazy('court-list')
+
+
+
+
+def payments(request):
+    return render(request, 'core/payments.html')
