@@ -2,20 +2,22 @@
 
 {% block title %}Dashboard | {{ user.username }}{% endblock %}
 
-{% block navbar %}
-    {% include 'core/components/navbar.html' %}
-{% endblock %}
-
-{% block sidebar %}
-    {% include 'core/components/sidebar.html' %}
-{% endblock %}
-
 {% block content %}
-    <h1 class="d-flex ">Welcome, {{ user.username }}!</h1>
-    <p>This is your dashboard.</p>
+    {% include 'core/components/navbar.html' %}
+    
+    <div class="d-flex">
+        {% include 'core/components/sidebar.html' %}
+        
+        <div class="flex-grow-1 p-4">
+            {% block main-content %}
+                <h4>Welcome, {{ user.username }}</h4>
+                <p>This is your dashboard.</p>
+            {% endblock %}
+        </div>
+    </div>
 {% endblock %}
 
-{% block script-bottom %}
+{% block script %}
 <script>
     function toggleSidebar() {
         alert("Sidebar button clicked");
