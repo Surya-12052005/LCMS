@@ -150,7 +150,6 @@ class UserClientDeleteView(LoginRequiredMixin, DeleteView):
 
 class CourtListView(LoginRequiredMixin, ListView):
     model = Court
-    template_name = 'core/courts.html'
     context_object_name = 'courts'
 
     def get_queryset(self):
