@@ -161,8 +161,20 @@
     </div>
 
     <!-- Page Content Box -->
-    <div id="page-content-wrapper" class="w-100 bg-white">
+    <div id="page-content-wrapper" class="w-100 bg-light">
         {% include 'core/components/navbar.html' %}
+
+        <!-- {% block breadcrumb %}
+            <div class="mt-2 mx-3">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="#">Library</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Data</li>
+                    </ol>
+                </nav>
+            </div>
+        {% endblock %} -->
 
         {% block main-content %}
             <h2>Main Content Area</h2>
