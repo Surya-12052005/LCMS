@@ -1,0 +1,1059 @@
+div class="container-fluid advocate-page py-4">
+    <div class="advocate-header d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Advocates</h2>
+            <p class="text-muted mb-0">
+                Manage all advocates and their details
+            </p>
+        </div>
+
+        <button
+            class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#addAdvocateModal">
+
+            <i class="bi bi-plus-lg"></i>
+            Add Advocate
+
+        </button>
+
+    </div>
+    <div class="row g-4 mb-4">
+
+        <div class="col-lg-3 col-md-6">
+            <div class="advocate-stats-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <p class="advocate-card-title">
+                            Total Advocates
+                        </p>
+
+                        <h3>45</h3>
+
+                        <small class="text-muted">
+                            All registered advocates
+                        </small>
+                    </div>
+
+                    <div class="advocate-card-icon bg-primary-subtle">
+                        <i class="bi bi-person-workspace text-primary"></i>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="advocate-stats-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <p class="advocate-card-title">
+                            Active Advocates
+                        </p>
+
+                        <h3>38</h3>
+
+                        <small class="text-muted">
+                            Currently active
+                        </small>
+                    </div>
+
+                    <div class="advocate-card-icon bg-success-subtle">
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="advocate-stats-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <p class="advocate-card-title">
+                            New This Month
+                        </p>
+
+                        <h3>07</h3>
+
+                        <small class="text-muted">
+                            Recently joined
+                        </small>
+                    </div>
+
+                    <div class="advocate-card-icon bg-warning-subtle">
+                        <i class="bi bi-person-plus-fill text-warning"></i>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+            <div class="advocate-stats-card">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <p class="advocate-card-title">
+                            Senior Advocates
+                        </p>
+
+                        <h3>12</h3>
+
+                        <small class="text-muted">
+                            Experienced advocates
+                        </small>
+                    </div>
+
+                    <div class="advocate-card-icon bg-info-subtle">
+                        <i class="bi bi-award-fill text-info"></i>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+   <div class="row">
+
+        <div class="col-lg-9">
+
+            <div class="advocate-table-section">
+
+                <div class="advocate-filter-section">
+                    <div class="row g-3">
+                        <div class="col-lg-4">
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="bi bi-search"></i>
+                                </span>
+
+                                <input
+                                    type="text"
+                                    id="advocateSearch"
+                                    class="form-control"
+                                    placeholder="Search advocate">
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-2">
+
+                            <select class="form-select">
+                                <option>All Courts</option>
+                                <option>High Court</option>
+                                <option>District Court</option>
+                            </select>
+
+                        </div>
+
+                        <div class="col-lg-2">
+
+                            <select class="form-select">
+                                <option>Specialization</option>
+                                <option>Criminal Law</option>
+                                <option>Civil Law</option>
+                            </select>
+
+                        </div>
+
+                        <div class="col-lg-2">
+
+                            <select class="form-select">
+                                <option>Status</option>
+                                <option>Active</option>
+                                <option>Inactive</option>
+                            </select>
+
+                        </div>
+
+                        <div class="col-lg-2">
+                            <input
+                                type="date"
+                                class="form-control">
+                        </div>
+
+                    </div>
+
+                </div>
+
+        
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>NAME</th>
+                            <th>SPECIALIZATION</th>
+                            <th>COURT</th>
+                            <th>EXPERIENCE</th>
+                            <th>STATUS</th>
+                            <th>ACTION</th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="advocateTable">
+
+                        <tr class="advocate-row">
+
+                            <td>ADV001</td>
+
+                            <td>
+
+                                <div class="d-flex align-items-center">
+
+                                    <div class="advocate-avatar-placeholder">
+                                        <i class="bi bi-person-fill"></i>
+                                    </div>
+
+                                    <div class="ms-3">
+
+                                        <div class="fw-semibold">
+                                            John Doe
+                                        </div>
+
+                                        <small class="text-muted">
+                                            john@gmail.com
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+                            <td>Criminal Law</td>
+
+                            <td>High Court</td>
+
+                            <td>8 Years</td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+                                    Active
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <div class="dropdown">
+
+                                    <button
+                                        class="btn btn-light btn-sm"
+                                        data-bs-toggle="dropdown">
+
+                                        <i class="bi bi-three-dots-vertical"></i>
+
+                                    </button>
+
+                                    <ul class="dropdown-menu">
+
+                                        <li>
+                                            <a class="dropdown-item" href="#">
+                                                <i class="bi bi-eye"></i>
+                                                View
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item" href="#">
+                                                <i class="bi bi-pencil"></i>
+                                                Edit
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item text-danger" href="#">
+                                                <i class="bi bi-trash"></i>
+                                                Delete
+                                            </a>
+                                        </li>
+
+                                    </ul>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="advocate-details-panel">
+
+                <div class="text-center">
+
+                    <div class="advocate-profile-placeholder">
+
+                        <i class="bi bi-person-fill"></i>
+
+                    </div>
+
+                    <h5 class="mt-3">
+                        John Doe
+                    </h5>
+
+                    <span class="badge bg-success">
+                        Active
+                    </span>
+
+                </div>
+
+                <hr>
+
+                <div class="advocate-detail-item">
+                    <strong>Email</strong>
+                    <p>john@gmail.com</p>
+                </div>
+
+                <div class="advocate-detail-item">
+                    <strong>Phone</strong>
+                    <p>+91 9876543210</p>
+                </div>
+
+                <div class="advocate-detail-item">
+                    <strong>Specialization</strong>
+                    <p>Criminal Law</p>
+                </div>
+
+                <div class="advocate-detail-item">
+                    <strong>Court</strong>
+                    <p>High Court</p>
+                </div>
+
+                <div class="advocate-detail-item">
+                    <strong>Experience</strong>
+                    <p>8 Years</p>
+                </div>
+
+                <button class="btn btn-outline-primary w-100">
+                    <i class="bi bi-eye"></i>
+                    View Full Profile
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div
+    class="modal fade"
+    id="addAdvocateModal">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Add Advocate
+                </h5>
+
+                <button
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+           <div class="modal-body">
+
+    <input
+        id="advocateName"
+        class="form-control mb-3"
+        placeholder="Full Name">
+
+    <input
+        id="advocateEmail"
+        class="form-control mb-3"
+        placeholder="Email">
+
+    <input
+        id="advocatePhone"
+        class="form-control mb-3"
+        placeholder="Phone Number">
+
+    <select
+        id="advocateCourt"
+        class="form-select mb-3">
+
+        <option value="">Select Court</option>
+        <option>High Court</option>
+        <option>District Court</option>
+        <option>Family Court</option>
+        <option>Industrial Court</option>
+
+    </select>
+
+    <select
+        id="advocateSpecialization"
+        class="form-select mb-3">
+
+        <option value="">Select Specialization</option>
+        <option>Criminal Law</option>
+        <option>Civil Law</option>
+        <option>Corporate Law</option>
+        <option>Family Law</option>
+
+    </select>
+
+    <button
+        id="saveAdvocateBtn"
+        class="btn btn-primary w-100">
+
+        Save Advocate
+
+    </button>
+
+</div>
+
+        </div>
+
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="advocate.js"></script>
+
+
+
+{% comment %} advocate.css {% endcomment %}
+
+body {
+    background-color: #f5f7fb;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.advocate-page {
+    min-height: 100vh;
+}
+
+.advocate-header h2 {
+    font-weight: 700;
+    color: #212529;
+}
+
+.advocate-header p {
+    font-size: 14px;
+}
+
+.advocate-stats-card{
+    padding:24px;
+    min-height:140px;
+}
+
+.advocate-stats-card:hover {
+    transform: translateY(-3px);
+}
+
+.advocate-card-title {
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.advocate-stats-card h3 {
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.advocate-card-icon{
+    width:60px;
+    height:60px;
+}
+
+.advocate-card-icon i{
+    font-size:28px;
+}
+
+
+.advocate-table-section {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.advocate-filter-section {
+    margin-bottom: 25px;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6c757d;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.table tbody td {
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+
+.advocate-avatar-placeholder {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.advocate-avatar-placeholder i {
+    font-size: 18px;
+    color: #6c757d;
+}
+
+
+.advocate-details-panel {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    height: 100%;
+}
+
+.advocate-profile-placeholder {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #eef2ff;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.advocate-profile-placeholder i {
+    font-size: 38px;
+    color: #4f46e5;
+}
+
+.advocate-detail-item {
+    margin-bottom: 15px;
+}
+
+.advocate-detail-item strong {
+    display: block;
+    font-size: 13px;
+    color: #6c757d;
+    margin-bottom: 4px;
+}
+
+.advocate-detail-item p {
+    margin: 0;
+    font-size: 14px;
+    color: #212529;
+}
+
+
+.btn-primary {
+    border-radius: 10px;
+}
+
+.btn-outline-primary {
+    border-radius: 10px;
+}
+
+.btn-light {
+    border: 1px solid #dee2e6;
+}
+
+
+.dropdown-menu {
+    border-radius: 12px;
+    border: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.dropdown-item {
+    font-size: 14px;
+}
+
+.dropdown-item i {
+    margin-right: 8px;
+}
+
+.input-group-text {
+    background: white;
+}
+
+#advocateSearch {
+    border-left: none;
+}
+
+
+.modal-content {
+    border: none;
+    border-radius: 16px;
+}
+
+.modal-header {
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.badge {
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+
+@media (max-width: 992px) {
+
+    .advocate-details-panel {
+        margin-top: 20px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .advocate-header {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 15px;
+    }
+
+    .advocate-card-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .advocate-card-icon i {
+        font-size: 20px;
+    }
+
+}
+
+
+
+
+{% comment %} advocate.js {% endcomment %}
+
+const advocateSearch =
+document.getElementById("advocateSearch");
+
+if (advocateSearch) {
+
+    advocateSearch.addEventListener(
+        "keyup",
+        function () {
+
+            const searchValue =
+            this.value.toLowerCase();
+
+            const advocateRows =
+            document.querySelectorAll(
+                "#advocateTable tr"
+            );
+
+            advocateRows.forEach(
+                (row) => {
+
+                    const rowText =
+                    row.innerText.toLowerCase();
+
+                    row.style.display =
+                    rowText.includes(searchValue)
+                    ? ""
+                    : "none";
+
+                }
+            );
+
+        }
+    );
+
+}
+
+function attachRowClickEvents() {
+
+    const advocateRows =
+    document.querySelectorAll(
+        ".advocate-row"
+    );
+
+    advocateRows.forEach(
+        (row) => {
+
+            row.addEventListener(
+                "click",
+                function () {
+
+                    const cells =
+                    this.querySelectorAll("td");
+
+                    if (
+                        cells.length < 5
+                    ) {
+                        return;
+                    }
+
+                    const name =
+                    cells[1]
+                    .querySelector(".fw-semibold")
+                    ?.innerText || "";
+
+                    const email =
+                    cells[1]
+                    .querySelector("small")
+                    ?.innerText || "";
+
+                    const specialization =
+                    cells[2].innerText;
+
+                    const court =
+                    cells[3].innerText;
+
+                    const experience =
+                    cells[4].innerText;
+
+                    document.querySelector(
+                        ".advocate-details-panel h5"
+                    ).innerText = name;
+
+                    const details =
+                    document.querySelectorAll(
+                        ".advocate-detail-item p"
+                    );
+
+                    if (
+                        details.length >= 5
+                    ) {
+
+                        details[0].innerText =
+                        email;
+
+                        details[1].innerText =
+                        "+91 9876543210";
+
+                        details[2].innerText =
+                        specialization;
+
+                        details[3].innerText =
+                        court;
+
+                        details[4].innerText =
+                        experience;
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+}
+
+attachRowClickEvents();
+const saveAdvocateBtn =
+document.getElementById(
+    "saveAdvocateBtn"
+);
+
+if (saveAdvocateBtn) {
+
+    saveAdvocateBtn.addEventListener(
+        "click",
+        function () {
+
+            const name =
+            document.getElementById(
+                "advocateName"
+            ).value.trim();
+
+            const email =
+            document.getElementById(
+                "advocateEmail"
+            ).value.trim();
+
+            const phone =
+            document.getElementById(
+                "advocatePhone"
+            ).value.trim();
+
+            const court =
+            document.getElementById(
+                "advocateCourt"
+            ).value;
+
+            const specialization =
+            document.getElementById(
+                "advocateSpecialization"
+            ).value;
+
+            if (
+                !name ||
+                !email ||
+                !phone ||
+                !court ||
+                !specialization
+            ) {
+
+                alert(
+                    "Please fill all fields"
+                );
+
+                return;
+
+            }
+
+            const advocateTable =
+            document.getElementById(
+                "advocateTable"
+            );
+
+            const advocateId =
+            "ADV" +
+            Math.floor(
+                Math.random() * 9000 + 1000
+            );
+
+            const newRow =
+            document.createElement(
+                "tr"
+            );
+
+            newRow.classList.add(
+                "advocate-row"
+            );
+
+            newRow.innerHTML = `
+                <td>${advocateId}</td>
+
+                <td>
+                    <div class="d-flex align-items-center">
+
+                        <div class="advocate-avatar-placeholder">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+
+                        <div class="ms-3">
+
+                            <div class="fw-semibold">
+                                ${name}
+                            </div>
+
+                            <small class="text-muted">
+                                ${email}
+                            </small>
+
+                        </div>
+
+                    </div>
+                </td>
+
+                <td>${specialization}</td>
+
+                <td>${court}</td>
+
+                <td>0 Years</td>
+
+                <td>
+                    <span class="badge bg-success">
+                        Active
+                    </span>
+                </td>
+
+                <td>
+
+                    <div class="dropdown">
+
+                        <button
+                            class="btn btn-light btn-sm"
+                            data-bs-toggle="dropdown">
+
+                            <i class="bi bi-three-dots-vertical"></i>
+
+                        </button>
+
+                        <ul class="dropdown-menu">
+
+                            <li>
+                                <a class="dropdown-item view-advocate" href="#">
+                                    View
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item edit-advocate" href="#">
+                                    Edit
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item delete-advocate text-danger" href="#">
+                                    Delete
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+                </td>
+            `;
+
+            advocateTable.appendChild(
+                newRow
+            );
+
+            attachRowClickEvents();
+
+            document.getElementById(
+                "advocateName"
+            ).value = "";
+
+            document.getElementById(
+                "advocateEmail"
+            ).value = "";
+
+            document.getElementById(
+                "advocatePhone"
+            ).value = "";
+
+            document.getElementById(
+                "advocateCourt"
+            ).selectedIndex = 0;
+
+            document.getElementById(
+                "advocateSpecialization"
+            ).selectedIndex = 0;
+
+            alert(
+                "Advocate Added Successfully"
+            );
+
+            const modal =
+            bootstrap.Modal.getInstance(
+                document.getElementById(
+                    "addAdvocateModal"
+                )
+            );
+
+            if (modal) {
+                modal.hide();
+            }
+
+        }
+    );
+
+}
+document.addEventListener(
+    "click",
+    function (event) {
+
+        if (
+            event.target.classList.contains(
+                "delete-advocate"
+            )
+        ) {
+
+            event.preventDefault();
+
+            if (
+                confirm(
+                    "Delete this advocate?"
+                )
+            ) {
+
+                const row =
+                event.target.closest("tr");
+
+                row.remove();
+
+            }
+
+        }
+
+        if (
+            event.target.classList.contains(
+                "view-advocate"
+            )
+        ) {
+
+            event.preventDefault();
+
+            alert(
+                "View Profile Feature"
+            );
+
+        }
+
+        if (
+            event.target.classList.contains(
+                "edit-advocate"
+            )
+        ) {
+
+            event.preventDefault();
+
+            alert(
+                "Edit Advocate Feature"
+            );
+
+        }
+
+    }
+);
+window.addEventListener(
+    "load",
+    function () {
+
+        console.log(
+            "Advocate Dashboard Loaded"
+        );
+
+    }
+);
