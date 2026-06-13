@@ -48,8 +48,8 @@
 
         /* --- Active Item & Left Side Indicator --- */
         #sidebar .list-group-item.active {
-            color: #212529 !important;            /* Primary blue text */
-            /* Creates a 4px solid left indicator without disrupting text alignment */
+            color: #212529 !important; 
+            /* background-color: #eceef0 !important; */
             box-shadow: inset 4px 0 0 0 #0d6efd; 
         }
 
@@ -79,32 +79,46 @@
         #sidebar.collapsed .list-group-item i {
             margin-right: -10px !important; /* Strips spacing from icons */
         }
+
+        .dropdown-menu {
+            padding: 0.5rem;
+        }
+
+        .dropdown-item {
+            border-radius: 0.5rem;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .dropdown-item:active {
+            background-color: #e9ecef;
+            color: #212529;
+        }
+
+        .logout:hover {
+            background-color: #f8d7da;
+        }
     </style>
 {% endblock %}
 
 {% block content %}
-{% include 'core/components/navbar.html' %}
-
 <div class="d-flex" id="wrapper">
     <!-- Sidebar -->
     <div class="bg-white border-end vh-100 sticky-top" id="sidebar">
         <script>
             if (localStorage.getItem("sidebarStatus") === "collapsed") {
                 document.getElementById("sidebar").classList.add("collapsed");
-                // This stops the animation from playing on initial load
-                document.getElementById("sidebar").style.transition = "none"; 
             }
         </script>
 
-        <div class="sidebar-heading p-3 d-flex justify-content-between align-items-center">
-            <!-- <span class="text-truncate fw-bold logo-text text-dark">Brand</span> -->
-            <!-- <button class="btn" id="sidebarToggle">
-                <i class="bi bi-caret-left-square fs-5"></i>
-            </button> -->
-        </div>
+        <!-- <div class="sidebar-heading p-3 d-flex justify-content-between align-items-center">
+            <span class="text-truncate fw-bold logo-text text-dark">Brand</span>
+            <button class="btn" id="sidebarToggle">
+                <i class="bi bi-box-arrow-in-left fs-5"></i>
+            </button>
+        </div> -->
 
         <div class="list-group list-group-flush">
-            <a href="{% url 'case-list' %}" class="list-group-item list-group-item-action p-3 border-0 active">
+            <a href="{% url 'case-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'case-list' %}active{% endif %}" data-bs-toggle="tooltip" title="Cases">
                 <i class="bi bi-briefcase me-2"></i><span>Cases</span>
             </a>
 
@@ -112,11 +126,11 @@
                 <i class="bi bi-calendar-event me-2"></i><span>Hearings</span>
             </a>
 
-            <a href="{% url 'client-list' %}" class="list-group-item list-group-item-action p-3 border-0">
+            <a href="{% url 'client-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'client-list' %}active{% endif %}" data-bs-toggle="tooltip" title="Clients">
                 <i class="bi bi-file-person me-2"></i><span>Clients</span>
             </a>
 
-            <a href="{% url 'advocate-list' %}" class="list-group-item list-group-item-action p-3 border-0">
+            <a href="{% url 'advocate-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'advocate-list' %}active{% endif %}" data-bs-toggle="tooltip" title="Advocates">
                 <i class="bi bi-people me-2"></i><span>Advocates</span>
             </a>
 
@@ -128,7 +142,7 @@
                 <i class="bi bi-wallet2 me-2"></i><span>Payments</span>
             </a>
 
-            <a href="{% url 'court-list' %}" class="list-group-item list-group-item-action p-3 border-0">
+            <a href="{% url 'court-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'court-list' %}active{% endif %}" data-bs-toggle="tooltip" title="Courts">
                 <i class="bi bi-bank me-2"></i><span>Courts</span>
             </a>
 
@@ -147,7 +161,9 @@
     </div>
 
     <!-- Page Content Box -->
-    <div id="page-content-wrapper" class="p-4 w-100 bg-white">
+    <div id="page-content-wrapper" class="w-100 bg-white">
+        {% include 'core/components/navbar.html' %}
+
         {% block main-content %}
             <h2>Main Content Area</h2>
             <p>The sidebar now sports a clean, light theme with a left-side selection indicator.</p>
@@ -159,6 +175,9 @@
 
 {% block script %}
     <script>
+        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+        
         document.addEventListener("DOMContentLoaded", function () {
             const sidebarToggle = document.getElementById("sidebarToggle");
             const sidebar = document.getElementById("sidebar");
@@ -167,20 +186,20 @@
                 const toggleIcon = sidebarToggle.querySelector("i");
 
                 if (sidebar.classList.contains("collapsed")) {
-                    toggleIcon.classList.remove("bi-caret-left-square");
-                    toggleIcon.classList.add("bi-caret-right-square");
+                    toggleIcon.classList.remove("bi-box-arrow-in-left");
+                    toggleIcon.classList.add("bi-box-arrow-in-right");
                 }
 
                 sidebarToggle.addEventListener("click", function () {
                     sidebar.classList.toggle("collapsed");
 
                     if (sidebar.classList.contains("collapsed")) {
-                        toggleIcon.classList.remove("bi-caret-left-square");
-                        toggleIcon.classList.add("bi-caret-right-square");
+                        toggleIcon.classList.remove("bi-box-arrow-in-left");
+                        toggleIcon.classList.add("bi-box-arrow-in-right");
                         localStorage.setItem("sidebarStatus", "collapsed");
                     } else {
-                        toggleIcon.classList.remove("bi-caret-right-square");
-                        toggleIcon.classList.add("bi-caret-left-square");
+                        toggleIcon.classList.remove("bi-box-arrow-in-right");
+                        toggleIcon.classList.add("bi-box-arrow-in-left");
                         localStorage.setItem("sidebarStatus", "expanded");
                     }
                 });
