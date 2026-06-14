@@ -42,6 +42,10 @@ class Client(models.Model):
     def __str__(self):
         return self.name
 
+    def save(self, *args, **kwargs):
+        self.email = self.email.strip().lower()
+        super().save(*args, **kwargs)
+
 
 # ---------------------------------------------------------------------------
 # 2. COURT
@@ -98,6 +102,10 @@ class Advocate(models.Model):
 
     def __str__(self):
         return self.name
+
+    def save(self, *args, **kwargs):
+        self.email = self.email.strip().lower()
+        super().save(*args, **kwargs)
 
 
 # ---------------------------------------------------------------------------
@@ -170,10 +178,12 @@ class Case(models.Model):
     ]
 
     # ---- core ----
-    client = models.ForeignKey(Client, on_delete=models.PROTECT, related_name='cases')
+    clients = models.ManyToManyField(
+        Client, through='CaseClient', related_name='cases'
+    )
     court = models.ForeignKey(Court, on_delete=models.PROTECT, related_name='cases')
-    advocate = models.ForeignKey(
-        Advocate, on_delete=models.PROTECT, related_name='cases'
+    advocates = models.ManyToManyField(
+        Advocate, through='CaseAdvocate', related_name='cases'
     )
     cnr_number = models.CharField(
         max_length=20, blank=True, null=True, unique=True, verbose_name='CNR number'
@@ -257,6 +267,92 @@ class Case(models.Model):
             .order_by('hearing_date')
             .first()
         )
+
+
+# ---------------------------------------------------------------------------
+# 7B. CASE CLIENT (through-table for Case <-> Client many-to-many)
+# ---------------------------------------------------------------------------
+
+
+class CaseClient(models.Model):
+    """
+    Links a Case to one or more Clients.
+
+    Several Indian court cases are filed jointly by multiple
+    co-complainants/petitioners (or a firm and its officer), which previously
+    caused `case_number` uniqueness violations when each was imported as a
+    separate Case row sharing the same case number. This through-table lets a
+    single Case row be associated with multiple Client rows instead.
+    """
+
+    case = models.ForeignKey(
+        Case, on_delete=models.CASCADE, related_name='case_clients'
+    )
+    client = models.ForeignKey(
+        Client, on_delete=models.CASCADE, related_name='client_cases'
+    )
+    is_primary = models.BooleanField(
+        default=False,
+        help_text='Marks the primary/lead client for this case, if applicable.',
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-is_primary', 'id']
+        verbose_name = 'Case Client'
+        verbose_name_plural = 'Case Clients'
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=['case', 'client'], name='unique_case_client'
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.case.case_number} — {self.client.name}'
+
+
+# ---------------------------------------------------------------------------
+# 7C. CASE ADVOCATE (through-table for Case <-> Advocate many-to-many)
+# ---------------------------------------------------------------------------
+
+
+class CaseAdvocate(models.Model):
+    """
+    Links a Case to one or more Advocates.
+
+    Some cases are handled by more than one advocate (co-counsel on the same
+    matter), which previously caused `case_number` uniqueness violations when
+    each was imported as a separate Case row sharing the same case number.
+    This through-table lets a single Case row be associated with multiple
+    Advocate rows instead.
+    """
+
+    case = models.ForeignKey(
+        Case, on_delete=models.CASCADE, related_name='case_advocates'
+    )
+    advocate = models.ForeignKey(
+        Advocate, on_delete=models.CASCADE, related_name='advocate_cases'
+    )
+    is_primary = models.BooleanField(
+        default=False,
+        help_text='Marks the primary/lead advocate for this case, if applicable.',
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-is_primary', 'id']
+        verbose_name = 'Case Advocate'
+        verbose_name_plural = 'Case Advocates'
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=['case', 'advocate'], name='unique_case_advocate'
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.case.case_number} — {self.advocate.name}'
 
 
 # ---------------------------------------------------------------------------
