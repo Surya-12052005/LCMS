@@ -49,7 +49,7 @@
         /* --- Active Item & Left Side Indicator --- */
         #sidebar .list-group-item.active {
             color: #212529 !important; 
-            /* background-color: #eceef0 !important; */
+            background-color: #eceef0 !important;
             box-shadow: inset 4px 0 0 0 #0d6efd; 
         }
 
@@ -113,7 +113,7 @@
         <!-- <div class="sidebar-heading p-3 d-flex justify-content-between align-items-center">
             <span class="text-truncate fw-bold logo-text text-dark">Brand</span>
             <button class="btn" id="sidebarToggle">
-                <i class="bi bi-box-arrow-in-left fs-5"></i>
+                <i class="bi bi-arrow-bar-left fs-5"></i>
             </button>
         </div> -->
 
@@ -198,20 +198,20 @@
                 const toggleIcon = sidebarToggle.querySelector("i");
 
                 if (sidebar.classList.contains("collapsed")) {
-                    toggleIcon.classList.remove("bi-box-arrow-in-left");
-                    toggleIcon.classList.add("bi-box-arrow-in-right");
+                    toggleIcon.classList.remove("bi-arrow-bar-left");
+                    toggleIcon.classList.add("bi-arrow-bar-right");
                 }
 
                 sidebarToggle.addEventListener("click", function () {
                     sidebar.classList.toggle("collapsed");
 
                     if (sidebar.classList.contains("collapsed")) {
-                        toggleIcon.classList.remove("bi-box-arrow-in-left");
-                        toggleIcon.classList.add("bi-box-arrow-in-right");
+                        toggleIcon.classList.remove("bi-arrow-bar-left");
+                        toggleIcon.classList.add("bi-arrow-bar-right");
                         localStorage.setItem("sidebarStatus", "collapsed");
                     } else {
-                        toggleIcon.classList.remove("bi-box-arrow-in-right");
-                        toggleIcon.classList.add("bi-box-arrow-in-left");
+                        toggleIcon.classList.remove("bi-arrow-bar-right");
+                        toggleIcon.classList.add("bi-arrow-bar-left");
                         localStorage.setItem("sidebarStatus", "expanded");
                     }
                 });
