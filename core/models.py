@@ -190,7 +190,6 @@ class Case(models.Model):
     )
     case_number = models.CharField(
         max_length=20,
-        unique=True,
     )
     file_name = models.CharField(
         max_length=100,
@@ -242,6 +241,13 @@ class Case(models.Model):
         ordering = ['-created_at']
         verbose_name = 'Case'
         verbose_name_plural = 'Cases'
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=['case_number', 'court'],
+                name='unique_case_per_court',
+            )
+        ]
 
     def __str__(self):
         return f'{self.case_number}'
