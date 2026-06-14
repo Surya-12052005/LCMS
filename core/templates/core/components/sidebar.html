@@ -1,0 +1,95 @@
+{% block style %}
+<style>
+    .custom-shadow {
+        background-color: transparent;
+        box-shadow: none;
+        transition: all 0.2s ease;
+    }
+
+    .custom-shadow:hover {
+        background-color: #f1f3f5;
+        color: #000 !important;
+    }
+
+    .custom-shadow:active {
+        background-color: #e9ecef;
+    }
+
+    .custom-shadow:focus {
+        box-shadow: none !important;
+        outline: none;
+    }
+
+    .nav-link i {
+        font-size: 18px;
+    }
+</style>
+{% endblock %}
+
+<div class="bg-white border-end p-2 h-100" style="width: 250px">
+
+    <ul class="nav flex-column">
+
+        <li class="nav-item mt-2 mb-2">
+            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'case-list' %}">
+                <i class="bi bi-briefcase"></i> Cases
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="#">
+                <i class="bi bi-calendar-event"></i> Hearings
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'client-list' %}">
+                <i class="bi bi-file-person"></i> Clients
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'advocate-list' %}">
+                <i class="bi bi-people"></i> Advocates
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'payments' %}">
+                <i class="bi bi-wallet2"></i> Payments
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="#">
+                <i class="bi bi-currency-rupee"></i> Expenses
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="#">
+                <i class="bi bi-card-text"></i> Case Types
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'court-list' %}">
+                <i class="bi bi-bank"></i> Courts
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="#">
+                <i class="bi bi-tag"></i> Expenses Types
+            </a>
+        </li>
+
+        <li class="nav-item mb-2">
+            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'calendar' %}">
+                <i class="bi bi-calendar3"></i> Calendar
+            </a>
+        </li>
+
+    </ul>
+
+</div>
