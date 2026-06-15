@@ -31,7 +31,6 @@ class CaseCreateView(
     CreateView,
 ):
     model = Case
-    context_object_name = 'cases'
     success_url = reverse_lazy('case-list')
 
     def form_valid(self, form):
@@ -45,7 +44,6 @@ class CaseUpdateView(
     UpdateView,
 ):
     model = Case
-    context_object_name = 'cases'
     success_url = reverse_lazy('case-list')
 
 

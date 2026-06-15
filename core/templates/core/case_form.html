@@ -1,7 +1,7 @@
 {% extends 'core/dashboard.html' %}
 
 {% block title %}
-    {% if cases %}
+    {% if object %}
         Update
     {% else %}
         Create
@@ -11,7 +11,7 @@
 
 {% block main-content %}
 <h1>
-    {% if cases %}
+    {% if object %}
         Update
     {% else %}
         Create
@@ -27,7 +27,7 @@ Check case model in models.py for field names<br>
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">
-        {% if cases %}
+        {% if object %}
             Update
         {% else %}
             Create
