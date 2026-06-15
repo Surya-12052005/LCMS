@@ -1,0 +1,26 @@
+{% extends 'core/dashboard.html' %}
+
+{% block title %}Cases | LCMS{% endblock %}
+
+{% block main-content %}
+<h1>My Cases</h1>
+
+<a href="{% url 'case-create' %}" class="btn btn-primary btn-sm">New case</a>
+
+<br><br>Frontend Team<br>
+Access case related field by . dot operator followed by name of field<br>
+Check case model in models.py for field names<br>
+<ul>
+    {% for case in cases %}
+        <li>{{ case }}</li>
+        <a href="{% url 'case-update' case.pk %}" class="btn btn-outline-success btn-sm"><i class="bi bi-pencil-square"></i></a>
+        <a href="{% url 'case-delete' case.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
+        <!-- <form method="post" action="{% url 'case-delete' case.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
+        </form> -->
+    {% empty %}
+        <li>No case found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

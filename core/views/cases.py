@@ -1,0 +1,54 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, DeleteView, ListView, UpdateView
+
+from core.forms import CaseForm
+from core.models import (
+    Case,
+)
+
+
+class CaseListView(LoginRequiredMixin, ListView):
+    model = Case
+    context_object_name = 'cases'
+
+    def get_queryset(self):
+        return self.request.user.cases.all()
+
+
+class CaseFormMixin:
+    form_class = CaseForm
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['user'] = self.request.user
+        return kwargs
+
+
+class CaseCreateView(
+    LoginRequiredMixin,
+    CaseFormMixin,
+    CreateView,
+):
+    model = Case
+    context_object_name = 'cases'
+    success_url = reverse_lazy('case-list')
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        return super().form_valid(form)
+
+
+class CaseUpdateView(
+    LoginRequiredMixin,
+    CaseFormMixin,
+    UpdateView,
+):
+    model = Case
+    context_object_name = 'cases'
+    success_url = reverse_lazy('case-list')
+
+
+class CaseDeleteView(LoginRequiredMixin, DeleteView):
+    model = Case
+    success_url = reverse_lazy('case-list')

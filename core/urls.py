@@ -1,48 +1,60 @@
 from django.urls import path
 
-from core import views
+from core.views.advocates import *
+from core.views.auths import *
+from core.views.cases import *
+from core.views.clients import *
+from core.views.courts import *
 
 urlpatterns = [
-    path('', views.index, name='index'),
-    path('login/', views.CustomLoginView.as_view(), name='login'),
-    path('logout/', views.CustomLogoutView.as_view(), name='logout'),
-    path('signup/', views.SignUpView.as_view(), name='signup'),
-    path('cases/', views.UserCaseListView.as_view(), name='case-list'),
-    path('cases/create/', views.UserCaseCreateView.as_view(), name='case-create'),
-    # path('cases/<int:pk>/', views.UserCaseDetailView.as_view(), name='case-detail'),
-    path(
-        'cases/<int:pk>/update/', views.UserCaseUpdateView.as_view(), name='case-update'
-    ),
-    path(
-        'cases/<int:pk>/delete/', views.UserCaseDeleteView.as_view(), name='case-delete'
-    ),
-    path('clients/', views.ClientListView.as_view(), name='client-list'),
-    path('clients/create/', views.ClientCreateView.as_view(), name='client-create'),
-    # path('clients/<int:pk>/', views.UserClientDetailView.as_view(), name='client-detail'),
+    path('', index, name='index'),
+    path('login/', CustomLoginView.as_view(), name='login'),
+    path('logout/', CustomLogoutView.as_view(), name='logout'),
+    path('signup/', SignUpView.as_view(), name='signup'),
+    path('cases/', CaseListView.as_view(), name='case-list'),
+    path('cases/create/', CaseCreateView.as_view(), name='case-create'),
+    # path('cases/<int:pk>/', CaseDetailView.as_view(), name='case-detail'),
+    path('cases/<int:pk>/update/', CaseUpdateView.as_view(), name='case-update'),
+    path('cases/<int:pk>/delete/', CaseDeleteView.as_view(), name='case-delete'),
+    path('clients/', ClientListView.as_view(), name='client-list'),
+    path('clients/create/', ClientCreateView.as_view(), name='client-create'),
+    # path('clients/<int:pk>/', UserClientDetailView.as_view(), name='client-detail'),
     path(
         'clients/<int:pk>/update/',
-        views.ClientUpdateView.as_view(),
+        ClientUpdateView.as_view(),
         name='client-update',
     ),
     path(
         'clients/<int:pk>/delete/',
-        views.ClientDeleteView.as_view(),
+        ClientDeleteView.as_view(),
         name='client-delete',
     ),
-    path('courts/', views.CourtListView.as_view(), name='court-list'),
-    path('courts/create/', views.CourtCreateView.as_view(), name='court-create'),
-    # # path('clients/<int:pk>/', views.UserClientDetailView.as_view(), name='court-detail'),
+    path('courts/', CourtListView.as_view(), name='court-list'),
+    path('courts/create/', CourtCreateView.as_view(), name='court-create'),
+    # # path('clients/<int:pk>/', UserClientDetailView.as_view(), name='court-detail'),
     path(
         'courts/<int:pk>/update/',
-        views.CourtUpdateView.as_view(),
+        CourtUpdateView.as_view(),
         name='court-update',
     ),
     path(
         'courts/<int:pk>/delete/',
-        views.CourtDeleteView.as_view(),
+        CourtDeleteView.as_view(),
         name='court-delete',
     ),
-    path('advocates/', views.AdvocateListView.as_view(), name='advocate-list'),
-    path('payments/', views.payments, name='payments'),
-    path('calendar/', views.calendar, name='calendar'),
+    path('advocates/', AdvocateListView.as_view(), name='advocate-list'),
+    path('advocates/create/', AdvocateCreateView.as_view(), name='advocate-create'),
+    # # path('advocates/<int:pk>/', AdvocateDetailView.as_view(), name='advocate-detail'),
+    path(
+        'advocates/<int:pk>/update/',
+        AdvocateUpdateView.as_view(),
+        name='advocate-update',
+    ),
+    path(
+        'advocates/<int:pk>/delete/',
+        AdvocateDeleteView.as_view(),
+        name='advocate-delete',
+    ),
+    path('payments/', payments, name='payments'),
+    path('calendar/', calendar, name='calendar'),
 ]

@@ -118,3 +118,9 @@ class CourtForm(forms.ModelForm):
     class Meta:
         model = Court
         exclude = ['user']
+
+
+class AdvocateForm(forms.ModelForm):
+    class Meta:
+        model = Advocate
+        exclude = ['user']
