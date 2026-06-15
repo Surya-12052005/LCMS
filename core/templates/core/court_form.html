@@ -1,0 +1,39 @@
+{% extends 'core/dashboard.html' %}
+
+{% block title %}
+    {% if object %}
+        Update
+    {% else %}
+        Create
+    {% endif %}
+        Court | LCMS
+{% endblock %}
+
+{% block main-content %}
+<h1>
+    {% if object %}
+        Update
+    {% else %}
+        Create
+    {% endif %}
+        Court
+</h1>
+
+Frontend Team<br>
+Depending on the design this html page can be merged into courts.html, or kept seperate.<br>
+Access court related field by . dot operator followed by name of field<br>
+Check court model in models.py for field names<br>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">
+        {% if object %}
+            Update
+        {% else %}
+            Create
+        {% endif %}
+            Court
+    </button>
+</form>
+{% endblock %}

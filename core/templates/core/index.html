@@ -1,23 +1,33 @@
 {% extends 'core/base.html' %}
 
-{% block title %}LCMS - Legal Case Management System{% endblock %}
+{% block title %}Ekikai LCMS - Legal Case Management System{% endblock %}
 
 {% block content %}
-    <h1>Welcome to the Legal Case Management System</h1>
-    <p>This is the home page.</p>
+<div class="d-flex flex-column min-vh-100">
 
-    {% if user.is_authenticated %}
-        <p>
-            Logged in as <strong>{{ user.username }}</strong>
-        </p>
+    <main class="flex-grow-1">
+        <div class="container bg-light py-5">
+            <div class="mx-auto text-center" style="max-width: 700px;">
+                <h1 class="mb-3">Simplify Legal Case Management</h1>
 
-        <form method="post" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit">Logout</button>
-        </form>
-    {% else %}
-        <p>You are not logged in.</p>
+                <p class="lead mb-4">
+                    Track cases, manage documents, monitor deadlines, and collaborate
+                    with your team—all in one secure and centralized workspace.
+                </p>
 
-        <a href="{% url 'login' %}">Login</a>
-    {% endif %}
+                <a href="{% url 'signup' %}" class="btn btn-outline-primary me-2">
+                    Sign Up
+                </a>
+
+                <a href="{% url 'login' %}" class="btn btn-primary">
+                    Log In
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-3 text-muted small">
+        &copy; {% now "Y" %} Ekikai. All rights reserved. Made in India 🇮🇳
+    </footer>
+</div>
 {% endblock %}

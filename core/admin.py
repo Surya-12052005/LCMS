@@ -37,6 +37,7 @@ class HearingInline(admin.TabularInline):
 @admin.register(Client)
 class ClientAdmin(admin.ModelAdmin):
     list_display = (
+        'user',
         'name',
         'phone',
         'email',
@@ -69,7 +70,15 @@ class ClientAdmin(admin.ModelAdmin):
 
 @admin.register(Advocate)
 class AdvocateAdmin(admin.ModelAdmin):
-    list_display = ('name', 'phone', 'email', 'address', 'case_count', 'created_at')
+    list_display = (
+        'user',
+        'name',
+        'phone',
+        'email',
+        'address',
+        'case_count',
+        'created_at',
+    )
     search_fields = ('^name', 'phone', 'email')
     ordering = ('name',)
 
@@ -89,7 +98,10 @@ class AdvocateAdmin(admin.ModelAdmin):
 
 @admin.register(Court)
 class CourtAdmin(admin.ModelAdmin):
-    list_display = ('name',)
+    list_display = (
+        'user',
+        'name',
+    )
     search_fields = ('name',)
     ordering = ('name',)
 
@@ -101,7 +113,10 @@ class CourtAdmin(admin.ModelAdmin):
 
 @admin.register(CaseType)
 class CaseTypeAdmin(admin.ModelAdmin):
-    list_display = ('name',)
+    list_display = (
+        'user',
+        'name',
+    )
     search_fields = ('name',)
     ordering = ('name',)
 
@@ -113,7 +128,10 @@ class CaseTypeAdmin(admin.ModelAdmin):
 
 @admin.register(ClientSide)
 class ClientSideAdmin(admin.ModelAdmin):
-    list_display = ('name',)
+    list_display = (
+        'user',
+        'name',
+    )
     search_fields = ('name',)
     ordering = ('name',)
 
@@ -125,7 +143,10 @@ class ClientSideAdmin(admin.ModelAdmin):
 
 @admin.register(PoliceStation)
 class PoliceStationAdmin(admin.ModelAdmin):
-    list_display = ('name',)
+    list_display = (
+        'user',
+        'name',
+    )
     search_fields = ('name',)
     ordering = ('name',)
 
@@ -138,6 +159,7 @@ class PoliceStationAdmin(admin.ModelAdmin):
 @admin.register(Case)
 class CaseAdmin(admin.ModelAdmin):
     list_display = (
+        'user',
         'case_number',
         'client',
         'court',
@@ -252,6 +274,7 @@ class CaseAdmin(admin.ModelAdmin):
 @admin.register(Hearing)
 class HearingAdmin(admin.ModelAdmin):
     list_display = (
+        'user',
         'case',
         'hearing_date',
         'purpose',
@@ -273,6 +296,7 @@ class HearingAdmin(admin.ModelAdmin):
 @admin.register(Payment)
 class PaymentAdmin(admin.ModelAdmin):
     list_display = (
+        'user',
         'case',
         'amount',
         'payment_date',
@@ -292,7 +316,10 @@ class PaymentAdmin(admin.ModelAdmin):
 
 @admin.register(ExpenseType)
 class ExpenseTypeAdmin(admin.ModelAdmin):
-    list_display = ('name',)
+    list_display = (
+        'user',
+        'name',
+    )
     search_fields = ('name',)
     ordering = ('name',)
 
@@ -304,7 +331,14 @@ class ExpenseTypeAdmin(admin.ModelAdmin):
 
 @admin.register(Expense)
 class ExpenseAdmin(admin.ModelAdmin):
-    list_display = ('case', 'amount', 'expense_date', 'expense_type', 'is_reimbursable')
+    list_display = (
+        'user',
+        'case',
+        'amount',
+        'expense_date',
+        'expense_type',
+        'is_reimbursable',
+    )
     list_filter = ('expense_type', 'is_reimbursable', 'expense_date')
     search_fields = ('case__case_number',)
     ordering = ('-expense_date',)

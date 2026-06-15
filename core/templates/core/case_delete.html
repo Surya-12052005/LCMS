@@ -1,0 +1,15 @@
+{% extends 'core/dashboard.html' %}
+
+{% block title %}Delete Case | LCMS{% endblock %}
+
+{% block main-content %}
+<h1>Delete Case</h1>
+
+Frontend Team<br>
+Depending on the design this html page can be merged into cases.html, or kept seperate.<br>
+<form method="post">
+    {% csrf_token %}
+    <p>Are you sure you want to delete "{{ object }}"?</p>
+    <button type="submit">Confirm Delete</button>
+</form>
+{% endblock %}

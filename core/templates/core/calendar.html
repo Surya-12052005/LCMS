@@ -1,0 +1,328 @@
+{% extends 'core/dashboard.html' %}
+
+{% block main-content %}
+
+<div class="bg-light">
+<div class="d-flex">
+    
+    <!-- Main Content -->
+    <div class="flex-grow-1">
+        <!-- TOP HEADER -->
+        <div class="d-flex justify-content-between align-items-start mb-3 px-3 py-4 flex-shrink-0">
+            <div>
+                <h3 class="fw-bold mb-1">Calendar</h3>
+                <div class="text-secondary small">View all cases by their registered date</div>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary btn-sm px-3 bg-white fw-medium shadow-sm"><i class="fa-solid fa-filter me-1"></i> Filter</button>
+                <button class="btn btn-primary btn-sm px-3 fw-medium shadow-sm"><i class="fa-solid fa-plus me-1"></i> Add Case</button>
+            </div>
+        </div>
+        
+        <!-- MAIN DASHBOARD CONTENT -->
+        <div class="row flex-grow-1 overflow-hidden m-0 w-100 px-2 py-2">
+            
+            <!-- LEFT COLUMN (CALENDAR) -->
+            <div class="col-lg-9 p-0 pe-lg-4 d-flex flex-column h-100">
+                
+                <!-- Calendar Navigation -->
+                <div class="d-flex align-items-center gap-2 mb-4 flex-shrink-0">
+                    <div class="btn-group shadow-sm">
+                        <button class="btn btn-outline-secondary btn-sm px-3 py-2"><i class="bi bi-chevron-left"></i></button>
+                        <button class="btn btn-outline-secondary btn-sm px-3 py-2"><i class="bi bi-chevron-right"></i></button>
+                    </div>
+                    <button class="btn btn-outline-secondary btn-sm bg-white fw-medium px-3 shadow-sm">Today</button>
+                    <select class="form-select form-select-sm fw-medium shadow-sm w-auto rounded-3">
+                        <option>May 2025</option>
+                    </select>
+                </div>
+
+                <!-- Calendar Grid Container (Using Flex & Row/Cols for 7 perfectly equal columns) -->
+                <div class="border rounded-4 bg-white shadow-sm d-flex flex-column h-100 overflow-hidden">
+                    
+                    <!-- Headers -->
+                    <div class="row g-0 flex-nowrap border-bottom text-center bg-white flex-shrink-0">
+                        <div class="col py-2 fw-bold text-secondary small border-end">Sun</div>
+                        <div class="col py-2 fw-bold text-secondary small border-end">Mon</div>
+                        <div class="col py-2 fw-bold text-secondary small border-end">Tue</div>
+                        <div class="col py-2 fw-bold text-secondary small border-end">Wed</div>
+                        <div class="col py-2 fw-bold text-secondary small border-end">Thu</div>
+                        <div class="col py-2 fw-bold text-secondary small border-end">Fri</div>
+                        <div class="col py-2 fw-bold text-secondary small">Sat</div>
+                    </div>
+
+                    <!-- Grid Cells -->
+                    <!-- Row 1 -->
+                    <div class="row g-0 flex-nowrap flex-grow-1 border-bottom">
+                        <div class="col border-primary p-3 overflow-hidden"><span class="small text-secondary fw-medium">27</span></div>
+                        <div class="col border-primary p-3 overflow-hidden"><span class="small text-secondary fw-medium">28</span></div>
+                        <div class="col border-end p-3 overflow-hidden"><span class="small text-secondary fw-medium">29</span></div>
+                        <div class="col border-end p-3 overflow-hidden"><span class="small text-secondary fw-medium">30</span></div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">1</span>
+                            <div class="bg-primary bg-opacity-10 text-primary rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #125</small>
+                                <small class="opacity-75">State vs John Doe</small>
+                            </div>
+                            <div class="bg-info bg-opacity-10 text-primary rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #126</small>
+                                <small class="opacity-75">William vs Smith</small>
+                            </div>
+                            <small class="text-primary fw-bold ms-1">+1 more</small>
+                        </div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">2</span>
+                            <div class="bg-success bg-opacity-10 text-success rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #127</small>
+                                <small class="opacity-75">Brown vs State</small>
+                            </div>
+                        </div>
+                        <div class="col p-2 overflow-hidden"><span class="small text-dark fw-semibold">3</span></div>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="row g-0 flex-nowrap flex-grow-1 border-bottom">
+                        <div class="col border-end p-2 overflow-hidden"><span class="small text-dark fw-semibold">4</span></div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">5</span>
+                            <div class="bg-warning bg-opacity-10 text-dark rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs text-warning"></i> Case #128</small>
+                                <small class="opacity-75">Miller vs State</small>
+                            </div>
+                            <div class="bg-secondary bg-opacity-10 text-dark rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs text-secondary"></i> Case #129</small>
+                                <small class="opacity-75">Johnson vs Doe</small>
+                            </div>
+                        </div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">6</span>
+                            <div class="bg-primary bg-opacity-10 text-primary rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #130</small>
+                                <small class="opacity-75">Smith vs Brown</small>
+                            </div>
+                        </div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">7</span>
+                            <div class="bg-info bg-opacity-10 text-primary rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #131</small>
+                                <small class="opacity-75">State vs Davis</small>
+                            </div>
+                            <small class="text-primary fw-bold ms-1">+1 more</small>
+                        </div>
+                        <div class="col border-end p-2 overflow-hidden"><span class="small text-dark fw-semibold">8</span></div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">9</span>
+                            <div class="bg-success bg-opacity-10 text-success rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #132</small>
+                                <small class="opacity-75">Taylor vs State</small>
+                            </div>
+                        </div>
+                        <div class="col p-2 overflow-hidden"><span class="small text-dark fw-semibold">10</span></div>
+                    </div>
+
+                    <!-- Row 3 -->
+                    <div class="row g-0 flex-nowrap flex-grow-1 border-bottom">
+                        <div class="col border-end p-2 overflow-hidden"><span class="small text-dark fw-semibold">11</span></div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">12</span>
+                            <div class="bg-primary bg-opacity-10 text-primary rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #133</small>
+                                <small class="opacity-75">Anderson vs State</small>
+                            </div>
+                        </div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">13</span>
+                            <div class="bg-warning bg-opacity-10 text-dark rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs text-warning"></i> Case #134</small>
+                                <small class="opacity-75">Thomas vs Lee</small>
+                            </div>
+                        </div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">14</span>
+                            <div class="bg-secondary bg-opacity-10 text-dark rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs text-secondary"></i> Case #135</small>
+                                <small class="opacity-75">White vs State</small>
+                            </div>
+                            <small class="text-primary fw-bold ms-1">+2 more</small>
+                        </div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">15</span>
+                            <div class="bg-info bg-opacity-10 text-primary rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #136</small>
+                                <small class="opacity-75">Jackson vs State</small>
+                            </div>
+                        </div>
+                        <div class="col border-end p-2 overflow-hidden"><span class="small text-dark fw-semibold">16</span></div>
+                        <div class="col p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">17</span>
+                            <div class="bg-primary bg-opacity-10 text-primary rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #137</small>
+                                <small class="opacity-75">State vs Wilson</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 4 -->
+                    <div class="row g-0 flex-nowrap flex-grow-1 border-bottom">
+                        <div class="col border-end p-2 overflow-hidden"><span class="small text-dark fw-semibold">18</span></div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">19</span>
+                            <div class="bg-success bg-opacity-10 text-success rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #138</small>
+                                <small class="opacity-75">Moore vs State</small>
+                            </div>
+                            <div class="bg-info bg-opacity-10 text-primary rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #139</small>
+                                <small class="opacity-75">Clark vs State</small>
+                            </div>
+                            <small class="text-primary fw-bold ms-1">+1 more</small>
+                        </div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="badge rounded-circle bg-primary p-2 mb-2 d-inline-flex align-items-center justify-content-center lh-1 shadow-sm">20</span>
+                            <div class="bg-primary bg-opacity-10 text-primary rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #140</small>
+                                <small class="opacity-75">State vs Martin</small>
+                            </div>
+                            <div class="bg-warning bg-opacity-10 text-dark rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs text-warning"></i> Case #141</small>
+                                <small class="opacity-75">Martinez vs State</small>
+                            </div>
+                            <small class="text-primary fw-bold ms-1">+1 more</small>
+                        </div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">21</span>
+                            <div class="bg-success bg-opacity-10 text-success rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #142</small>
+                                <small class="opacity-75">Robinson vs State</small>
+                            </div>
+                        </div>
+                        <div class="col border-end p-2 overflow-hidden"><span class="small text-dark fw-semibold">22</span></div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">23</span>
+                            <div class="bg-info bg-opacity-10 text-primary rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #143</small>
+                                <small class="opacity-75">Cooper vs State</small>
+                            </div>
+                        </div>
+                        <div class="col p-2 overflow-hidden"><span class="small text-dark fw-semibold">24</span></div>
+                    </div>
+
+                    <!-- Row 5 -->
+                    <div class="row g-0 flex-nowrap flex-grow-1">
+                        <div class="col border-end p-2 overflow-hidden"><span class="small text-dark fw-semibold">25</span></div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">26</span>
+                            <div class="bg-success bg-opacity-10 text-success rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #144</small>
+                                <small class="opacity-75">Hill vs State</small>
+                            </div>
+                        </div>
+                        <div class="col border-end p-2 overflow-hidden"><span class="small text-dark fw-semibold">27</span></div>
+                        <div class="col border-end p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">28</span>
+                            <div class="bg-primary bg-opacity-10 text-primary rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs"></i> Case #145</small>
+                                <small class="opacity-75">Baker vs State</small>
+                            </div>
+                            <div class="bg-secondary bg-opacity-10 text-dark rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs text-secondary"></i> Case #146</small>
+                                <small class="opacity-75">Nelson vs State</small>
+                            </div>
+                        </div>
+                        <div class="col border-end p-2 overflow-hidden"><span class="small text-dark fw-semibold">29</span></div>
+                        <div class="col border-end p-2 overflow-hidden"><span class="small text-dark fw-semibold">30</span></div>
+                        <div class="col p-1 p-xl-2 overflow-hidden">
+                            <span class="small text-dark fw-semibold mb-1 d-block">31</span>
+                            <div class="bg-warning bg-opacity-10 text-dark rounded px-1 py-1 mb-1 text-truncate lh-1">
+                                <small class="fw-bold d-block mb-1"><i class="fa-solid fa-circle fa-2xs text-warning"></i> Case #147</small>
+                                <small class="opacity-75">State vs Wright</small>
+                            </div>
+                            <small class="text-primary fw-bold ms-1">+1 more</small>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN (SUMMARY & DETAILS) -->
+            <div class="col-lg-3 p-0 d-flex flex-column h-100">
+                
+                <!-- Modern View Tabs -->
+                <div class="d-flex mb-3 flex-shrink-0 w-100 bg-white border rounded-pill p-1 shadow-sm">
+                    <button class="btn btn-primary rounded-pill btn-sm flex-fill fw-medium">Month</button>
+                    <button class="btn bg-transparent rounded-pill btn-sm flex-fill fw-medium text-secondary">Week</button>
+                    <button class="btn bg-transparent rounded-pill btn-sm flex-fill fw-medium text-secondary">Day</button>
+                    <button class="btn bg-transparent rounded-pill btn-sm flex-fill fw-medium text-secondary">List</button>
+                </div>
+
+                <!-- Cases Summary -->
+                <div class="bg-white border rounded-4 p-3 shadow-sm mb-3 flex-shrink-0">
+                    <h6 class="fw-bold mb-3">Cases Summary</h6>
+                    
+                    <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                        <small class="text-secondary fw-medium"><i class="fa-solid fa-circle fa-2xs text-primary me-2"></i> New Case</small>
+                        <span class="text-dark fw-bold small">23</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                        <small class="text-secondary fw-medium"><i class="fa-solid fa-circle fa-2xs text-success me-2"></i> Hearing Scheduled</small>
+                        <span class="text-dark fw-bold small">18</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                        <small class="text-secondary fw-medium"><i class="fa-solid fa-circle fa-2xs text-info me-2"></i> Payment Received</small>
+                        <span class="text-dark fw-bold small">15</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                        <small class="text-secondary fw-medium"><i class="fa-solid fa-circle fa-2xs text-warning me-2"></i> Order Passed</small>
+                        <span class="text-dark fw-bold small">10</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center py-2 pt-2">
+                        <small class="text-secondary fw-medium"><i class="fa-solid fa-circle fa-2xs text-secondary me-2"></i> Other Updates</small>
+                        <span class="text-dark fw-bold small">12</span>
+                    </div>
+                </div>
+
+                <!-- Selected Date Details -->
+                <div class="bg-white border rounded-4 p-3 shadow-sm flex-grow-1 d-flex flex-column overflow-hidden">
+                    <h6 class="fw-bold mb-2">Selected Date</h6>
+                    <div class="text-secondary small mb-3">
+                        <i class="fa-regular fa-calendar me-1"></i> 20 May 2025 <span class="mx-2">|</span> 3 Cases
+                    </div>
+
+                    <!-- Scrollable Cases Area -->
+                    <div class="overflow-auto flex-grow-1 pe-3">
+                        
+                        <div class="border rounded-3 p-2 mb-2 bg-light">
+                            <div class="text-primary small fw-bold mb-1"><i class="fa-solid fa-circle fa-2xs align-middle me-1"></i> Case #140</div>
+                            <div class="ps-2 ms-2 border-start border-2 border-primary">
+                                <div class="fw-bold text-dark small mb-1 lh-1">State vs Martin</div>
+                                <small class="text-secondary d-block"><small>Registered at 10:15 AM</small></small>
+                            </div>
+                        </div>
+                    
+                        <div class="border rounded-3 p-2 mb-2 bg-light">
+                            <div class="text-warning small fw-bold mb-1"><i class="fa-solid fa-circle fa-2xs align-middle me-1"></i> Case #141</div>
+                            <div class="ps-2 ms-2 border-start border-2 border-warning">
+                                <div class="fw-bold text-dark small mb-1 lh-1">Martinez vs State</div>
+                                <small class="text-secondary d-block"><small>Registered at 12:30 PM</small></small>
+                            </div>
+                        </div>
+                    
+                        <div class="border rounded-3 p-2 mb-0 bg-light">
+                            <div class="text-info small fw-bold mb-1"><i class="fa-solid fa-circle fa-2xs align-middle me-1"></i> Case #142</div>
+                            <div class="ps-2 ms-2 border-start border-2 border-info">
+                                <div class="fw-bold text-dark small mb-1 lh-1">Robinson vs State</div>
+                                <small class="text-secondary d-block"><small>Registered at 03:45 PM</small></small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Fixed Bottom Button -->
+                    <button class="btn btn-outline-primary btn-sm w-100 mt-3 flex-shrink-0 fw-bold">View all cases</button>
+                </div>
+            </div>
+        </div>          
+    </div>
+</div>
+</div>   
+{% endblock %}

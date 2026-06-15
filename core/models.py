@@ -1,3 +1,4 @@
+from django.contrib.auth.models import User
 from django.db import models
 
 # ---------------------------------------------------------------------------
@@ -6,6 +7,11 @@ from django.db import models
 
 
 class Client(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='clients',
+    )
     name = models.CharField(max_length=200, db_index=True)
     phone = models.CharField(
         max_length=10,
@@ -49,6 +55,11 @@ class Client(models.Model):
 
 
 class Court(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='courts',
+    )
     name = models.CharField(max_length=200)
 
     class Meta:
@@ -66,6 +77,11 @@ class Court(models.Model):
 
 
 class Advocate(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='advocates',
+    )
     name = models.CharField(max_length=200, db_index=True)
     phone = models.CharField(
         max_length=10,
@@ -106,6 +122,11 @@ class Advocate(models.Model):
 
 
 class CaseType(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='case_types',
+    )
     name = models.CharField(max_length=200, unique=True)
 
     class Meta:
@@ -123,6 +144,11 @@ class CaseType(models.Model):
 
 
 class ClientSide(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='client_sides',
+    )
     name = models.CharField(max_length=200, unique=True)
 
     class Meta:
@@ -140,6 +166,11 @@ class ClientSide(models.Model):
 
 
 class PoliceStation(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='police_stations',
+    )
     name = models.CharField(max_length=200, unique=True)
 
     class Meta:
@@ -168,6 +199,12 @@ class Case(models.Model):
         ('per_hearing', 'Per Hearing'),
         ('mixed', 'Mixed'),
     ]
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='cases',
+    )
 
     # ---- core ----
     client = models.ForeignKey(Client, on_delete=models.PROTECT, related_name='cases')
@@ -283,6 +320,11 @@ class Hearing(models.Model):
         ('adj_party', 'Adjourned on Request'),
     ]
 
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='hearings',
+    )
     case = models.ForeignKey(Case, on_delete=models.PROTECT, related_name='hearings')
     hearing_date = models.DateField()
     purpose = models.CharField(max_length=20, choices=PURPOSE_CHOICES, default='misc')
@@ -316,6 +358,11 @@ class Payment(models.Model):
         ('other', 'Other'),
     ]
 
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='payments',
+    )
     case = models.ForeignKey(Case, on_delete=models.PROTECT, related_name='payments')
     hearing = models.ForeignKey(
         Hearing,
@@ -351,6 +398,11 @@ class Payment(models.Model):
 
 
 class ExpenseType(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='expense_types',
+    )
     name = models.CharField(max_length=200, unique=True)
 
     class Meta:
@@ -368,6 +420,11 @@ class ExpenseType(models.Model):
 
 
 class Expense(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='expenses',
+    )
     case = models.ForeignKey(
         'Case',  # Use string reference if Case is defined later or in another app
         on_delete=models.PROTECT,
