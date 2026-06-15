@@ -161,7 +161,7 @@ class CaseAdmin(admin.ModelAdmin):
     list_display = (
         'user',
         'case_number',
-        'get_clients',
+        'client',
         'court',
         'case_type',
         'status_badge',
@@ -169,11 +169,13 @@ class CaseAdmin(admin.ModelAdmin):
         'total_billed_display',
     )
     list_filter = ('status', 'case_type', 'court')
-    search_fields = ('case_number', 'cnr_number', 'clients__name', 'advocates__name')
+    search_fields = ('case_number', 'cnr_number', 'client__name', 'advocate__name')
     ordering = ('-created_at',)
     date_hierarchy = 'created_at'
     readonly_fields = ('created_at', 'updated_at')
     autocomplete_fields = (
+        'client',
+        'advocate',
         'court',
         'case_type',
         'police_station',
@@ -193,8 +195,8 @@ class CaseAdmin(admin.ModelAdmin):
                     'police_station',
                     'fir_number',
                     'notes',
-                    'filing_date',
-                    'client_side',
+                    ('filing_date', 'advocate'),
+                    ('client', 'client_side'),
                     'status',
                 )
             },
@@ -223,16 +225,12 @@ class CaseAdmin(admin.ModelAdmin):
     def get_queryset(self, request):
         qs = super().get_queryset(request)
         return (
-            qs.select_related('court')
-            .prefetch_related('hearings', 'payments', 'clients', 'advocates')
+            qs.select_related('client', 'court', 'advocate')
+            .prefetch_related('hearings', 'payments')
             .annotate(
                 total_paid=Sum('payments__amount')  # ✅ FIXED
             )
         )
-
-    @admin.display(description='Clients')
-    def get_clients(self, obj):
-        return ", ".join([c.name for c in obj.clients.all()])
 
     # Custom Display Methods
     @admin.display(description='Status')
