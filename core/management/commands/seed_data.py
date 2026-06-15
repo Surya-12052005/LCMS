@@ -1,7 +1,8 @@
 import random
 from datetime import timedelta
 
-from django.core.management.base import BaseCommand
+from django.contrib.auth import get_user_model
+from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
 from faker import Faker
 
@@ -21,6 +22,7 @@ from core.models import (
 
 fake = Faker('en_IN')
 
+User = get_user_model()
 
 def indian_mobile():
     prefix = random.choices(['9', '8', '7', '6'], weights=[40, 30, 20, 10])[0]
@@ -32,6 +34,13 @@ class Command(BaseCommand):
     help = 'Generate realistic dummy data for LCMS'
 
     def add_arguments(self, parser):
+        parser.add_argument(
+            "--username",
+            type=str,
+            required=True,
+            help="Username for which seed data will be created",
+        )
+        
         parser.add_argument(
             '--clients',
             type=int,
@@ -51,6 +60,15 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, **options):
+        try:
+            self.user = User.objects.get(
+                username=options["username"]
+            )
+        except User.DoesNotExist:
+            raise CommandError(
+                f"User '{options['username']}' does not exist."
+            )
+        
         if options['flush']:
             self.stdout.write('Deleting existing data...')
 
@@ -58,8 +76,18 @@ class Command(BaseCommand):
             Expense.objects.all().delete()
             Hearing.objects.all().delete()
             Case.objects.all().delete()
+
             Client.objects.all().delete()
             Advocate.objects.all().delete()
+
+            ExpenseType.objects.all().delete()
+            PoliceStation.objects.all().delete()
+            ClientSide.objects.all().delete()
+            CaseType.objects.all().delete()
+            Court.objects.all().delete()
+
+        username = options["username"]
+        self.user = User.objects.get(username=username)
 
         clients_count = options['clients']
         cases_count = options['cases']
@@ -113,7 +141,10 @@ class Command(BaseCommand):
 
         objs = []
         for name in data:
-            obj, _ = Court.objects.get_or_create(name=name)
+            obj, _ = Court.objects.get_or_create(
+                        user=self.user,
+                        name=name,
+                    )
             objs.append(obj)
 
         return objs
@@ -133,7 +164,10 @@ class Command(BaseCommand):
 
         objs = []
         for name in data:
-            obj, _ = CaseType.objects.get_or_create(name=name)
+            obj, _ = CaseType.objects.get_or_create(
+                        user=self.user,
+                        name=name,
+                    )
             objs.append(obj)
 
         return objs
@@ -150,7 +184,10 @@ class Command(BaseCommand):
 
         objs = []
         for name in data:
-            obj, _ = ClientSide.objects.get_or_create(name=name)
+            obj, _ = ClientSide.objects.get_or_create(
+                        user=self.user,
+                        name=name,
+                    )
             objs.append(obj)
 
         return objs
@@ -167,7 +204,10 @@ class Command(BaseCommand):
 
         objs = []
         for name in data:
-            obj, _ = PoliceStation.objects.get_or_create(name=name)
+            obj, _ = PoliceStation.objects.get_or_create(
+                        user=self.user,
+                        name=name,
+                    )
             objs.append(obj)
 
         return objs
@@ -184,7 +224,10 @@ class Command(BaseCommand):
 
         objs = []
         for name in data:
-            obj, _ = ExpenseType.objects.get_or_create(name=name)
+            obj, _ = ExpenseType.objects.get_or_create(
+                        user=self.user,
+                        name=name,
+                    )
             objs.append(obj)
 
         return objs
@@ -202,6 +245,7 @@ class Command(BaseCommand):
         for _ in range(10):
             advocates.append(
                 Advocate.objects.create(
+                    user=self.user,
                     name=f'Adv. {fake.name()}',
                     phone=indian_mobile(),
                     email=fake.unique.email(),
@@ -221,6 +265,7 @@ class Command(BaseCommand):
         for _ in range(count):
             clients.append(
                 Client.objects.create(
+                    user=self.user,
                     name=fake.name(),
                     phone=indian_mobile(),
                     email=fake.unique.email(),
@@ -293,6 +338,7 @@ class Command(BaseCommand):
         )[0]
 
         return Case.objects.create(
+            user=self.user,
             client=random.choice(clients),
             advocate=random.choice(advocates),
             court=random.choice(courts),
@@ -358,6 +404,7 @@ class Command(BaseCommand):
             purpose = purpose_flow[min(i, len(purpose_flow) - 1)]
 
             hearing = Hearing.objects.create(
+                user=self.user,
                 case=case,
                 hearing_date=current_date,
                 purpose=purpose,
@@ -399,6 +446,7 @@ class Command(BaseCommand):
                 linked_hearing = random.choice(hearings)
 
             Payment.objects.create(
+                user=self.user,
                 case=case,
                 hearing=linked_hearing,
                 payment_date=fake.date_between(
@@ -440,6 +488,7 @@ class Command(BaseCommand):
 
         for _ in range(expense_count):
             Expense.objects.create(
+                user=self.user,
                 case=case,
                 expense_type=random.choice(expense_types),
                 amount=random.randint(
