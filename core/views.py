@@ -5,11 +5,11 @@ from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
-from core.forms import CaseForm, CourtForm, LogInForm, SignUpForm
+from core.forms import CaseForm, ClientForm, CourtForm, LogInForm, SignUpForm
 from core.models import (
+    Advocate,
     Case,
     Client,
-    Advocate,
     Court,
 )
 
@@ -101,27 +101,18 @@ class UserCaseDeleteView(LoginRequiredMixin, DeleteView):
         return self.request.user.cases.all()
 
 
-class UserClientListView(LoginRequiredMixin, ListView):
+class ClientListView(LoginRequiredMixin, ListView):
     model = Client
-    template_name = 'core/clients.html'
     context_object_name = 'clients'
 
     def get_queryset(self):
         return self.request.user.clients.all()
-    
-    class UserAdvocateListView(LoginRequiredMixin, ListView):
-        model = Advocate
-        template_name = 'core/advocate.html'
-        context_object_name = 'advocates'
-
-        def get_queryset(self):
-            return self.request.user.advocates.all()
 
 
-class UserClientCreateView(LoginRequiredMixin, CreateView):
+class ClientCreateView(LoginRequiredMixin, CreateView):
     model = Client
-    template_name = 'core/client_create.html'
-    fields = ['name', 'phone', 'email', 'address', 'referred_person']
+    form_class = ClientForm
+    context_object_name = 'clients'
     success_url = reverse_lazy('client-list')
 
     def form_valid(self, form):
@@ -129,23 +120,16 @@ class UserClientCreateView(LoginRequiredMixin, CreateView):
         return super().form_valid(form)
 
 
-class UserClientUpdateView(LoginRequiredMixin, UpdateView):
+class ClientUpdateView(LoginRequiredMixin, UpdateView):
     model = Client
-    template_name = 'core/client_update.html'
-    fields = ['name', 'phone', 'email', 'address', 'referred_person']
+    form_class = ClientForm
+    context_object_name = 'clients'
     success_url = reverse_lazy('client-list')
 
-    def get_queryset(self):
-        return self.request.user.clients.all()
 
-
-class UserClientDeleteView(LoginRequiredMixin, DeleteView):
+class ClientDeleteView(LoginRequiredMixin, DeleteView):
     model = Client
-    template_name = 'core/client_delete.html'
     success_url = reverse_lazy('client-list')
-
-    def get_queryset(self):
-        return self.request.user.clients.all()
 
 
 class CourtListView(LoginRequiredMixin, ListView):
