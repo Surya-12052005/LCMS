@@ -16,18 +16,17 @@ urlpatterns = [
     path(
         'cases/<int:pk>/delete/', views.UserCaseDeleteView.as_view(), name='case-delete'
     ),
-    path('clients/', views.UserClientListView.as_view(), name='client-list'),
-    path('advocates/', views.AdvocateListView.as_view(), name='advocate-list'),
-    path('clients/create/', views.UserClientCreateView.as_view(), name='client-create'),
+    path('clients/', views.ClientListView.as_view(), name='client-list'),
+    path('clients/create/', views.ClientCreateView.as_view(), name='client-create'),
     # path('clients/<int:pk>/', views.UserClientDetailView.as_view(), name='client-detail'),
     path(
         'clients/<int:pk>/update/',
-        views.UserClientUpdateView.as_view(),
+        views.ClientUpdateView.as_view(),
         name='client-update',
     ),
     path(
         'clients/<int:pk>/delete/',
-        views.UserClientDeleteView.as_view(),
+        views.ClientDeleteView.as_view(),
         name='client-delete',
     ),
     path('courts/', views.CourtListView.as_view(), name='court-list'),
@@ -43,10 +42,7 @@ urlpatterns = [
         views.CourtDeleteView.as_view(),
         name='court-delete',
     ),
-    path('payments/', 
-         views.payments, 
-         name='payments'),
-    path('calendar/', 
-         views.calendar, 
-         name='calendar'),
+    path('advocates/', views.AdvocateListView.as_view(), name='advocate-list'),
+    path('payments/', views.payments, name='payments'),
+    path('calendar/', views.calendar, name='calendar'),
 ]
