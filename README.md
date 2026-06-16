@@ -51,7 +51,7 @@ powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | ie
 6. **Populate the database with sample data (optional):**
 
    ```bash
-   uv run manage.py seed_data
+   uv run manage.py seed_data --username testuser1
    ```
 
    Generate sample data for local development and testing. For additional options and customization:
