@@ -5,6 +5,8 @@ from django.contrib.auth.models import User
 from core.models import (
     Advocate,
     Case,
+    CaseAdvocate,
+    CaseClient,
     CaseType,
     Client,
     ClientSide,
@@ -92,6 +94,29 @@ class LogInForm(AuthenticationForm):
 
 
 class CaseForm(forms.ModelForm):
+    clients = forms.ModelMultipleChoiceField(
+        queryset=Client.objects.none(), required=True
+    )
+    primary_client = forms.ModelChoiceField(
+        queryset=Client.objects.none(),
+        required=False,
+        help_text=(
+            'Select the primary client (optional). '
+            'If not selected, the first client will be made primary.'
+        ),
+    )
+    advocates = forms.ModelMultipleChoiceField(
+        queryset=Advocate.objects.none(), required=False
+    )
+    primary_advocate = forms.ModelChoiceField(
+        queryset=Advocate.objects.none(),
+        required=False,
+        help_text=(
+            'Select the primary advocate (optional). '
+            'If not selected, the first advocate will be made primary.'
+        ),
+    )
+
     class Meta:
         model = Case
         exclude = ['user']
@@ -100,12 +125,64 @@ class CaseForm(forms.ModelForm):
         user = kwargs.pop('user')
         super().__init__(*args, **kwargs)
 
-        self.fields['client'].queryset = Client.objects.filter(user=user)
+        self.fields['clients'].queryset = Client.objects.filter(user=user)
+        self.fields['primary_client'].queryset = Client.objects.filter(user=user)
+        self.fields['advocates'].queryset = Advocate.objects.filter(user=user)
+        self.fields['primary_advocate'].queryset = Advocate.objects.filter(user=user)
+
         self.fields['court'].queryset = Court.objects.filter(user=user)
-        self.fields['advocate'].queryset = Advocate.objects.filter(user=user)
         self.fields['case_type'].queryset = CaseType.objects.filter(user=user)
         self.fields['client_side'].queryset = ClientSide.objects.filter(user=user)
         self.fields['police_station'].queryset = PoliceStation.objects.filter(user=user)
+
+        if self.instance.pk:
+            self.initial['clients'] = self.instance.clients.all()
+            prim_c = self.instance.case_clients.filter(is_primary=True).first()
+            if prim_c:
+                self.initial['primary_client'] = prim_c.client
+
+            self.initial['advocates'] = self.instance.advocates.all()
+            prim_a = self.instance.case_advocates.filter(is_primary=True).first()
+            if prim_a:
+                self.initial['primary_advocate'] = prim_a.advocate
+
+    def save(self, commit=True):
+        case = super().save(commit=False)
+        if commit:
+            case.save()
+
+            # Sync Clients
+            selected_clients = list(self.cleaned_data.get('clients', []))
+            primary_client = self.cleaned_data.get('primary_client')
+
+            if primary_client and primary_client not in selected_clients:
+                selected_clients.append(primary_client)
+            if not primary_client and selected_clients:
+                primary_client = selected_clients[0]
+
+            case.case_clients.exclude(client__in=selected_clients).delete()
+            for c in selected_clients:
+                CaseClient.objects.update_or_create(
+                    case=case, client=c, defaults={'is_primary': (c == primary_client)}
+                )
+
+            # Sync Advocates
+            selected_advocates = list(self.cleaned_data.get('advocates', []))
+            primary_advocate = self.cleaned_data.get('primary_advocate')
+
+            if primary_advocate and primary_advocate not in selected_advocates:
+                selected_advocates.append(primary_advocate)
+            if not primary_advocate and selected_advocates:
+                primary_advocate = selected_advocates[0]
+
+            case.case_advocates.exclude(advocate__in=selected_advocates).delete()
+            for a in selected_advocates:
+                CaseAdvocate.objects.update_or_create(
+                    case=case,
+                    advocate=a,
+                    defaults={'is_primary': (a == primary_advocate)},
+                )
+        return case
 
 
 class ClientForm(forms.ModelForm):
