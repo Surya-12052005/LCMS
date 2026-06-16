@@ -7,7 +7,7 @@ from django.db import migrations, models
 
 class Migration(migrations.Migration):
     dependencies = [
-        ('core', '0002_case_user'),
+        ('core', '0004_case_user'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
