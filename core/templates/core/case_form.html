@@ -91,6 +91,22 @@ Case | LCMS
                     <label>File Name</label>
                     <input name="file_name" class="form-control">
                 </div>
+                <div class="col-md-4">
+                    <label>Filing Date</label>
+                    <input type="date" name="filing_date" class="form-control">
+                </div>
+
+                <div class="col-md-4">
+                    <label>Under Section</label>
+                    <input name="under_section" class="form-control">
+                </div>
+                 <div class="col-md-4">
+                    <label>Status</label>
+                    <select name="status" class="form-select">
+                        <option>Active</option>
+                        <option>Closed</option>
+                    </select>
+                </div>
 
                 <div class="col-md-4">
                      <label for="{{ form.case_type.id_for_label }}" class="form-label ">
@@ -116,24 +132,11 @@ Case | LCMS
                     {% endfor %}
                 </div>
 
-                <div class="col-md-4">
-                    <label>Filing Date</label>
-                    <input type="date" name="filing_date" class="form-control">
-                </div>
+                
 
-                <div class="col-md-4">
-                    <label>Status</label>
-                    <select name="status" class="form-select">
-                        <option>Active</option>
-                        <option>Closed</option>
-                    </select>
-                </div>
+               
 
-                <div class="col-md-4">
-                    <label>Under Section</label>
-                    <input name="under_section" class="form-control">
-                </div>
-
+                
             </div>
 
             <hr>
@@ -156,7 +159,9 @@ Case | LCMS
 
                 <div class="col-md-6">
                     <label>FIR Number</label>
+                    <div class="mt-2">
                     <input name="fir_number" class="form-control">
+                </div>
                 </div>
             </div>
 
