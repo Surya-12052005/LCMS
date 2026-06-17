@@ -13,7 +13,11 @@ class CaseListView(LoginRequiredMixin, ListView):
     context_object_name = 'cases'
 
     def get_queryset(self):
-        return self.request.user.cases.all()
+        return (
+            self.request.user.cases.all()
+            .select_related('court', 'case_type', 'client_side')
+            .prefetch_related('clients', 'advocates')
+        )
 
 
 class CaseFormMixin:
@@ -46,7 +50,13 @@ class CaseUpdateView(
     model = Case
     success_url = reverse_lazy('case-list')
 
+    def get_queryset(self):
+        return self.request.user.cases.all()
+
 
 class CaseDeleteView(LoginRequiredMixin, DeleteView):
     model = Case
     success_url = reverse_lazy('case-list')
+
+    def get_queryset(self):
+        return self.request.user.cases.all()
