@@ -3,14 +3,9 @@
 {% block title %}Courts | LCMS{% endblock %}
 
 {% block main-content %}
-<h1>My Courts</h1>
 
-<a href="{% url 'court-create' %}" class="btn btn-primary btn-sm">New court</a>
-
-<br><br>
 <div class="bg-light">
-
-<div class="d-flex vh-100 bg-light">
+<div class="d-flex h-100 bg-light">
 
     <!-- Main Content -->
     <div class="flex-grow-1 d-flex flex-column">
@@ -28,7 +23,7 @@
                     </div>
 
                     <div>
-                        <h1 class="fw-bold mb-1">Courts</h1>
+                        <h1 class="fw-bold mb-1">My Courts</h1>
                         <p class="text-secondary mb-0">
                             Manage court information, locations and associated details.
                         </p>
@@ -37,8 +32,8 @@
                 </div>
 
                 <button class="btn btn-primary">
-                    <i class="bi bi-plus-lg me-2"></i>
-                    Add Court
+                    <a href="{% url 'court-create' %}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-plus-lg me-2"></i>Add court</a>
                 </button>
 
             </div>
@@ -54,7 +49,7 @@
                             </div>
                             <div>
                                 <small class="text-muted">Total Courts</small>
-                                <h2 class="fw-bold mb-0">24</h2>
+                                <h2 class="fw-bold mb-0"> Line 52 <!-- Backend data --></h2>
                                 <small class="text-muted">Courts added</small>
                             </div>
                         </div>
@@ -69,7 +64,7 @@
                             </div>
                             <div>
                                 <small class="text-muted">Cities Covered</small>
-                                <h2 class="fw-bold mb-0">12</h2>
+                                <h2 class="fw-bold mb-0">Line 67 <!-- Backend data --></h2>
                                 <small class="text-muted">Across all states</small>
                             </div>
                         </div>
@@ -84,7 +79,7 @@
                             </div>
                             <div>
                                 <small class="text-muted">Active Courts</small>
-                                <h2 class="fw-bold mb-0">22</h2>
+                                <h2 class="fw-bold mb-0">Line 82 <!-- Backend data --></h2>
                                 <small class="text-muted">Currently Active</small>
                             </div>
                         </div>
@@ -99,7 +94,7 @@
                             </div>
                             <div>
                                 <small class="text-muted">Inactive Courts</small>
-                                <h2 class="fw-bold mb-0">2</h2>
+                                <h2 class="fw-bold mb-0">Line 97 <!-- Backend data --></h2>
                                 <small class="text-muted">Currently Inactive</small>
                             </div>
                         </div>
@@ -159,71 +154,10 @@
                             </thead>
 
                             <tbody>
-
                                 <tr>
-                                    <td class="fw-semibold">Supreme Court of New York</td>
-                                    <td>SCNY</td>
-                                    <td>New York</td>
-                                    <td>New York</td>
-                                    <td>60 Centre St, New York</td>
-                                    <td>
-                                        <span class="badge text-bg-success">
-                                            Active
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <i class="bi bi-three-dots-vertical"></i>
-                                    </td>
+                                    <!-- backend data needed -->
+                                    line below 156
                                 </tr>
-
-                                <tr>
-                                    <td class="fw-semibold">District Court</td>
-                                    <td>DCNY</td>
-                                    <td>New York</td>
-                                    <td>New York</td>
-                                    <td>500 Pearl Street</td>
-                                    <td>
-                                        <span class="badge text-bg-success">
-                                            Active
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <i class="bi bi-three-dots-vertical"></i>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="fw-semibold">Family Court</td>
-                                    <td>FCNY</td>
-                                    <td>New York</td>
-                                    <td>New York</td>
-                                    <td>151 West Broadway</td>
-                                    <td>
-                                        <span class="badge text-bg-success">
-                                            Active
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <i class="bi bi-three-dots-vertical"></i>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td class="fw-semibold">Queens County Supreme Court</td>
-                                    <td>QCSC</td>
-                                    <td>Queens</td>
-                                    <td>New York</td>
-                                    <td>88-11 Sutphin Blvd</td>
-                                    <td>
-                                        <span class="badge text-bg-danger">
-                                            Inactive
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <i class="bi bi-three-dots-vertical"></i>
-                                    </td>
-                                </tr>
-
                             </tbody>
 
                         </table>
