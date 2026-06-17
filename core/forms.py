@@ -100,6 +100,54 @@ class CaseForm(forms.ModelForm):
         user = kwargs.pop('user')
         super().__init__(*args, **kwargs)
 
+        self.fields['client'].label = ''
+        self.fields['client'].widget.attrs.update(
+            {
+                # "placeholder": "Username",
+                'class': 'form-control',
+            }
+        )
+
+        self.fields['court'].label = ''
+        self.fields['court'].widget.attrs.update(
+            {
+                # "placeholder": "       ",
+                'class': 'form-control',
+            }
+        )
+
+        self.fields['advocate'].label = ''
+        self.fields['advocate'].widget.attrs.update(
+            {
+                # "placeholder": "       ",
+                'class': 'form-control',
+            }
+        )
+
+        self.fields['case_type'].label = ''
+        self.fields['case_type'].widget.attrs.update(
+            {
+                # "placeholder": "       ",
+                'class': 'form-control',
+            }
+        )
+
+        self.fields['police_station'].label = ''
+        self.fields['police_station'].widget.attrs.update(
+            {
+                # "placeholder": "       ",
+                'class': 'form-control',
+            }
+        )
+
+        self.fields['client_side'].label = ''
+        self.fields['client_side'].widget.attrs.update(
+            {
+                # "placeholder": "       ",
+                'class': 'form-control',
+            }
+        )
+
         self.fields['client'].queryset = Client.objects.filter(user=user)
         self.fields['court'].queryset = Court.objects.filter(user=user)
         self.fields['advocate'].queryset = Advocate.objects.filter(user=user)

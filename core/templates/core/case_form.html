@@ -43,30 +43,38 @@ Case | LCMS
             <div class="row g-3">
 
                 <div class="col-md-4">
-                    <label>Client *</label>
-                    <select name="client" class="form-select">
-                        {% for c in clients %}
-                        <option value="{{ c.id }}">{{ client.name }}</option>
-                        {% endfor %}
-                    </select>
+                    <label for="{{ form.client.id_for_label }}" class="form-label ">
+                        Client*
+                    </label>
+                    {{ form.client }}
+                    {% for error in form.client.errors %}
+                    <div class="text-danger small mt-1"> {{ error }}
+                    </div>
+                    {% endfor %}
                 </div>
 
                 <div class="col-md-4">
-                    <label>Court *</label>
-                    <select name="court" class="form-select">
-                        {% for court in courts %}
-                        <option value="{{ court.id }}">{{ court.name }}</option>
-                        {% endfor %}
-                    </select>
+                    <label for="{{ form.court.id_for_label }}" class="form-label ">
+                        Court*
+                    </label>
+                    {{ form.court }}
+                    {% for error in form.court.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
                 </div>
 
                 <div class="col-md-4">
-                    <label>Advocate *</label>
-                    <select name="advocate" class="form-select">
-                        {% for a in advocates %}
-                        <option value="{{ a.id }}">{{ advocate.name }}</option>
-                        {% endfor %}
-                    </select>
+                    <label for="{{ form.advocate.id_for_label }}" class="form-label ">
+                        Advocate*
+                    </label>
+                    {{ form.advocate }}
+                    {% for error in form.advocate.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
                 </div>
 
                 <div class="col-md-4">
@@ -85,20 +93,27 @@ Case | LCMS
                 </div>
 
                 <div class="col-md-4">
-                    <label>Case Type</label>
-                    <select name="case_type" class="form-select">
-                        {% for ct in case_types %}
-                        <option value="{{ ct.id }}">{{ case_type.name }}</option>
-                        {% endfor %}
-                    </select>
+                     <label for="{{ form.case_type.id_for_label }}" class="form-label ">
+                        Case Type*
+                    </label>
+                    {{ form.case_type }}
+                    {% for error in form.case_type.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
                 </div>
 
                 <div class="col-md-4">
-                    <label>Client Side</label>
-                    <select name="client_side" class="form-select">
-                        <option>Plaintiff</option>
-                        <option>Defendant</option>
-                    </select>
+                   <label for="{{ form.client_side.id_for_label }}" class="form-label ">
+                        Client Side*
+                    </label>
+                    {{ form.client_side }}
+                    {% for error in form.client_side.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
                 </div>
 
                 <div class="col-md-4">
@@ -128,12 +143,15 @@ Case | LCMS
 
             <div class="row g-3">
                 <div class="col-md-6">
-                    <label>Police Station</label>
-                    <select name="police_station" class="form-select">
-                        {% for ps in police_stations %}
-                        <option value="{{ ps.id }}">{{ ps.name }}</option>
-                        {% endfor %}
-                    </select>
+                    <label for="{{ form.police_station.id_for_label }}" class="form-label ">
+                        Police Station*
+                    </label>
+                    {{ form.police_station }}
+                    {% for error in form.police_station.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
                 </div>
 
                 <div class="col-md-6">
@@ -186,11 +204,14 @@ Case | LCMS
             <!-- NOTES -->
             <textarea name="notes" class="form-control" placeholder="Notes..."></textarea>
 
-            <div class="text-end mt-3">
-                <button class="btn btn-secondary">Cancel</button>
-                <button class="btn btn-primary">Create Case</button>
-            </div>
-
+            <!-- <div class="text-end mt-3">
+    <a href="{% url 'case-list' %}" class="btn btn-secondary me-2">
+        Cancel
+    </a>
+    <a href="#" class="btn btn-primary">
+        Create Case
+    </a> -->
+</div>
         </div>
     </form>
 </div>
@@ -199,18 +220,18 @@ Case | LCMS
 
 {% block script %}
 <script>
-function toggleBilling() {
-let type = document.querySelector('input[name="billing_type"]:checked').value;
+    function toggleBilling() {
+        let type = document.querySelector('input[name="billing_type"]:checked').value;
 
-document.getElementById("fixedDiv").style.display =
-(type === "fixed") ? "block" : "none";
+        document.getElementById("fixedDiv").style.display =
+            (type === "fixed") ? "block" : "none";
 
-document.getElementById("hearingDiv").style.display =
-(type === "hearing") ? "block" : "none";
-}
+        document.getElementById("hearingDiv").style.display =
+            (type === "hearing") ? "block" : "none";
+    }
 
-// init
-toggleBilling();
+    // init
+    toggleBilling();
 </script>
 
 {% endblock %}
