@@ -50,7 +50,13 @@ class CaseUpdateView(
     model = Case
     success_url = reverse_lazy('case-list')
 
+    def get_queryset(self):
+        return self.request.user.cases.all()
+
 
 class CaseDeleteView(LoginRequiredMixin, DeleteView):
     model = Case
     success_url = reverse_lazy('case-list')
+
+    def get_queryset(self):
+        return self.request.user.cases.all()
