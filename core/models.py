@@ -310,7 +310,14 @@ class Case(models.Model):
         ]
 
     def __str__(self):
-        return f'{self.case_number}'
+        clients = self.clients.all()
+        client_name = clients[0].name if clients else "N/A"
+        advocates = self.advocates.all()
+        advocate_name = advocates[0].name if advocates else "N/A"
+        opp_party = self.opposing_party_name or "N/A"
+        next_hr = self.next_hearing
+        hr_date = next_hr.hearing_date if next_hr else "No hearing scheduled"
+        return f'{self.case_number} - Client: {client_name} | Advocate: {advocate_name} | Opposing Party: {opp_party} | Next Hearing: {hr_date}'
 
     # ---- helper properties ----
     @property
