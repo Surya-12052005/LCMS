@@ -39,7 +39,7 @@ class Client(models.Model):
 
         constraints = [
             models.UniqueConstraint(
-                fields=['phone', 'email'],
+                fields=['user', 'phone', 'email'],
                 name='unique_client_contact',
                 condition=~models.Q(phone='') & ~models.Q(email=''),
             )
@@ -110,7 +110,7 @@ class Advocate(models.Model):
 
         constraints = [
             models.UniqueConstraint(
-                fields=['phone', 'email'],
+                fields=['user', 'phone', 'email'],
                 name='unique_advocate_contact',
                 condition=~models.Q(phone='') & ~models.Q(email=''),
             )
@@ -135,12 +135,15 @@ class CaseType(models.Model):
         on_delete=models.CASCADE,
         related_name='case_types',
     )
-    name = models.CharField(max_length=200, unique=True)
+    name = models.CharField(max_length=200)
 
     class Meta:
         ordering = ['name']
         verbose_name = 'Case Type'
         verbose_name_plural = 'Case Types'
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'name'], name='unique_case_type_name')
+        ]
 
     def __str__(self):
         return self.name
@@ -157,12 +160,15 @@ class ClientSide(models.Model):
         on_delete=models.CASCADE,
         related_name='client_sides',
     )
-    name = models.CharField(max_length=200, unique=True)
+    name = models.CharField(max_length=200)
 
     class Meta:
         ordering = ['name']
         verbose_name = 'Client Side'
         verbose_name_plural = 'Client Sides'
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'name'], name='unique_client_side_name')
+        ]
 
     def __str__(self):
         return self.name
@@ -179,12 +185,15 @@ class PoliceStation(models.Model):
         on_delete=models.CASCADE,
         related_name='police_stations',
     )
-    name = models.CharField(max_length=200, unique=True)
+    name = models.CharField(max_length=200)
 
     class Meta:
         ordering = ['name']
         verbose_name = 'Police Station'
         verbose_name_plural = 'Police Stations'
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'name'], name='unique_police_station_name')
+        ]
 
     def __str__(self):
         return self.name
@@ -223,7 +232,7 @@ class Case(models.Model):
         Advocate, through='CaseAdvocate', related_name='cases'
     )
     cnr_number = models.CharField(
-        max_length=20, blank=True, null=True, unique=True, verbose_name='CNR number'
+        max_length=20, blank=True, null=True, verbose_name='CNR number'
     )
     case_number = models.CharField(
         max_length=20,
@@ -232,7 +241,6 @@ class Case(models.Model):
         max_length=100,
         blank=True,
         null=True,
-        unique=True,
     )
     case_type = models.ForeignKey(CaseType, on_delete=models.PROTECT)
     client_side = models.ForeignKey(ClientSide, on_delete=models.PROTECT)
@@ -246,7 +254,7 @@ class Case(models.Model):
         PoliceStation, on_delete=models.PROTECT, blank=True, null=True
     )
     fir_number = models.CharField(
-        max_length=20, blank=True, null=True, unique=True, verbose_name='FIR number'
+        max_length=20, blank=True, null=True, verbose_name='FIR number'
     )
     notes = models.TextField(blank=True)
 
@@ -283,11 +291,33 @@ class Case(models.Model):
             models.UniqueConstraint(
                 fields=['case_number', 'court'],
                 name='unique_case_per_court',
-            )
+            ),
+            models.UniqueConstraint(
+                fields=['user', 'cnr_number'],
+                name='unique_cnr_per_user',
+                condition=~models.Q(cnr_number=''),
+            ),
+            models.UniqueConstraint(
+                fields=['user', 'file_name'],
+                name='unique_file_name_per_user',
+                condition=~models.Q(file_name=''),
+            ),
+            models.UniqueConstraint(
+                fields=['user', 'fir_number'],
+                name='unique_fir_per_user',
+                condition=~models.Q(fir_number=''),
+            ),
         ]
 
     def __str__(self):
-        return f'{self.case_number}'
+        clients = self.clients.all()
+        client_name = clients[0].name if clients else "N/A"
+        advocates = self.advocates.all()
+        advocate_name = advocates[0].name if advocates else "N/A"
+        opp_party = self.opposing_party_name or "N/A"
+        next_hr = self.next_hearing
+        hr_date = next_hr.hearing_date if next_hr else "No hearing scheduled"
+        return f'{self.case_number} - Client: {client_name} | Advocate: {advocate_name} | Opposing Party: {opp_party} | Next Hearing: {hr_date}'
 
     # ---- helper properties ----
     @property
@@ -505,12 +535,15 @@ class ExpenseType(models.Model):
         on_delete=models.CASCADE,
         related_name='expense_types',
     )
-    name = models.CharField(max_length=200, unique=True)
+    name = models.CharField(max_length=200)
 
     class Meta:
         ordering = ['name']
         verbose_name = 'Expense Type'
         verbose_name_plural = 'Expense Types'
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'name'], name='unique_expense_type_name')
+        ]
 
     def __str__(self):
         return self.name
