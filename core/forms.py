@@ -7,6 +7,7 @@ from core.models import (
     Case,
     CaseType,
     Client,
+    Hearing,
     ClientSide,
     Court,
     PoliceStation,
@@ -123,4 +124,11 @@ class CourtForm(forms.ModelForm):
 class AdvocateForm(forms.ModelForm):
     class Meta:
         model = Advocate
+        exclude = ['user']
+
+
+
+class HearingForm(forms.ModelForm):
+    class Meta:
+        model = Hearing
         exclude = ['user']
