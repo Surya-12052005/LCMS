@@ -9,6 +9,8 @@ from faker import Faker
 from core.models import (
     Advocate,
     Case,
+    CaseAdvocate,
+    CaseClient, 
     CaseType,
     Client,
     ClientSide,
@@ -72,19 +74,20 @@ class Command(BaseCommand):
         if options['flush']:
             self.stdout.write('Deleting existing data...')
 
-            Payment.objects.all().delete()
-            Expense.objects.all().delete()
-            Hearing.objects.all().delete()
-            Case.objects.all().delete()
+            Payment.objects.filter(user=self.user).delete()
+            Expense.objects.filter(user=self.user).delete()
+            Hearing.objects.filter(user=self.user).delete()
 
-            Client.objects.all().delete()
-            Advocate.objects.all().delete()
+            Case.objects.filter(user=self.user).delete()
 
-            ExpenseType.objects.all().delete()
-            PoliceStation.objects.all().delete()
-            ClientSide.objects.all().delete()
-            CaseType.objects.all().delete()
-            Court.objects.all().delete()
+            Client.objects.filter(user=self.user).delete()
+            Advocate.objects.filter(user=self.user).delete()
+
+            ExpenseType.objects.filter(user=self.user).delete()
+            PoliceStation.objects.filter(user=self.user).delete()
+            ClientSide.objects.filter(user=self.user).delete()
+            CaseType.objects.filter(user=self.user).delete()
+            Court.objects.filter(user=self.user).delete()
 
         username = options["username"]
         self.user = User.objects.get(username=username)
@@ -337,10 +340,8 @@ class Command(BaseCommand):
             weights=[70, 20, 10],
         )[0]
 
-        return Case.objects.create(
+        case = Case.objects.create(
             user=self.user,
-            client=random.choice(clients),
-            advocate=random.choice(advocates),
             court=random.choice(courts),
             case_type=case_type,
             client_side=random.choice(client_sides),
@@ -374,6 +375,21 @@ class Command(BaseCommand):
                 ]
             ),
         )
+
+        CaseClient.objects.create(
+            case=case,
+            client=random.choice(clients),
+            is_primary=True,
+        )
+
+        CaseAdvocate.objects.create(
+            case=case,
+            advocate=random.choice(advocates),
+            is_primary=True,
+        )
+
+        return case
+
 
     # ------------------------------------------------------------------
     # HEARINGS
