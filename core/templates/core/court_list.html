@@ -7,7 +7,240 @@
 
 <a href="{% url 'court-create' %}" class="btn btn-primary btn-sm">New court</a>
 
-<br><br>Frontend Team<br>
+<br><br>
+<div class="bg-light">
+
+<div class="d-flex vh-100 bg-light">
+
+    <!-- Main Content -->
+    <div class="flex-grow-1 d-flex flex-column">
+
+        <!-- Page Body -->
+        <div class="p-4 overflow-auto">
+
+            <!-- Heading -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="bg-primary rounded p-3 text-white">
+                        <i class="bi bi-bank fs-2"></i>
+                    </div>
+
+                    <div>
+                        <h1 class="fw-bold mb-1">Courts</h1>
+                        <p class="text-secondary mb-0">
+                            Manage court information, locations and associated details.
+                        </p>
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary">
+                    <i class="bi bi-plus-lg me-2"></i>
+                    Add Court
+                </button>
+
+            </div>
+
+            <!-- Statistics -->
+            <div class="row g-4 mb-4">
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <div class="bg-primary-subtle rounded p-3">
+                                <i class="bi bi-bank text-primary fs-3"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted">Total Courts</small>
+                                <h2 class="fw-bold mb-0">24</h2>
+                                <small class="text-muted">Courts added</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <div class="bg-success-subtle rounded p-3">
+                                <i class="bi bi-geo-alt text-success fs-3"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted">Cities Covered</small>
+                                <h2 class="fw-bold mb-0">12</h2>
+                                <small class="text-muted">Across all states</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <div class="bg-warning-subtle rounded p-3">
+                                <i class="bi bi-building text-warning fs-3"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted">Active Courts</small>
+                                <h2 class="fw-bold mb-0">22</h2>
+                                <small class="text-muted">Currently Active</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <div class="bg-danger-subtle rounded p-3">
+                                <i class="bi bi-trash text-danger fs-3"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted">Inactive Courts</small>
+                                <h2 class="fw-bold mb-0">2</h2>
+                                <small class="text-muted">Currently Inactive</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Court Table -->
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body">
+
+                    <div class="row g-3 mb-4">
+
+                        <div class="col-md-6">
+                            <input type="text"
+                                   class="form-control"
+                                   placeholder="Search courts by name, city or state">
+                        </div>
+
+                        <div class="col-md-2">
+                            <select class="form-select">
+                                <option>All States</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <select class="form-select">
+                                <option>All Status</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <button class="btn btn-outline-secondary w-100">
+                                <i class="bi bi-funnel me-2"></i>
+                                Filter
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table align-middle">
+
+                            <thead class="table-light">
+                                <tr>
+                                    <th>COURT NAME</th>
+                                    <th>COURT CODE</th>
+                                    <th>CITY</th>
+                                    <th>STATE</th>
+                                    <th>ADDRESS</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td class="fw-semibold">Supreme Court of New York</td>
+                                    <td>SCNY</td>
+                                    <td>New York</td>
+                                    <td>New York</td>
+                                    <td>60 Centre St, New York</td>
+                                    <td>
+                                        <span class="badge text-bg-success">
+                                            Active
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <i class="bi bi-three-dots-vertical"></i>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="fw-semibold">District Court</td>
+                                    <td>DCNY</td>
+                                    <td>New York</td>
+                                    <td>New York</td>
+                                    <td>500 Pearl Street</td>
+                                    <td>
+                                        <span class="badge text-bg-success">
+                                            Active
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <i class="bi bi-three-dots-vertical"></i>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="fw-semibold">Family Court</td>
+                                    <td>FCNY</td>
+                                    <td>New York</td>
+                                    <td>New York</td>
+                                    <td>151 West Broadway</td>
+                                    <td>
+                                        <span class="badge text-bg-success">
+                                            Active
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <i class="bi bi-three-dots-vertical"></i>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="fw-semibold">Queens County Supreme Court</td>
+                                    <td>QCSC</td>
+                                    <td>Queens</td>
+                                    <td>New York</td>
+                                    <td>88-11 Sutphin Blvd</td>
+                                    <td>
+                                        <span class="badge text-bg-danger">
+                                            Inactive
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <i class="bi bi-three-dots-vertical"></i>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+<br>
 Access court related field by . dot operator followed by name of field<br>
 Check court model in models.py for field names<br>
 <ul>
