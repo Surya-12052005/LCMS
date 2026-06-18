@@ -14,5 +14,6 @@ urlpatterns = [
     path('clients/', include('core.urls.clients')),
     path('advocates/', include('core.urls.advocates')),
     path('courts/', include('core.urls.courts')),
+    path('expenses/', include('core.urls.expenses')),
     path('hearings/', include('core.urls.hearings')),
 ]
