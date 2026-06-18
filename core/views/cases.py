@@ -11,6 +11,7 @@ from core.models import (
 class CaseListView(LoginRequiredMixin, ListView):
     model = Case
     context_object_name = 'cases'
+    paginate_by = 50
 
     def get_queryset(self):
         return (
