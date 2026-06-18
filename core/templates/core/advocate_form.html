@@ -14,7 +14,7 @@ Case | LCMS
 <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
     <div>
         <h1 class=" mb-0">Create Advocate</h1>
-        <p class="text-muted">Enter client details to create a new Advocate</p>
+        <p class="text-muted">Enter details to create a new Advocate</p>
     </div>
 
     <!-- <a href="#" class="btn btn-outline-secondary d-flex align-items-center gap-2">
@@ -26,48 +26,29 @@ Case | LCMS
 <!-- Card -->
 <div class="card shadow-sm border-0">
     <div class="card-body p-4">
+        {% load crispy_forms_tags %}
         <form method="POST">
             {% csrf_token %}
 
             <!-- Name -->
             <div class="mb-3">
-                <label class="form-label fw-semibold">
-                    Name <span class="text-danger">*</span>
-                </label>
-                <input type="text" class="form-control" placeholder="Enter client name">
+                {{ form.name|as_crispy_field }}
             </div>
 
             <!-- Phone + Email -->
             <div class="row">
                 <div class="col-md-6 mb-3">
-                    <label class="form-label fw-semibold">
-                        Phone <span class="text-danger">*</span>
-                    </label>
-                    <input type="text" class="form-control" placeholder="Enter phone number">
+                    {{ form.phone|as_crispy_field }}
                 </div>
 
                 <div class="col-md-6 mb-3">
-                    <label class="form-label fw-semibold">
-                        Email <span class="text-danger">*</span>
-                    </label>
-                    <input type="email" class="form-control" placeholder="Enter email address">
+                    {{ form.email|as_crispy_field }}
                 </div>
             </div>
 
             <!-- Address -->
             <div class="mb-3">
-                <label class="form-label fw-semibold">
-                    Address <span class="text-danger">*</span>
-                </label>
-                <textarea class="form-control" rows="3" placeholder="Enter full address"></textarea>
-            </div>
-
-            <!-- Referred Person -->
-            <div class="mb-4">
-                <label class="form-label fw-semibold">
-                    Referred Person
-                </label>
-                <input type="text" class="form-control" placeholder="Enter referred person name (if any)">
+                {{ form.address|as_crispy_field }}
             </div>
 
             <!-- Buttons -->
@@ -75,9 +56,9 @@ Case | LCMS
                 <a href="{% url 'advocate-list' %}" class="btn btn-secondary me-2">
                     Cancel
                 </a>
-                <a href="#" class="btn btn-primary">
-                    Create Advocate
-                </a>
+                <button type="submit" class="btn btn-primary">
+                    {% if object %}Update{% else %}Create{% endif %} Advocate
+                </button>
             </div>
 
         </form>
