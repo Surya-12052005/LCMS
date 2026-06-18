@@ -1,0 +1,14 @@
+{% extends 'core/dashboard.html' %}
+
+{% block title %}Delete Hearing | LCMS{% endblock %}
+
+{% block main-content %}
+<h1>Delete Hearing</h1>
+
+<p>Are you sure you want to delete "{{ object }}"?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+</form>
+{% endblock %}
