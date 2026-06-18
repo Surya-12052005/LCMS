@@ -316,7 +316,7 @@ class Case(models.Model):
         advocate_name = advocates[0].name if advocates else "N/A"
         opp_party = self.opposing_party_name or "N/A"
         next_hr = self.next_hearing
-        hr_date = next_hr.hearing_date if next_hr else "No hearing scheduled"
+        hr_date = next_hr.next_date if next_hr else "No hearing scheduled"
         return f'{self.case_number} - Client: {client_name} | Advocate: {advocate_name} | Opposing Party: {opp_party} | Next Hearing: {hr_date}'
 
     # ---- helper properties ----
@@ -337,7 +337,7 @@ class Case(models.Model):
 
         return (
             self.hearings.filter(next_date__gte=timezone.now().date())
-            .order_by('hearing_date')
+            .order_by('next_date')
             .first()
         )
 
