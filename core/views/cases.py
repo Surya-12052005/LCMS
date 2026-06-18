@@ -13,11 +13,15 @@ class CaseListView(LoginRequiredMixin, ListView):
     context_object_name = 'cases'
 
     def get_queryset(self):
-        return (
+        queryset = (
             self.request.user.cases.all()
             .select_related('court', 'case_type', 'client_side')
             .prefetch_related('clients', 'advocates')
         )
+        hearing_date = self.request.GET.get('hearing_date')
+        if hearing_date:
+            queryset = queryset.filter(hearings__next_date=hearing_date).distinct()
+        return queryset
 
 
 class CaseFormMixin:

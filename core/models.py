@@ -336,7 +336,7 @@ class Case(models.Model):
         from django.utils import timezone
 
         return (
-            self.hearings.filter(hearing_date__gte=timezone.now().date())
+            self.hearings.filter(next_date__gte=timezone.now().date())
             .order_by('hearing_date')
             .first()
         )

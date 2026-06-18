@@ -2,32 +2,42 @@
 {% load static %}
 
 {% block title %}
-    Dashboard
+Dashboard
 {% endblock %}
 
 {% block css %}
-    <link rel="stylesheet" href="{% static 'core/css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'core/css/dashboard.css' %}">
 {% endblock %}
 
 {% block content %}
-    <div class="d-flex" id="wrapper">
-        
-        {% include 'core/components/sidebar.html' %}
-        
-        <!-- Page Content Box -->
-        <div id="page-content-wrapper" class="w-100 bg-light">
-            
-            {% include 'core/components/navbar.html' %}
+<div class="d-flex" id="wrapper">
 
-            <!-- Main Content -->
-            {% block main-content %}
-                <h2>Main Content Area</h2>
-                <p>This is the where things will appear.</p>
-            {% endblock %}
-        </div>
+    {% include 'core/components/sidebar.html' %}
+
+    <!-- Page Content Box -->
+    <div id="page-content-wrapper" class="w-100 bg-light">
+
+        {% include 'core/components/navbar.html' %}
+
+        <!-- Main Content -->
+        {% block main-content %}
+        <h2>Main Content Area</h2>
+        <!-- today_count, today_date, tomorrow_count, tomorrow_date are variables supplied by backend-->
+        <h4>
+            <p>TODAY'S CASES : <a href="/cases/?hearing_date={{ today_date }}"> {{today_count}} | {{today_date}} </a>
+            </p>
+        </h4>
+        <br>
+        <h4>
+            <p>TOMORROW'S CASES : <a href="/cases/?hearing_date={{ tomorrow_date }}"> {{tomorrow_count}} |
+                    {{tomorrow_date}}
+                </a></p>
+        </h4>
+        {% endblock %}
     </div>
+</div>
 {% endblock %}
 
 {% block js %}
-    <script src="{% static 'core/js/dashboard.js' %}"></script>
+<script src="{% static 'core/js/dashboard.js' %}"></script>
 {% endblock %}

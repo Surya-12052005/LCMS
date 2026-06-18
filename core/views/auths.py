@@ -7,9 +7,28 @@ from django.views.generic import CreateView
 from core.forms import LogInForm, SignUpForm
 
 
+from datetime import timedelta
+from django.utils import timezone
+
 def index(request):
     if request.user.is_authenticated:
-        return render(request, 'core/dashboard.html')
+        today = timezone.now().date()
+        tomorrow = today + timedelta(days=1)
+
+        # SELECT core_case.case_number, core_hearing.next_date FROM core_hearing 
+        # JOIN core_case ON core_hearing.case_id = core_case.id 
+        # WHERE core_hearing.next_date = '';
+
+        today_count = request.user.cases.filter(hearings__next_date=today).distinct().count()
+        tomorrow_count = request.user.cases.filter(hearings__next_date=tomorrow).distinct().count()
+
+        context = {
+            'today_count': today_count,
+            'tomorrow_count': tomorrow_count,
+            'today_date': today.strftime('%Y-%m-%d'),
+            'tomorrow_date': tomorrow.strftime('%Y-%m-%d'),
+        }
+        return render(request, 'core/dashboard.html', context)
 
     return render(request, 'core/index.html')
 
