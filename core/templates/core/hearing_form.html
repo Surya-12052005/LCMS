@@ -1,0 +1,39 @@
+{% extends 'core/dashboard.html' %}
+
+{% block title %}
+    {% if object %}
+        Update
+    {% else %}
+        Create
+    {% endif %}
+        Hearing | LCMS
+{% endblock %}
+
+{% block main-content %}
+<h1>
+    {% if object %}
+        Update
+    {% else %}
+        Create
+    {% endif %}
+        Hearing
+</h1>
+
+Frontend Team<br>
+Access hearing related field by . dot operator followed by name of field<br>
+Check hearing model in models.py for field names<br>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">
+        {% if object %}
+            Update
+        {% else %}
+            Create
+        {% endif %}
+            Hearing
+    </button>
+</form>
+{% endblock %}
