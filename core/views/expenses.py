@@ -29,7 +29,13 @@ class ExpenseUpdateView(LoginRequiredMixin, UpdateView):
     form_class = ExpenseForm
     success_url = reverse_lazy('expense-list')
 
+    def get_queryset(self):
+        return self.request.user.expenses.all()
+
 
 class ExpenseDeleteView(LoginRequiredMixin, DeleteView):
     model = Expense
     success_url = reverse_lazy('expense-list')
+
+    def get_queryset(self):
+        return self.request.user.expenses.all()
