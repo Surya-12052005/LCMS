@@ -108,34 +108,7 @@
 
                 <div class="card-body">
 
-                    <div class="row g-3 mb-4">
-
-                        <div class="col-md-6">
-                            <input type="text"
-                                   class="form-control"
-                                   placeholder="Search courts by name, city or state">
-                        </div>
-
-                        <div class="col-md-2">
-                            <select class="form-select">
-                                <option>All States</option>
-                            </select>
-                        </div>
-
-                        <div class="col-md-2">
-                            <select class="form-select">
-                                <option>All Status</option>
-                            </select>
-                        </div>
-
-                        <div class="col-md-2">
-                            <button class="btn btn-outline-secondary w-100">
-                                <i class="bi bi-funnel me-2"></i>
-                                Filter
-                            </button>
-                        </div>
-
-                    </div>
+                    {% include 'core/components/search.html' %}
 
                     <div class="table-responsive">
 
@@ -174,9 +147,9 @@
 
 </div>
 </div>
-<br>
+<!-- <br>
 Access court related field by . dot operator followed by name of field<br>
-Check court model in models.py for field names<br>
+Check court model in models.py for field names<br> -->
 <ul>
     {% for court in courts %}
         <li>{{ court }}</li>
@@ -187,7 +160,7 @@ Check court model in models.py for field names<br>
             <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
         </form> -->
     {% empty %}
-        <li>No court found.</li>
+        <!-- <li>No court found.</li> -->
     {% endfor %}
 </ul>
 {% endblock %}
