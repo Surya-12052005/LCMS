@@ -22,7 +22,7 @@ Dashboard
         <!-- Main Content -->
         {% block main-content %}
         <h2>Main Content Area</h2>
-        <!-- today_count, today_date, tomorrow_count, tomorrow_date are variables supplied by backend-->
+        <!-- today_count, today_date, tomorrow_count, tomorrow_date , total_cases, active_cases are variables supplied by backend-->
         <h4>
             <p>TODAY'S CASES : <a href="/cases/?hearing_date={{ today_date }}"> {{today_count}} | {{today_date}} </a>
             </p>
@@ -32,6 +32,12 @@ Dashboard
             <p>TOMORROW'S CASES : <a href="/cases/?hearing_date={{ tomorrow_date }}"> {{tomorrow_count}} |
                     {{tomorrow_date}}
                 </a></p>
+        </h4>
+        <br>
+        <h4>
+            <p>TOTAL CASES : <a href="/cases"> {{total_cases}} </a></p>
+            <p>ACTIVE CASES : <a href="/cases/?status=active"> {{active_cases}} </a></p>
+            <p>DECIDED CASES : <a href="/cases/?status=decided"> {{decided_cases}} </a></p>
         </h4>
         {% endblock %}
     </div>

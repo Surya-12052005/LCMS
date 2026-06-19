@@ -18,8 +18,12 @@ class CaseListView(LoginRequiredMixin, ListView):
             .prefetch_related('clients', 'advocates')
         )
         hearing_date = self.request.GET.get('hearing_date')
+        status = self.request.GET.get('status')
+
         if hearing_date:
             queryset = queryset.filter(hearings__next_date=hearing_date).distinct()
+        if status:
+            queryset = queryset.filter(status=status).distinct()
         return queryset
 
 
