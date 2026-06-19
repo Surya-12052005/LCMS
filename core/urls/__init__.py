@@ -15,4 +15,5 @@ urlpatterns = [
     path('courts/', include('core.urls.courts')),
     path('expenses/', include('core.urls.expenses')),
     path('hearings/', include('core.urls.hearings')),
+    path('expense-types/', include('core.urls.expense_types')),
 ]
