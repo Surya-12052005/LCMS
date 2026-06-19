@@ -17,7 +17,7 @@ class ClientListView(LoginRequiredMixin, ListView):
 class ClientCreateView(LoginRequiredMixin, CreateView):
     model = Client
     form_class = ClientForm
-    success_url = reverse_lazy('clients:list')
+    success_url = reverse_lazy('client:list')
 
     def form_valid(self, form):
         form.instance.user = self.request.user
@@ -27,7 +27,7 @@ class ClientCreateView(LoginRequiredMixin, CreateView):
 class ClientUpdateView(LoginRequiredMixin, UpdateView):
     model = Client
     form_class = ClientForm
-    success_url = reverse_lazy('clients:list')
+    success_url = reverse_lazy('client:list')
 
     def get_queryset(self):
         return self.request.user.clients.all()
@@ -35,7 +35,7 @@ class ClientUpdateView(LoginRequiredMixin, UpdateView):
 
 class ClientDeleteView(LoginRequiredMixin, DeleteView):
     model = Client
-    success_url = reverse_lazy('clients:list')
+    success_url = reverse_lazy('client:list')
 
     def get_queryset(self):
         return self.request.user.clients.all()

@@ -1,13 +1,13 @@
 from django.urls import path
 
-from core.views.clients import (
+from core.views.client import (
     ClientCreateView,
     ClientDeleteView,
     ClientListView,
     ClientUpdateView,
 )
 
-app_name = 'clients'
+app_name = 'client'
 
 urlpatterns = [
     path('', ClientListView.as_view(), name='list'),

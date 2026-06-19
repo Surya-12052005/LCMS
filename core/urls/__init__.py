@@ -1,16 +1,16 @@
 from django.urls import include, path
 
-from core.views import auths
+from core.views import auth
 
 urlpatterns = [
-    path('', auths.index, name='index'),
-    path('login/', auths.CustomLoginView.as_view(), name='login'),
-    path('logout/', auths.CustomLogoutView.as_view(), name='logout'),
-    path('signup/', auths.SignUpView.as_view(), name='signup'),
-    path('payments/', auths.payments, name='payments'),
-    path('calendar/', auths.calendar, name='calendar'),
+    path('', auth.index, name='index'),
+    path('login/', auth.CustomLoginView.as_view(), name='login'),
+    path('logout/', auth.CustomLogoutView.as_view(), name='logout'),
+    path('signup/', auth.SignUpView.as_view(), name='signup'),
+    path('payments/', auth.payments, name='payments'),
+    path('calendar/', auth.calendar, name='calendar'),
     path('cases/', include('core.urls.case')),
-    path('clients/', include(('core.urls.clients', 'clients'), namespace='clients')),
+    path('clients/', include(('core.urls.client', 'client'), namespace='client')),
     path('advocates/', include('core.urls.advocate')),
     path('courts/', include('core.urls.court')),
     path('expenses/', include('core.urls.expense')),
