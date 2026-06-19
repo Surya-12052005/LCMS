@@ -1,0 +1,26 @@
+{% extends 'core/dashboard.html' %}
+
+{% block title %}Expense Types | LCMS{% endblock %}
+
+{% block main-content %}
+<h1>My Expense Types</h1>
+
+<a href="{% url 'expense-type-create' %}" class="btn btn-primary btn-sm">New expense type</a>
+
+<br><br>Frontend Team<br>
+Access expense_type related field by . dot operator followed by name of field<br>
+Check expense_type model in models.py for field names<br>
+<ul>
+    {% for expense_type in expense_types %}
+        <li>{{ expense_type }}</li>
+        <a href="{% url 'expense-type-update' expense_type.pk %}" class="btn btn-outline-success btn-sm"><i class="bi bi-pencil-square"></i></a>
+        <a href="{% url 'expense-type-delete' expense_type.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
+        <!-- <form method="post" action="{% url 'expense-type-delete' expense_type.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
+        </form> -->
+    {% empty %}
+        <li>No expense type found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
