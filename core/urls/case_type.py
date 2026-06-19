@@ -7,10 +7,12 @@ from core.views.case_type import (
     CaseTypeUpdateView,
 )
 
+app_name = 'case_type'
+
 urlpatterns = [
-    path('', CaseTypeListView.as_view(), name='case-type-list'),
-    path('create/', CaseTypeCreateView.as_view(), name='case-type-create'),
-    # path('<int:pk>/', CaseTypeDetailView.as_view(), name='case-type-detail'),
-    path('<int:pk>/update/', CaseTypeUpdateView.as_view(), name='case-type-update'),
-    path('<int:pk>/delete/', CaseTypeDeleteView.as_view(), name='case-type-delete'),
+    path('', CaseTypeListView.as_view(), name='list'),
+    path('create/', CaseTypeCreateView.as_view(), name='create'),
+    # path('<int:pk>/', CaseTypeDetailView.as_view(), name='detail'),
+    path('<int:pk>/update/', CaseTypeUpdateView.as_view(), name='update'),
+    path('<int:pk>/delete/', CaseTypeDeleteView.as_view(), name='delete'),
 ]

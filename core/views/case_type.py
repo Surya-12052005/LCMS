@@ -17,7 +17,7 @@ class CaseTypeListView(LoginRequiredMixin, ListView):
 class CaseTypeCreateView(LoginRequiredMixin, CreateView):
     model = CaseType
     form_class = CaseTypeForm
-    success_url = reverse_lazy('case-type-list')
+    success_url = reverse_lazy('case_type:list')
 
     def form_valid(self, form):
         form.instance.user = self.request.user
@@ -27,7 +27,7 @@ class CaseTypeCreateView(LoginRequiredMixin, CreateView):
 class CaseTypeUpdateView(LoginRequiredMixin, UpdateView):
     model = CaseType
     form_class = CaseTypeForm
-    success_url = reverse_lazy('case-type-list')
+    success_url = reverse_lazy('case_type:list')
 
     def get_queryset(self):
         return self.request.user.case_types.all()
@@ -35,7 +35,7 @@ class CaseTypeUpdateView(LoginRequiredMixin, UpdateView):
 
 class CaseTypeDeleteView(LoginRequiredMixin, DeleteView):
     model = CaseType
-    success_url = reverse_lazy('case-type-list')
+    success_url = reverse_lazy('case_type:list')
 
     def get_queryset(self):
         return self.request.user.case_types.all()
