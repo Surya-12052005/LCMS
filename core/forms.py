@@ -226,6 +226,7 @@ class ExpenseForm(forms.ModelForm):
 class HearingForm(forms.ModelForm):
     class Meta:
         model = Hearing
+        exclude = ['user']
 
 
 class ExpenseTypeForm(forms.ModelForm):
