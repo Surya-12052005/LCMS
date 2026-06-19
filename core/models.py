@@ -231,7 +231,7 @@ class Case(models.Model):
 
     # ---- core ----
     clients = models.ManyToManyField(Client, through='CaseClient', related_name='cases')
-    court = models.ForeignKey(Court, on_delete=models.PROTECT, related_name='cases')
+    court = models.ForeignKey(Court, on_delete=models.CASCADE, related_name='cases')
     advocates = models.ManyToManyField(
         Advocate, through='CaseAdvocate', related_name='cases'
     )
@@ -246,8 +246,8 @@ class Case(models.Model):
         blank=True,
         null=True,
     )
-    case_type = models.ForeignKey(CaseType, on_delete=models.PROTECT)
-    client_side = models.ForeignKey(ClientSide, on_delete=models.PROTECT)
+    case_type = models.ForeignKey(CaseType, on_delete=models.CASCADE)
+    client_side = models.ForeignKey(ClientSide, on_delete=models.CASCADE)
     filing_date = models.DateField(blank=True, null=True)
     status = models.CharField(max_length=15, choices=STATUS_CHOICES, default='active')
     under_section = models.CharField(
@@ -255,7 +255,7 @@ class Case(models.Model):
         blank=True,
     )
     police_station = models.ForeignKey(
-        PoliceStation, on_delete=models.PROTECT, blank=True, null=True
+        PoliceStation, on_delete=models.CASCADE, blank=True, null=True
     )
     fir_number = models.CharField(
         max_length=20, blank=True, null=True, verbose_name='FIR number'
@@ -461,7 +461,7 @@ class Hearing(models.Model):
         on_delete=models.CASCADE,
         related_name='hearings',
     )
-    case = models.ForeignKey(Case, on_delete=models.PROTECT, related_name='hearings')
+    case = models.ForeignKey(Case, on_delete=models.CASCADE, related_name='hearings')
     hearing_date = models.DateField()
     purpose = models.CharField(max_length=20, choices=PURPOSE_CHOICES, default='misc')
     next_date = models.DateField(blank=True, null=True)
@@ -499,7 +499,7 @@ class Payment(models.Model):
         on_delete=models.CASCADE,
         related_name='payments',
     )
-    case = models.ForeignKey(Case, on_delete=models.PROTECT, related_name='payments')
+    case = models.ForeignKey(Case, on_delete=models.CASCADE, related_name='payments')
     hearing = models.ForeignKey(
         Hearing,
         on_delete=models.SET_NULL,
@@ -568,11 +568,11 @@ class Expense(models.Model):
     )
     case = models.ForeignKey(
         'Case',  # Use string reference if Case is defined later or in another app
-        on_delete=models.PROTECT,
+        on_delete=models.CASCADE,
         related_name='expenses',
     )
     expense_type = models.ForeignKey(
-        ExpenseType, on_delete=models.PROTECT, related_name='expenses'
+        ExpenseType, on_delete=models.CASCADE, related_name='expenses'
     )
     amount = models.DecimalField(max_digits=10, decimal_places=2)
     expense_date = models.DateField()
