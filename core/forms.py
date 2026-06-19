@@ -233,3 +233,9 @@ class ExpenseTypeForm(forms.ModelForm):
     class Meta:
         model = ExpenseType
         exclude = ['user']
+
+
+class CaseTypeForm(forms.ModelForm):
+    class Meta:
+        model = CaseType
+        exclude = ['user']
