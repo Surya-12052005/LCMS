@@ -17,7 +17,7 @@ class ExpenseTypeListView(LoginRequiredMixin, ListView):
 class ExpenseTypeCreateView(LoginRequiredMixin, CreateView):
     model = ExpenseType
     form_class = ExpenseTypeForm
-    success_url = reverse_lazy('expense-type-list')
+    success_url = reverse_lazy('expense_type:list')
 
     def form_valid(self, form):
         form.instance.user = self.request.user
@@ -27,7 +27,7 @@ class ExpenseTypeCreateView(LoginRequiredMixin, CreateView):
 class ExpenseTypeUpdateView(LoginRequiredMixin, UpdateView):
     model = ExpenseType
     form_class = ExpenseTypeForm
-    success_url = reverse_lazy('expense-type-list')
+    success_url = reverse_lazy('expense_type:list')
 
     def get_queryset(self):
         return self.request.user.expense_types.all()
@@ -35,7 +35,7 @@ class ExpenseTypeUpdateView(LoginRequiredMixin, UpdateView):
 
 class ExpenseTypeDeleteView(LoginRequiredMixin, DeleteView):
     model = ExpenseType
-    success_url = reverse_lazy('expense-type-list')
+    success_url = reverse_lazy('expense_type:list')
 
     def get_queryset(self):
         return self.request.user.expense_types.all()
