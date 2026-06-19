@@ -246,6 +246,6 @@ class PaymentForm(forms.ModelForm):
     class Meta:
         model = Payment
         exclude = ['user']
-        # widgets = {
-        #     "payment_date": forms.DateInput(attrs={"type": "date"}),
-        # }
+        widgets = {
+            "payment_date": forms.DateInput(attrs={"type": "date"}),
+        }
