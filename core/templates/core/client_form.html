@@ -17,7 +17,7 @@
                 <a href="{% url 'index' %}">Dashboard</a>
             </li>
             <li class="breadcrumb-item">
-                <a href="{% url 'client-list' %}">Clients</a>
+                <a href="{% url 'clients:list' %}">Clients</a>
             </li>
             <li class="breadcrumb-item active">
                 {% if object %}Edit Client{% else %}New Client{% endif %}
@@ -96,7 +96,7 @@
             <!-- Action Buttons -->
             <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 mt-4">
 
-                <a href="{% url 'client-list' %}"
+                <a href="{% url 'clients:list' %}"
                    class="btn btn-light border order-2 order-sm-1">
                     Cancel
                 </a>

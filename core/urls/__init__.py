@@ -10,7 +10,7 @@ urlpatterns = [
     path('payments/', auths.payments, name='payments'),
     path('calendar/', auths.calendar, name='calendar'),
     path('cases/', include('core.urls.cases')),
-    path('clients/', include('core.urls.clients')),
+    path('clients/', include(('core.urls.clients', 'clients'), namespace='clients')),
     path('advocates/', include('core.urls.advocates')),
     path('courts/', include('core.urls.courts')),
     path('expenses/', include('core.urls.expenses')),

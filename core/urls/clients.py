@@ -7,10 +7,12 @@ from core.views.clients import (
     ClientUpdateView,
 )
 
+app_name = 'clients'
+
 urlpatterns = [
-    path('', ClientListView.as_view(), name='client-list'),
-    path('create/', ClientCreateView.as_view(), name='client-create'),
-    # path('<int:pk>/', ClientDetailView.as_view(), name='client-detail'),
-    path('<int:pk>/update/', ClientUpdateView.as_view(), name='client-update'),
-    path('<int:pk>/delete/', ClientDeleteView.as_view(), name='client-delete'),
+    path('', ClientListView.as_view(), name='list'),
+    path('create/', ClientCreateView.as_view(), name='create'),
+    # path('<int:pk>/', ClientDetailView.as_view(), name='detail'),
+    path('<int:pk>/update/', ClientUpdateView.as_view(), name='update'),
+    path('<int:pk>/delete/', ClientDeleteView.as_view(), name='delete'),
 ]
