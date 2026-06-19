@@ -1,38 +1,213 @@
 {% extends 'core/dashboard.html' %}
+{% load crispy_forms_tags %}
 
-{% block title %}
-    {% if object %}
-        Update
-    {% else %}
-        Create
-    {% endif %}
-        Expense | LCMS
+{% block title %}{% if object %}Update{% else %}Create{% endif %} Expense | LCMS{% endblock %}
+
+{% block style %}
+<style>
+    .form-label { font-size: 13px; font-weight: 600; color: #0f172a; }
+
+    .form-control, .form-select {
+        font-size: 14px;
+        padding: 10px 14px;
+        border-color: #e2e8f0;
+        border-radius: 8px;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .input-group-text {
+        background-color: #fff;
+        border-color: #e2e8f0;
+        color: #64748b;
+        border-radius: 8px 0 0 8px;
+        font-size: 14px;
+    }
+</style>
 {% endblock %}
 
 {% block main-content %}
-<h1>
-    {% if object %}
-        Update
-    {% else %}
-        Create
+<div class="p-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+        <div>
+            <h1 class="h3 fw-bold mb-1 text-dark">{% if object %}Update{% else %}Create{% endif %} Expense</h1>
+            <p class="text-secondary small mb-0">Add or edit expense records to track firm expenses.</p>
+        </div>
+        <a href="{% url 'expense-list' %}" class="btn btn-outline-secondary d-flex align-items-center gap-2 px-3 py-2 bg-white">
+            <i class="bi bi-arrow-left"></i> Back to Expenses
+        </a>
+    </div>
+
+    <!-- Form Errors -->
+    {% if form.errors %}
+    <div class="alert alert-danger mb-4 shadow-sm border-danger" role="alert">
+        <h4 class="alert-heading h6 fw-bold">Please correct the errors below:</h4>
+        <ul class="mb-0 small">
+            {% for field in form %}{% for error in field.errors %}
+            <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+            {% endfor %}{% endfor %}
+            {% for error in form.non_field_errors %}<li>{{ error }}</li>{% endfor %}
+        </ul>
+    </div>
     {% endif %}
-        Expense
-</h1>
 
-Frontend Team<br>
-Access expense related field by . dot operator followed by name of field<br>
-Check expense model in models.py for field names<br>
+    <div class="row g-4">
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">
-        {% if object %}
-            Update
-        {% else %}
-            Create
-        {% endif %}
-            Expense
-    </button>
-</form>
+        <!-- Left: Form Card -->
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 p-md-5">
+                    <h2 class="h5 fw-bold mb-4 text-dark">Expense Information</h2>
+
+                    <form method="post" id="expenseForm">
+                        {% csrf_token %}
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">{{ form.case|as_crispy_field }}</div>
+                            <div class="col-md-6 mb-3">{{ form.expense_type|as_crispy_field }}</div>
+
+                            <!-- Amount with currency prefix -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label" for="id_amount">Amount <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    {{ form.amount }}
+                                </div>
+                                {% if form.amount.errors %}
+                                <div class="invalid-feedback d-block">{{ form.amount.errors|join:", " }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-md-6 mb-3">{{ form.expense_date|as_crispy_field }}</div>
+
+                            <!-- Description with char counter -->
+                            <div class="col-12 mb-3">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <label class="form-label mb-0" for="id_description">Description</label>
+                                    <span class="text-secondary small" id="charCountLabel">0 / 300</span>
+                                </div>
+                                {{ form.description }}
+                                {% if form.description.errors %}
+                                <div class="invalid-feedback d-block">{{ form.description.errors|join:", " }}</div>
+                                {% endif %}
+                            </div>
+
+                            <div class="col-12 mb-2">{{ form.is_reimbursable|as_crispy_field }}</div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="d-flex justify-content-end gap-3 mt-4 pt-4 border-top border-light-subtle">
+                            <button type="button" class="btn btn-light border border-secondary-subtle px-4 py-2" id="resetFormBtn">Cancel</button>
+                            <button type="submit" class="btn btn-primary px-4 py-2">Save Expense</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Summary & Tips -->
+        <div class="col-lg-4">
+            <div class="d-flex flex-column gap-4">
+
+                <!-- Expense Preview -->
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+                    <div class="text-center py-4 border-bottom border-light-subtle bg-light">
+                        <div class="d-inline-flex align-items-center justify-content-center rounded-3 bg-white border mb-3" style="width:56px;height:56px;">
+                            <i class="bi bi-file-spreadsheet fs-3 text-primary"></i>
+                        </div>
+                        <h3 class="h6 fw-bold mb-0 text-dark">Expense Summary</h3>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="d-flex flex-column gap-3">
+                            <div class="d-flex justify-content-between align-items-start gap-3 py-1 border-bottom border-light-subtle">
+                                <span class="text-secondary small">Case</span>
+                                <span class="text-dark fw-semibold small text-end" id="sumCase">-</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-start gap-3 py-1 border-bottom border-light-subtle">
+                                <span class="text-secondary small">Expense Type</span>
+                                <span class="text-dark fw-semibold small text-end" id="sumType">-</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-start gap-3 py-1 border-bottom border-light-subtle">
+                                <span class="text-secondary small">Amount</span>
+                                <span class="text-dark fw-semibold small text-end" id="sumAmount">$0.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-start gap-3 py-1 border-bottom border-light-subtle">
+                                <span class="text-secondary small">Expense Date</span>
+                                <span class="text-dark fw-semibold small text-end" id="sumDate">-</span>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-start gap-3 py-1 border-bottom border-light-subtle">
+                                <span class="text-secondary small">Reimbursable</span>
+                                <span class="text-dark fw-semibold small text-end" id="sumReimb">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Tips -->
+                <div class="alert alert-primary border-0 shadow-sm rounded-4 p-4 d-flex align-items-start gap-3 bg-primary bg-opacity-10">
+                    <i class="bi bi-lightbulb-fill fs-4 text-primary"></i>
+                    <div>
+                        <h3 class="h6 fw-bold mb-2 text-dark">Quick Tips</h3>
+                        <ul class="ps-3 mb-0 text-secondary" style="font-size:13px;line-height:1.6;">
+                            <li class="mb-2">Choose the correct expense type for accurate reporting.</li>
+                            <li class="mb-2">Mark an expense as reimbursable if it will be charged back to the client.</li>
+                            <li>All fields marked with <span class="text-danger">*</span> are required.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    const inputCase  = document.getElementById('id_case');
+    const inputType  = document.getElementById('id_expense_type');
+    const inputAmt   = document.getElementById('id_amount');
+    const inputDate  = document.getElementById('id_expense_date');
+    const inputDesc  = document.getElementById('id_description');
+    const inputReimb = document.getElementById('id_is_reimbursable');
+    const charLabel  = document.getElementById('charCountLabel');
+
+    function friendlyDate(str) {
+        if (!str) return '-';
+        const [y, m, d] = str.split('-');
+        const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        return `${parseInt(d)} ${months[parseInt(m)-1]} ${y}`;
+    }
+
+    // Default date to today
+    if (!inputDate.value) inputDate.value = new Date().toISOString().split('T')[0];
+    document.getElementById('sumDate').textContent = friendlyDate(inputDate.value);
+
+    // Init char counter
+    charLabel.textContent = `${inputDesc.value.length} / 300`;
+
+    inputCase.addEventListener('change',  () => document.getElementById('sumCase').textContent  = inputCase.options[inputCase.selectedIndex].text  || '-');
+    inputType.addEventListener('change',  () => document.getElementById('sumType').textContent  = inputType.options[inputType.selectedIndex].text  || '-');
+    inputAmt.addEventListener('input',    () => document.getElementById('sumAmount').textContent = inputAmt.value ? `$${parseFloat(inputAmt.value).toFixed(2)}` : '$0.00');
+    inputDate.addEventListener('change',  () => document.getElementById('sumDate').textContent  = friendlyDate(inputDate.value));
+    inputDesc.addEventListener('input',   () => charLabel.textContent = `${inputDesc.value.length} / 300`);
+    inputReimb.addEventListener('change', () => document.getElementById('sumReimb').textContent = inputReimb.checked ? 'Yes' : 'No');
+
+    // Cancel / Reset
+    document.getElementById('resetFormBtn').addEventListener('click', () => {
+        if (confirm('Discard changes?')) {
+            document.getElementById('expenseForm').reset();
+            charLabel.textContent = '0 / 300';
+            ['sumCase','sumType','sumReimb'].forEach(id => document.getElementById(id).textContent = '-');
+            document.getElementById('sumAmount').textContent = '$0.00';
+            document.getElementById('sumDate').textContent = friendlyDate(new Date().toISOString().split('T')[0]);
+        }
+    });
+</script>
 {% endblock %}
