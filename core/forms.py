@@ -198,13 +198,28 @@ class CourtForm(forms.ModelForm):
         model = Court
         exclude = ['user']
 
-
 class AdvocateForm(forms.ModelForm):
     class Meta:
         model = Advocate
         exclude = ['user']
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
         
+        for field in self.fields.values():
+            field.widget.attrs.update({
+                'class': 'form-control'
+            })
+
+        
+        if 'address' in self.fields:
+            self.fields['address'].widget.attrs.update({
+                'class': 'form-control',
+                'rows': 3
+            })
+  
+  
 class ExpenseForm(forms.ModelForm):
     class Meta:
         model = Expense
