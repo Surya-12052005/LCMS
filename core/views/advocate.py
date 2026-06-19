@@ -17,7 +17,7 @@ class AdvocateListView(LoginRequiredMixin, ListView):
 class AdvocateCreateView(LoginRequiredMixin, CreateView):
     model = Advocate
     form_class = AdvocateForm
-    success_url = reverse_lazy('advocate-list')
+    success_url = reverse_lazy('advocate:list')
 
     def form_valid(self, form):
         form.instance.user = self.request.user
@@ -27,7 +27,7 @@ class AdvocateCreateView(LoginRequiredMixin, CreateView):
 class AdvocateUpdateView(LoginRequiredMixin, UpdateView):
     model = Advocate
     form_class = AdvocateForm
-    success_url = reverse_lazy('advocate-list')
+    success_url = reverse_lazy('advocate:list')
 
     def get_queryset(self):
         return self.request.user.advocates.all()
@@ -35,7 +35,7 @@ class AdvocateUpdateView(LoginRequiredMixin, UpdateView):
 
 class AdvocateDeleteView(LoginRequiredMixin, DeleteView):
     model = Advocate
-    success_url = reverse_lazy('advocate-list')
+    success_url = reverse_lazy('advocate:list')
 
     def get_queryset(self):
         return self.request.user.advocates.all()

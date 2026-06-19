@@ -14,23 +14,23 @@
         </div> -->
 
         <div class="list-group list-group-flush">
-            <a href="{% url 'case-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'case-list' %}active{% endif %}" data-bs-toggle="tooltip" title="Cases">
+            <a href="{% url 'case:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'case' %}active{% endif %}" data-bs-toggle="tooltip" title="Cases">
                 <i class="bi bi-briefcase me-2"></i><span>Cases</span>
             </a>
 
-            <a href="{% url 'hearing-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'hearing-list' %}active{% endif %}">
+            <a href="{% url 'hearing:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'hearing' %}active{% endif %}">
                 <i class="bi bi-calendar-event me-2"></i><span>Hearings</span>
             </a>
 
-            <a href="{% url 'clients:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'clients' %}active{% endif %}" data-bs-toggle="tooltip" title="Clients">
+            <a href="{% url 'client:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'client' %}active{% endif %}" data-bs-toggle="tooltip" title="Clients">
                 <i class="bi bi-file-person me-2"></i><span>Clients</span>
             </a>
 
-            <a href="{% url 'advocate-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'advocate-list' %}active{% endif %}" data-bs-toggle="tooltip" title="Advocates">
+            <a href="{% url 'advocate:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'advocate' %}active{% endif %}" data-bs-toggle="tooltip" title="Advocates">
                 <i class="bi bi-people me-2"></i><span>Advocates</span>
             </a>
 
-            <a href="{% url 'expense-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'expense-list' %}active{% endif %}">
+            <a href="{% url 'expense:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'expense' %}active{% endif %}">
                 <i class="bi bi-currency-rupee me-2"></i><span>Expenses</span>
             </a>
 
@@ -38,15 +38,15 @@
                 <i class="bi bi-wallet2 me-2"></i><span>Payments</span>
             </a>
 
-            <a href="{% url 'court-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'court-list' %}active{% endif %}" data-bs-toggle="tooltip" title="Courts">
+            <a href="{% url 'court:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'court' %}active{% endif %}" data-bs-toggle="tooltip" title="Courts">
                 <i class="bi bi-bank me-2"></i><span>Courts</span>
             </a>
 
-            <a href="{% url 'case-type-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'case-type-list' %}active{% endif %}">
+            <a href="{% url 'case_type:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'case_type' %}active{% endif %}">
                 <i class="bi bi-card-text me-2"></i><span>Case Types</span>
             </a>
 
-            <a href="{% url 'expense-type-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'expense-type-list' %}active{% endif %}">
+            <a href="{% url 'expense_type:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'expense_type' %}active{% endif %}">
                 <i class="bi bi-tag me-2"></i><span>Expenses Types</span>
             </a>
 

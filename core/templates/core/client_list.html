@@ -5,7 +5,7 @@
 {% block main-content %}
 <h1>My Clients</h1>
 
-<a href="{% url 'clients:create' %}" class="btn btn-primary btn-sm">New client</a>
+<a href="{% url 'client:create' %}" class="btn btn-primary btn-sm">New client</a>
 
 <br><br>Frontend Team<br>
 Access client related field by . dot operator followed by name of field<br>
@@ -13,9 +13,9 @@ Check client model in models.py for field names<br>
 <ul>
     {% for client in clients %}
         <li>{{ client }}</li>
-        <a href="{% url 'clients:update' client.pk %}" class="btn btn-outline-success btn-sm"><i class="bi bi-pencil-square"></i></a>
-        <a href="{% url 'clients:delete' client.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
-        <!-- <form method="post" action="{% url 'clients:delete' client.pk %}">
+        <a href="{% url 'client:update' client.pk %}" class="btn btn-outline-success btn-sm"><i class="bi bi-pencil-square"></i></a>
+        <a href="{% url 'client:delete' client.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
+        <!-- <form method="post" action="{% url 'client:delete' client.pk %}">
             {% csrf_token %}
             <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
         </form> -->

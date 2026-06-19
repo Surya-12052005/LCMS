@@ -42,7 +42,7 @@ class CaseCreateView(
     CreateView,
 ):
     model = Case
-    success_url = reverse_lazy('case-list')
+    success_url = reverse_lazy('case:list')
 
     def form_valid(self, form):
         form.instance.user = self.request.user
@@ -55,7 +55,7 @@ class CaseUpdateView(
     UpdateView,
 ):
     model = Case
-    success_url = reverse_lazy('case-list')
+    success_url = reverse_lazy('case:list')
 
     def get_queryset(self):
         return self.request.user.cases.all()
@@ -63,7 +63,7 @@ class CaseUpdateView(
 
 class CaseDeleteView(LoginRequiredMixin, DeleteView):
     model = Case
-    success_url = reverse_lazy('case-list')
+    success_url = reverse_lazy('case:list')
 
     def get_queryset(self):
         return self.request.user.cases.all()
