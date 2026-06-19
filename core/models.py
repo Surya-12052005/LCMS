@@ -142,7 +142,9 @@ class CaseType(models.Model):
         verbose_name = 'Case Type'
         verbose_name_plural = 'Case Types'
         constraints = [
-            models.UniqueConstraint(fields=['user', 'name'], name='unique_case_type_name')
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_case_type_name'
+            )
         ]
 
     def __str__(self):
@@ -167,7 +169,9 @@ class ClientSide(models.Model):
         verbose_name = 'Client Side'
         verbose_name_plural = 'Client Sides'
         constraints = [
-            models.UniqueConstraint(fields=['user', 'name'], name='unique_client_side_name')
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_client_side_name'
+            )
         ]
 
     def __str__(self):
@@ -192,7 +196,9 @@ class PoliceStation(models.Model):
         verbose_name = 'Police Station'
         verbose_name_plural = 'Police Stations'
         constraints = [
-            models.UniqueConstraint(fields=['user', 'name'], name='unique_police_station_name')
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_police_station_name'
+            )
         ]
 
     def __str__(self):
@@ -224,9 +230,7 @@ class Case(models.Model):
     )
 
     # ---- core ----
-    clients = models.ManyToManyField(
-        Client, through='CaseClient', related_name='cases'
-    )
+    clients = models.ManyToManyField(Client, through='CaseClient', related_name='cases')
     court = models.ForeignKey(Court, on_delete=models.PROTECT, related_name='cases')
     advocates = models.ManyToManyField(
         Advocate, through='CaseAdvocate', related_name='cases'
@@ -311,12 +315,12 @@ class Case(models.Model):
 
     def __str__(self):
         clients = self.clients.all()
-        client_name = clients[0].name if clients else "N/A"
+        client_name = clients[0].name if clients else 'N/A'
         advocates = self.advocates.all()
-        advocate_name = advocates[0].name if advocates else "N/A"
-        opp_party = self.opposing_party_name or "N/A"
+        advocate_name = advocates[0].name if advocates else 'N/A'
+        opp_party = self.opposing_party_name or 'N/A'
         next_hr = self.next_hearing
-        hr_date = next_hr.next_date if next_hr else "No hearing scheduled"
+        hr_date = next_hr.next_date if next_hr else 'No hearing scheduled'
         return f'{self.case_number} - Client: {client_name} | Advocate: {advocate_name} | Opposing Party: {opp_party} | Next Hearing: {hr_date}'
 
     # ---- helper properties ----
@@ -542,7 +546,9 @@ class ExpenseType(models.Model):
         verbose_name = 'Expense Type'
         verbose_name_plural = 'Expense Types'
         constraints = [
-            models.UniqueConstraint(fields=['user', 'name'], name='unique_expense_type_name')
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_expense_type_name'
+            )
         ]
 
     def __str__(self):

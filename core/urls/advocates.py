@@ -1,7 +1,11 @@
 from django.urls import path
 
-from core.views.advocates import AdvocateCreateView, AdvocateDeleteView, AdvocateListView, AdvocateUpdateView  
-
+from core.views.advocates import (
+    AdvocateCreateView,
+    AdvocateDeleteView,
+    AdvocateListView,
+    AdvocateUpdateView,
+)
 
 urlpatterns = [
     path('', AdvocateListView.as_view(), name='advocate-list'),

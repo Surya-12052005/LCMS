@@ -3,9 +3,7 @@ from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import AdvocateForm
-from core.models import (
-    Advocate,
-)
+from core.models import Advocate
 
 
 class AdvocateListView(LoginRequiredMixin, ListView):

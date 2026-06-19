@@ -3,9 +3,7 @@ from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import CaseForm
-from core.models import (
-    Case,
-)
+from core.models import Case
 
 
 class CaseListView(LoginRequiredMixin, ListView):

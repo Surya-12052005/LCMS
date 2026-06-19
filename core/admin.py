@@ -232,7 +232,7 @@ class CaseAdmin(admin.ModelAdmin):
 
     @admin.display(description='Clients')
     def get_clients(self, obj):
-        return ", ".join([c.name for c in obj.clients.all()])
+        return ', '.join([c.name for c in obj.clients.all()])
 
     # Custom Display Methods
     @admin.display(description='Status')

@@ -1,26 +1,30 @@
+from datetime import timedelta
+
 from django.contrib.auth import login
 from django.contrib.auth.views import LoginView, LogoutView
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
+from django.utils import timezone
 from django.views.generic import CreateView
 
 from core.forms import LogInForm, SignUpForm
 
-
-from datetime import timedelta
-from django.utils import timezone
 
 def index(request):
     if request.user.is_authenticated:
         today = timezone.now().date()
         tomorrow = today + timedelta(days=1)
 
-        # SELECT core_case.case_number, core_hearing.next_date FROM core_hearing 
-        # JOIN core_case ON core_hearing.case_id = core_case.id 
+        # SELECT core_case.case_number, core_hearing.next_date FROM core_hearing
+        # JOIN core_case ON core_hearing.case_id = core_case.id
         # WHERE core_hearing.next_date = '';
 
-        today_count = request.user.cases.filter(hearings__next_date=today).distinct().count()
-        tomorrow_count = request.user.cases.filter(hearings__next_date=tomorrow).distinct().count()
+        today_count = (
+            request.user.cases.filter(hearings__next_date=today).distinct().count()
+        )
+        tomorrow_count = (
+            request.user.cases.filter(hearings__next_date=tomorrow).distinct().count()
+        )
 
         context = {
             'today_count': today_count,

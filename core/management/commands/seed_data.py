@@ -10,7 +10,7 @@ from core.models import (
     Advocate,
     Case,
     CaseAdvocate,
-    CaseClient, 
+    CaseClient,
     CaseType,
     Client,
     ClientSide,
@@ -26,6 +26,7 @@ fake = Faker('en_IN')
 
 User = get_user_model()
 
+
 def indian_mobile():
     prefix = random.choices(['9', '8', '7', '6'], weights=[40, 30, 20, 10])[0]
 
@@ -37,12 +38,12 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument(
-            "--username",
+            '--username',
             type=str,
             required=True,
-            help="Username for which seed data will be created",
+            help='Username for which seed data will be created',
         )
-        
+
         parser.add_argument(
             '--clients',
             type=int,
@@ -63,14 +64,10 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         try:
-            self.user = User.objects.get(
-                username=options["username"]
-            )
+            self.user = User.objects.get(username=options['username'])
         except User.DoesNotExist:
-            raise CommandError(
-                f"User '{options['username']}' does not exist."
-            )
-        
+            raise CommandError(f"User '{options['username']}' does not exist.")
+
         if options['flush']:
             self.stdout.write('Deleting existing data...')
 
@@ -89,7 +86,7 @@ class Command(BaseCommand):
             CaseType.objects.filter(user=self.user).delete()
             Court.objects.filter(user=self.user).delete()
 
-        username = options["username"]
+        username = options['username']
         self.user = User.objects.get(username=username)
 
         clients_count = options['clients']
@@ -145,9 +142,9 @@ class Command(BaseCommand):
         objs = []
         for name in data:
             obj, _ = Court.objects.get_or_create(
-                        user=self.user,
-                        name=name,
-                    )
+                user=self.user,
+                name=name,
+            )
             objs.append(obj)
 
         return objs
@@ -168,9 +165,9 @@ class Command(BaseCommand):
         objs = []
         for name in data:
             obj, _ = CaseType.objects.get_or_create(
-                        user=self.user,
-                        name=name,
-                    )
+                user=self.user,
+                name=name,
+            )
             objs.append(obj)
 
         return objs
@@ -188,9 +185,9 @@ class Command(BaseCommand):
         objs = []
         for name in data:
             obj, _ = ClientSide.objects.get_or_create(
-                        user=self.user,
-                        name=name,
-                    )
+                user=self.user,
+                name=name,
+            )
             objs.append(obj)
 
         return objs
@@ -208,9 +205,9 @@ class Command(BaseCommand):
         objs = []
         for name in data:
             obj, _ = PoliceStation.objects.get_or_create(
-                        user=self.user,
-                        name=name,
-                    )
+                user=self.user,
+                name=name,
+            )
             objs.append(obj)
 
         return objs
@@ -228,9 +225,9 @@ class Command(BaseCommand):
         objs = []
         for name in data:
             obj, _ = ExpenseType.objects.get_or_create(
-                        user=self.user,
-                        name=name,
-                    )
+                user=self.user,
+                name=name,
+            )
             objs.append(obj)
 
         return objs
@@ -389,7 +386,6 @@ class Command(BaseCommand):
         )
 
         return case
-
 
     # ------------------------------------------------------------------
     # HEARINGS

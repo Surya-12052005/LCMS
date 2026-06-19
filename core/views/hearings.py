@@ -37,6 +37,5 @@ class HearingDeleteView(LoginRequiredMixin, DeleteView):
     model = Hearing
     success_url = reverse_lazy('hearing-list')
 
-
     def get_queryset(self):
         return self.request.user.hearings.all()

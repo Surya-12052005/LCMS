@@ -1,7 +1,11 @@
 from django.urls import path
 
-from core.views.courts import CourtCreateView, CourtDeleteView, CourtListView, CourtUpdateView  
-
+from core.views.courts import (
+    CourtCreateView,
+    CourtDeleteView,
+    CourtListView,
+    CourtUpdateView,
+)
 
 urlpatterns = [
     path('', CourtListView.as_view(), name='court-list'),
