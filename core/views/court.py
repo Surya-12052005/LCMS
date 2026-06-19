@@ -17,7 +17,7 @@ class CourtListView(LoginRequiredMixin, ListView):
 class CourtCreateView(LoginRequiredMixin, CreateView):
     model = Court
     form_class = CourtForm
-    success_url = reverse_lazy('court-list')
+    success_url = reverse_lazy('court:list')
 
     def form_valid(self, form):
         form.instance.user = self.request.user
@@ -27,7 +27,7 @@ class CourtCreateView(LoginRequiredMixin, CreateView):
 class CourtUpdateView(LoginRequiredMixin, UpdateView):
     model = Court
     form_class = CourtForm
-    success_url = reverse_lazy('court-list')
+    success_url = reverse_lazy('court:list')
 
     def get_queryset(self):
         return self.request.user.courts.all()
@@ -35,7 +35,7 @@ class CourtUpdateView(LoginRequiredMixin, UpdateView):
 
 class CourtDeleteView(LoginRequiredMixin, DeleteView):
     model = Court
-    success_url = reverse_lazy('court-list')
+    success_url = reverse_lazy('court:list')
 
     def get_queryset(self):
         return self.request.user.courts.all()
