@@ -2,7 +2,6 @@ from django.urls import path
 
 from core.views.cases import CaseCreateView, CaseDeleteView, CaseListView, CaseUpdateView  
 
-
 urlpatterns = [
     path('', CaseListView.as_view(), name='case-list'),
     path('create/', CaseCreateView.as_view(), name='case-create'),
