@@ -1,0 +1,26 @@
+{% extends 'core/dashboard.html' %}
+
+{% block title %}Payments | LCMS{% endblock %}
+
+{% block main-content %}
+<h1>My Payments</h1>
+
+<a href="{% url 'payment:create' %}" class="btn btn-primary btn-sm">New payment</a>
+
+<br><br>Frontend Team<br>
+Access payment related field by . dot operator followed by name of field<br>
+Check payment model in models.py for field names<br>
+<ul>
+    {% for payment in payments %}
+        <li>{{ payment }}</li>
+        <a href="{% url 'payment:update' payment.pk %}" class="btn btn-outline-success btn-sm"><i class="bi bi-pencil-square"></i></a>
+        <a href="{% url 'payment:delete' payment.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
+        <!-- <form method="post" action="{% url 'payment:delete' payment.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
+        </form> -->
+    {% empty %}
+        <li>No payment found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

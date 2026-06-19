@@ -14,6 +14,7 @@ from core.models import (
     Expense,
     ExpenseType,
     Hearing,
+    Payment,
     PoliceStation,
 )
 
@@ -239,3 +240,12 @@ class CaseTypeForm(forms.ModelForm):
     class Meta:
         model = CaseType
         exclude = ['user']
+
+
+class PaymentForm(forms.ModelForm):
+    class Meta:
+        model = Payment
+        exclude = ['user']
+        # widgets = {
+        #     "payment_date": forms.DateInput(attrs={"type": "date"}),
+        # }

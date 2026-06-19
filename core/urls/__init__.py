@@ -7,7 +7,6 @@ urlpatterns = [
     path('login/', auth.CustomLoginView.as_view(), name='login'),
     path('logout/', auth.CustomLogoutView.as_view(), name='logout'),
     path('signup/', auth.SignUpView.as_view(), name='signup'),
-    path('payments/', auth.payments, name='payments'),
     path('calendar/', auth.calendar, name='calendar'),
     path('cases/', include('core.urls.case')),
     path('clients/', include(('core.urls.client', 'client'), namespace='client')),
@@ -17,4 +16,5 @@ urlpatterns = [
     path('hearings/', include('core.urls.hearing')),
     path('expense-types/', include('core.urls.expense_type')),
     path('case-types/', include('core.urls.case_type')),
+    path('payments/', include('core.urls.payment')),
 ]
