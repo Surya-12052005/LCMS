@@ -30,7 +30,7 @@
                 <i class="bi bi-people me-2"></i><span>Advocates</span>
             </a>
 
-            <a href="{% url 'expense-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'expense-list' %}active{% endif %}">
+            <a href="{% url 'expense:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'expense' %}active{% endif %}">
                 <i class="bi bi-currency-rupee me-2"></i><span>Expenses</span>
             </a>
 
