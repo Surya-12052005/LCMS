@@ -17,7 +17,7 @@ class HearingListView(LoginRequiredMixin, ListView):
 class HearingCreateView(LoginRequiredMixin, CreateView):
     model = Hearing
     form_class = HearingForm
-    success_url = reverse_lazy('hearing-list')
+    success_url = reverse_lazy('hearing:list')
 
     def form_valid(self, form):
         form.instance.user = self.request.user
@@ -27,7 +27,7 @@ class HearingCreateView(LoginRequiredMixin, CreateView):
 class HearingUpdateView(LoginRequiredMixin, UpdateView):
     model = Hearing
     form_class = HearingForm
-    success_url = reverse_lazy('hearing-list')
+    success_url = reverse_lazy('hearing:list')
 
     def get_queryset(self):
         return self.request.user.hearings.all()
@@ -35,7 +35,7 @@ class HearingUpdateView(LoginRequiredMixin, UpdateView):
 
 class HearingDeleteView(LoginRequiredMixin, DeleteView):
     model = Hearing
-    success_url = reverse_lazy('hearing-list')
+    success_url = reverse_lazy('hearing:list')
 
     def get_queryset(self):
         return self.request.user.hearings.all()

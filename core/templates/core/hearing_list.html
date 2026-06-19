@@ -5,7 +5,7 @@
 {% block main-content %}
 <h1>My Hearings</h1>
 
-<a href="{% url 'hearing-create' %}" class="btn btn-primary btn-sm">New Hearing</a>
+<a href="{% url 'hearing:create' %}" class="btn btn-primary btn-sm">New Hearing</a>
 
 <br><br>Frontend Team<br>
 Access hearing related field by . dot operator followed by name of field<br>
@@ -15,11 +15,11 @@ Check hearing model in models.py for field names<br>
     {% for hearing in hearings %}
         <li>{{ hearing }}</li>
 
-        <a href="{% url 'hearing-update' hearing.pk %}" class="btn btn-outline-success btn-sm">
+        <a href="{% url 'hearing:update' hearing.pk %}" class="btn btn-outline-success btn-sm">
             <i class="bi bi-pencil-square"></i>
         </a>
 
-        <a href="{% url 'hearing-delete' hearing.pk %}" class="btn btn-danger btn-sm">
+        <a href="{% url 'hearing:delete' hearing.pk %}" class="btn btn-danger btn-sm">
             <i class="bi bi-trash"></i>
         </a>
 
