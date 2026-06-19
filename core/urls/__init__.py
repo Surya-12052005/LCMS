@@ -11,7 +11,7 @@ urlpatterns = [
     path('calendar/', auths.calendar, name='calendar'),
     path('cases/', include('core.urls.cases')),
     path('clients/', include(('core.urls.clients', 'clients'), namespace='clients')),
-    path('advocates/', include('core.urls.advocates')),
+    path('advocates/', include('core.urls.advocate')),
     path('courts/', include('core.urls.courts')),
     path('expenses/', include('core.urls.expenses')),
     path('hearings/', include('core.urls.hearings')),

@@ -5,7 +5,7 @@
 {% block main-content %}
 <h1>My Advocates</h1>
 
-<a href="{% url 'advocate-create' %}" class="btn btn-primary btn-sm">New advocate</a>
+<a href="{% url 'advocate:create' %}" class="btn btn-primary btn-sm">New advocate</a>
 
 <br><br>Frontend Team<br>
 Access advocate related field by . dot operator followed by name of field<br>
@@ -13,9 +13,9 @@ Check advocate model in models.py for field names<br>
 <ul>
     {% for advocate in advocates %}
         <li>{{ advocate }}</li>
-        <a href="{% url 'advocate-update' advocate.pk %}" class="btn btn-outline-success btn-sm"><i class="bi bi-pencil-square"></i></a>
-        <a href="{% url 'advocate-delete' advocate.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
-        <!-- <form method="post" action="{% url 'advocate-delete' advocate.pk %}">
+        <a href="{% url 'advocate:update' advocate.pk %}" class="btn btn-outline-success btn-sm"><i class="bi bi-pencil-square"></i></a>
+        <a href="{% url 'advocate:delete' advocate.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
+        <!-- <form method="post" action="{% url 'advocate:delete' advocate.pk %}">
             {% csrf_token %}
             <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
         </form> -->
