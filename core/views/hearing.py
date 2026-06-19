@@ -19,6 +19,11 @@ class HearingCreateView(LoginRequiredMixin, CreateView):
     form_class = HearingForm
     success_url = reverse_lazy('hearing:list')
 
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['user'] = self.request.user
+        return kwargs
+
     def form_valid(self, form):
         form.instance.user = self.request.user
         return super().form_valid(form)
@@ -28,6 +33,11 @@ class HearingUpdateView(LoginRequiredMixin, UpdateView):
     model = Hearing
     form_class = HearingForm
     success_url = reverse_lazy('hearing:list')
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['user'] = self.request.user
+        return kwargs
 
     def get_queryset(self):
         return self.request.user.hearings.all()

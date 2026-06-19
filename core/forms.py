@@ -223,11 +223,25 @@ class ExpenseForm(forms.ModelForm):
         model = Expense
         exclude = ['user']
 
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop('user')
+        super().__init__(*args, **kwargs)
+
+        self.fields['case'].queryset = Case.objects.filter(user=user)
+        self.fields['expense_type'].queryset = ExpenseType.objects.filter(user=user)
+
+
 
 class HearingForm(forms.ModelForm):
     class Meta:
         model = Hearing
         exclude = ['user']
+
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop('user')
+        super().__init__(*args, **kwargs)
+
+        self.fields['case'].queryset = Case.objects.filter(user=user)
 
 
 class ExpenseTypeForm(forms.ModelForm):
@@ -249,3 +263,10 @@ class PaymentForm(forms.ModelForm):
         widgets = {
             "payment_date": forms.DateInput(attrs={"type": "date"}),
         }
+
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop('user')
+        super().__init__(*args, **kwargs)
+
+        self.fields['case'].queryset = Case.objects.filter(user=user)
+        self.fields['hearing'].queryset = Hearing.objects.filter(user=user)

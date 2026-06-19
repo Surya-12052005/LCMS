@@ -19,11 +19,10 @@ class PaymentCreateView(LoginRequiredMixin, CreateView):
     form_class = PaymentForm
     success_url = reverse_lazy('payment:list')
 
-    def get_form(self, form_class=None):
-        form = super().get_form(form_class)
-        form.fields["case"].queryset = self.request.user.cases.all()
-        form.fields["hearing"].queryset = self.request.user.hearings.all()
-        return form
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['user'] = self.request.user
+        return kwargs
 
     def form_valid(self, form):
         form.instance.user = self.request.user
@@ -35,6 +34,11 @@ class PaymentUpdateView(LoginRequiredMixin, UpdateView):
     form_class = PaymentForm
     success_url = reverse_lazy('payment:list')
 
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['user'] = self.request.user
+        return kwargs
+    
     def get_queryset(self):
         return self.request.user.payments.all()
 
