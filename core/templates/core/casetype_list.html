@@ -271,28 +271,3 @@
 
 
 
-
-
-
-<h1>My Case Types</h1>
-
-<a href="{% url 'case_type:create' %}" class="btn btn-primary btn-sm">New case type</a>
-
-<br><br>Frontend Team<br>
-Access case_type related field by . dot operator followed by name of field<br>
-Check case_type model in models.py for field names<br>
-<ul>
-    {% for case_type in case_types %}
-    <li>{{ case_type }}</li>
-    <a href="{% url 'case_type:update' case_type.pk %}" class="btn btn-outline-success btn-sm"><i
-            class="bi bi-pencil-square"></i></a>
-    <a href="{% url 'case_type:delete' case_type.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
-    <!-- <form method="post" action="{% url 'case_type:delete' case_type.pk %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
-        </form> -->
-    {% empty %}
-    <li>No case type found.</li>
-    {% endfor %}
-</ul>
-{% endblock %}
