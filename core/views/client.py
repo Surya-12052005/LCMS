@@ -1,3 +1,4 @@
+from core.utils import DEFAULT_PAGINATE_BY
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
@@ -11,7 +12,7 @@ from django.db.models import Count, Q
 class ClientListView(LoginRequiredMixin, ListView):
     model = Client
     context_object_name = 'clients'
-    paginate_by = 10
+    paginate_by = DEFAULT_PAGINATE_BY
 
     def get_queryset(self):
         # Annotating the queryset without causing N+1 queries when iterating in the template.

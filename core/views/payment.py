@@ -1,3 +1,4 @@
+from core.utils import DEFAULT_PAGINATE_BY
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
@@ -7,7 +8,7 @@ from core.models import Payment
 class PaymentListView(LoginRequiredMixin, ListView):
     model = Payment
     context_object_name = 'payments'
-    paginate_by = 25
+    paginate_by = DEFAULT_PAGINATE_BY
 
     def get_queryset(self):
         return self.request.user.payments.select_related('case', 'hearing').all()
