@@ -5,17 +5,27 @@ from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 from core.forms import CaseForm
 from core.models import Case
 
+from django.db.models import Min, Q, F
+from core.utils import get_current_date
 
 class CaseListView(LoginRequiredMixin, ListView):
     model = Case
     context_object_name = 'cases'
-    paginate_by = 50
+    paginate_by = 10
 
     def get_queryset(self):
+        today = get_current_date()
         queryset = (
             self.request.user.cases.all()
             .select_related('court', 'case_type', 'client_side')
             .prefetch_related('clients', 'advocates')
+            .annotate(
+                upcoming_hearing=Min(
+                    'hearings__next_date',
+                    filter=Q(hearings__next_date__gte=today)
+                )
+            )
+            .order_by(F('upcoming_hearing').asc(nulls_last=True), '-created_at')
         )
         hearing_date = self.request.GET.get('hearing_date')
         status = self.request.GET.get('status')
