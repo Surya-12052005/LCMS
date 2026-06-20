@@ -13,8 +13,7 @@ class ClientListView(LoginRequiredMixin, ListView):
     context_object_name = 'clients'
 
     def get_queryset(self):
-        # Annotating the queryset is the most efficient way to get per-client stats
-        # without causing N+1 queries when iterating in the template.
+        # Annotating the queryset without causing N+1 queries when iterating in the template.
         return self.request.user.clients.annotate(
             total_cases=Count('cases', distinct=True),
             active_cases_count=Count('cases', filter=Q(cases__status='active'), distinct=True)
@@ -23,11 +22,9 @@ class ClientListView(LoginRequiredMixin, ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         
-        # Base queryset for aggregate stats
         base_qs = self.request.user.clients.all()
         
         total_clients = base_qs.count()
-        # Most efficient query for counting clients who have at least one active case
         active_clients = base_qs.filter(cases__status='active').distinct().count()
         
         percent = int((active_clients / total_clients) * 100) if total_clients > 0 else 0
