@@ -1,3 +1,4 @@
+from core.utils import DEFAULT_PAGINATE_BY
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
@@ -11,7 +12,7 @@ from core.utils import get_current_date
 class CaseListView(LoginRequiredMixin, ListView):
     model = Case
     context_object_name = 'cases'
-    paginate_by = 10
+    paginate_by = DEFAULT_PAGINATE_BY
 
     def get_queryset(self):
         today = get_current_date()
