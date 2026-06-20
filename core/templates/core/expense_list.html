@@ -14,23 +14,14 @@ Check expense model in models.py for field names<br>
 <ul>
     {% for expense in expenses %}
         <li>{{ expense }}</li>
-        <li class="d-flex align-items-center gap-2">
+        <li class="d-flex align-items-center gap-2" id="expense-row-{{ expense.pk }}">
 
         <a href="{% url 'expense:update' expense.pk %}" class="btn btn-outline-success btn-sm">
             <i class="bi bi-pencil-square"></i>
         </a>
 
-        <!-- <a href="{% url 'expense:delete' expense.pk %}" class="btn btn-danger btn-sm">
-            <i class="bi bi-trash"></i>
-        </a> -->
+        {% include "core/components/pop_up.html" with object=expense type_name="expense" object_label=expense.name delete_url_name="expense:delete" %}
         
-        <form method="post" action="{% url 'expense:delete' expense.pk %}" 
-        onsubmit="return confirm('Are you sure you want to delete this expense?');">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger btn-sm">
-                <i class="bi bi-trash"></i>
-            </button>
-        </form>
        </li>
 
     {% empty %}

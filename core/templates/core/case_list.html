@@ -193,17 +193,11 @@
                 </td>
 
                 <td>
-                  <li class="d-flex align-items-center gap-2">
+                  <li class="d-flex align-items-center gap-2" id="case-row-{{ case.pk }}">
                   <a href="{% url 'case:update' case.pk %}" class="btn btn-sm btn-light">
                     <i class="bi bi-pencil"></i>
                   </a>
-                  <form method="post" action="{% url 'case:delete' case.pk %}" 
-                  onsubmit="return confirm('Are you sure you want to delete this expense?');">
-                    {% csrf_token %}
-                      <button type="submit" class="btn btn-danger btn-sm">
-                        <i class="bi bi-trash"></i>
-                      </button>
-                  </form>
+                  {% include "core/components/pop_up.html" with object=case type_name="case" object_label=case.title delete_url_name="case:delete" %}
                   </li>
                 </td>
               </tr>

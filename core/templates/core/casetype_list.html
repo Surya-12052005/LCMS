@@ -146,19 +146,14 @@
                                     <span class="badge bg-success">Active</span>
                                 </td>
                                 <td>
-                                    <li class="d-flex align-items-center gap-2">
+                                <li class="d-flex align-items-center gap-2" id="case_type-row-{{ case_type.pk }}">
                                     <a href="{% url 'case_type:update' case_type.pk %}"
                                         class="btn btn-sm btn-outline-primary">
                                         Edit
                                     </a>
-                                    <form method="post" action="{% url 'case_type:delete' case_type.pk %}" 
-                                    onsubmit="return confirm('Are you sure you want to delete this expense?');">
-                                    {% csrf_token %}
-                                        <button type="submit" class="btn btn-danger btn-sm">
-                                            <i class="bi bi-trash">Delete</i>
-                                        </button>
-                                    </form>
-                                    </li>
+                                    {% include "core/components/pop_up.html" with object=case_type type_name="case_type" object_label=case_type.name delete_url_name="case_type:delete" show_label=True %}
+
+                                </li>
                                 </td>
                             </tr>
                             {% endfor %}
@@ -266,13 +261,3 @@
 
 </div>
 {% endblock %}
-
-
-
-
-
-
-
-
-
-

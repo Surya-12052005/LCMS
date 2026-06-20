@@ -13,12 +13,9 @@ Check payment model in models.py for field names<br>
 <ul>
     {% for payment in payments %}
         <li>{{ payment }}</li>
+        <li class="d-flex align-items-center gap-2" id="payment-row-{{ payment.pk }}">
         <a href="{% url 'payment:update' payment.pk %}" class="btn btn-outline-success btn-sm"><i class="bi bi-pencil-square"></i></a>
-        <a href="{% url 'payment:delete' payment.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
-        <!-- <form method="post" action="{% url 'payment:delete' payment.pk %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
-        </form> -->
+        {% include "core/components/pop_up.html" with object=payment type_name="payment" object_label=payment.name delete_url_name="payment:delete" %}
     {% empty %}
         <li>No payment found.</li>
     {% endfor %}

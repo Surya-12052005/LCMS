@@ -13,16 +13,12 @@ Check client model in models.py for field names<br>
 <ul>
     {% for client in clients %}
         <li>{{ client }}</li>
-        <li class="d-flex align-items-center gap-2">
+        <li class="d-flex align-items-center gap-2" id="client-row-{{ client.pk }}">
         <a href="{% url 'client:update' client.pk %}" class="btn btn-outline-success btn-sm"><i class="bi bi-pencil-square"></i></a>
-        <!-- <a href="{% url 'client:delete' client.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a> -->
-        <form method="post" action="{% url 'client:delete' client.pk %}" 
-        onsubmit="return confirm('Are you sure you want to delete this expense?');">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger btn-sm">
-                <i class="bi bi-trash"></i>
-            </button>
-        </form>
+        
+        {% include "core/components/pop_up.html" with object=client type_name="client" object_label=client.name delete_url_name="client:delete" %}
+
+
         </li>
     {% empty %}
         <li>No client found.</li>
