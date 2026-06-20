@@ -40,20 +40,31 @@ def dashboard_stats(request):
             case_decided_percent = round((decided_cases / total_cases * 100), 1)
 
         # Global client stats
+        now = timezone.now()
         total_clients = request.user.clients.count()
         active_clients = request.user.clients.filter(cases__status='active').distinct().count()
         client_active_percent = int((active_clients / total_clients) * 100) if total_clients > 0 else 0
+        referred_clients = request.user.clients.exclude(referred_person='').exclude(referred_person__isnull=True).count()
+        new_clients_count = request.user.clients.filter(created_at__year=now.year, created_at__month=now.month).count()
 
         # Global payment stats
         from django.db.models import Sum
-        now = timezone.now()
         user_payments = request.user.payments.all()
         month_payments = user_payments.filter(payment_date__year=now.year, payment_date__month=now.month)
         
         total_payments = user_payments.count()
-        total_amount = user_payments.aggregate(total=Sum('amount'))['total'] or 0
-        month_amount = month_payments.aggregate(total=Sum('amount'))['total'] or 0
-        month_count = month_payments.count()
+        payments_total_amount = user_payments.aggregate(total=Sum('amount'))['total'] or 0
+        payments_month_amount = month_payments.aggregate(total=Sum('amount'))['total'] or 0
+        payments_month_count = month_payments.count()
+
+        # Global expense stats
+        user_expenses = request.user.expenses.all()
+        month_expenses = user_expenses.filter(expense_date__year=now.year, expense_date__month=now.month)
+
+        total_expenses = user_expenses.count()
+        expenses_total_amount = user_expenses.aggregate(total=Sum('amount'))['total'] or 0
+        expenses_month_amount = month_expenses.aggregate(total=Sum('amount'))['total'] or 0
+        expenses_month_count = month_expenses.count()
 
         return {
             'total_cases': total_cases,
@@ -68,10 +79,16 @@ def dashboard_stats(request):
             'total_clients': total_clients,
             'active_clients': active_clients,
             'client_active_percent': client_active_percent,
+            'referred_clients': referred_clients,
+            'new_clients_count': new_clients_count,
             'total_payments': total_payments,
-            'total_amount': total_amount,
-            'month_amount': month_amount,
-            'month_count': month_count,
+            'payments_total_amount': payments_total_amount,
+            'payments_month_amount': payments_month_amount,
+            'payments_month_count': payments_month_count,
+            'total_expenses': total_expenses,
+            'expenses_total_amount': expenses_total_amount,
+            'expenses_month_amount': expenses_month_amount,
+            'expenses_month_count': expenses_month_count,
         }
     return {}
 
