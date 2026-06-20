@@ -5,7 +5,7 @@
 {% block main-content %}
 <h1>My Expenses</h1>
 
-<a href="{% url 'expense:create' %}" class="btn btn-primary btn-sm">New Expense</a>
+<a href="{% url 'expense-create' %}" class="btn btn-primary btn-sm">New Expense</a>
 
 <br><br>Frontend Team<br>
 Access expense related field by . dot operator followed by name of field<br>
@@ -15,16 +15,16 @@ Check expense model in models.py for field names<br>
     {% for expense in expenses %}
         <li>{{ expense }}</li>
 
-        <a href="{% url 'expense:update' expense.pk %}" class="btn btn-outline-success btn-sm">
+        <a href="{% url 'expense-update' expense.pk %}" class="btn btn-outline-success btn-sm">
             <i class="bi bi-pencil-square"></i>
         </a>
 
-        <a href="{% url 'expense:delete' expense.pk %}" class="btn btn-danger btn-sm">
+        <a href="{% url 'expense-delete' expense.pk %}" class="btn btn-danger btn-sm">
             <i class="bi bi-trash"></i>
         </a>
 
         <!--
-        <form method="post" action="{% url 'expense:delete' expense.pk %}">
+        <form method="post" action="{% url 'expense-delete' expense.pk %}">
             {% csrf_token %}
             <button type="submit" class="btn btn-danger btn-sm">
                 <i class="bi bi-trash"></i>
