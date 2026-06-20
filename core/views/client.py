@@ -11,6 +11,7 @@ from django.db.models import Count, Q
 class ClientListView(LoginRequiredMixin, ListView):
     model = Client
     context_object_name = 'clients'
+    paginate_by = 10
 
     def get_queryset(self):
         # Annotating the queryset without causing N+1 queries when iterating in the template.
@@ -18,22 +19,6 @@ class ClientListView(LoginRequiredMixin, ListView):
             total_cases=Count('cases', distinct=True),
             active_cases_count=Count('cases', filter=Q(cases__status='active'), distinct=True)
         )
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        
-        base_qs = self.request.user.clients.all()
-        
-        total_clients = base_qs.count()
-        active_clients = base_qs.filter(cases__status='active').distinct().count()
-        
-        percent = int((active_clients / total_clients) * 100) if total_clients > 0 else 0
-        
-        context['total_clients'] = total_clients
-        context['active_clients'] = active_clients
-        context['client_active_percent'] = percent
-        
-        return context
 
 
 class ClientCreateView(LoginRequiredMixin, CreateView):
