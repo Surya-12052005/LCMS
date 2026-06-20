@@ -11,7 +11,7 @@ from core.utils import get_current_date
 class CaseListView(LoginRequiredMixin, ListView):
     model = Case
     context_object_name = 'cases'
-    paginate_by = 50
+    paginate_by = 10
 
     def get_queryset(self):
         today = get_current_date()
