@@ -1,40 +1,271 @@
-{% extends 'core/dashboard.html' %}
+{% extends "core/dashboard.html" %}
+{% load static %}
+
 {% block title %}Expenses | LCMS{% endblock %}
 
+{% block style %}
+<style>
+  .card {
+    border-radius: 12px;
+  }
+
+  .stat-card i {
+    font-size: 22px;
+  }
+
+  .table td,
+  .table th {
+    vertical-align: middle;
+  }
+
+  .badge {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+  }
+
+  .expense-row {
+    cursor: pointer;
+  }
+
+  .expense-row:hover {
+    background-color: #fff7f0;
+  }
+
+  .expense-row.selected {
+    background-color: #ffe9d6;
+    font-weight: 500;
+  }
+
+  .detail-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6c757d;
+    margin-bottom: 2px;
+  }
+
+  .detail-value {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 14px;
+    word-break: break-word;
+  }
+
+  #expense-detail-panel {
+    position: sticky;
+    top: 20px;
+  }
+</style>
+{% endblock %}
+
 {% block main-content %}
-<h1>My Expenses</h1>
+{% csrf_token %}
+<div class="container-fluid">
 
-<a href="{% url 'expense:create' %}" class="btn btn-primary btn-sm">New Expense</a>
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold mb-0">Expenses</h3>
+      <small class="text-muted">Track and manage all case-related expenses.</small>
+    </div>
+    <a href="{% url 'expense:create' %}" class="btn btn-primary">
+      + Add New Expense
+    </a>
+  </div>
 
-<br><br>Frontend Team<br>
-Access expense related field by . dot operator followed by name of field<br>
-Check expense model in models.py for field names<br>
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Total Expenses</small>
+            <h4>{{ total_expenses }}</h4>
+            <small class="text-muted">All expense records</small>
+          </div>
+          <i class="bi bi-receipt text-primary"></i>
+        </div>
+      </div>
+    </div>
 
-<ul>
-    {% for expense in expenses %}
-        <li>{{ expense }}</li>
+    <div class="col-md-4">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Total Amount Spent</small>
+            <h4>₹{{ total_amount }}</h4>
+            <small class="text-muted">Across all cases</small>
+          </div>
+          <i class="bi bi-cash-stack text-danger"></i>
+        </div>
+      </div>
+    </div>
 
-        <a href="{% url 'expense:update' expense.pk %}" class="btn btn-outline-success btn-sm">
-            <i class="bi bi-pencil-square"></i>
-        </a>
+    <div class="col-md-4">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>This Month</small>
+            <h4>₹{{ month_amount }}</h4>
+            <small class="text-muted">{{ month_count }} expense(s)</small>
+          </div>
+          <i class="bi bi-calendar-check text-warning"></i>
+        </div>
+      </div>
+    </div>
+  </div>
 
-        <a href="{% url 'expense:delete' expense.pk %}" class="btn btn-danger btn-sm">
-            <i class="bi bi-trash"></i>
-        </a>
+  <div class="row">
 
-        <!--
-        <form method="post" action="{% url 'expense:delete' expense.pk %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger btn-sm">
-                <i class="bi bi-trash"></i>
-            </button>
-        </form>
-        -->
+    <!-- Table -->
+    <div class="col-lg-9">
+      <div class="card p-3">
 
-    {% empty %}
-        <li>No expense found.</li>
-    {% endfor %}
-</ul>
+        <div class="table-responsive">
+          <table class="table align-middle">
 
-    {% include "core/components/pagination.html" %}
+            <thead class="table-light">
+              <tr>
+                <th>Date</th>
+                <th>Case No.</th>
+                <th>Client</th>
+                <th>Expense Type</th>
+                <th>Amount</th>
+                <th>Reimbursable</th>
+                <th>Description</th>
+                <th></th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for expense in expenses %}
+              <tr class="expense-row"
+                data-date="{{ expense.expense_date|date:'d M Y' }}"
+                data-case="{{ expense.case.case_number }}"
+                data-client="{{ expense.case.client_names }}"
+                data-type="{{ expense.expense_type.name }}"
+                data-amount="{{ expense.amount }}"
+                data-reimbursable="{{ expense.is_reimbursable|yesno:'Yes,No' }}"
+                data-description="{{ expense.description|default:'-' }}"
+                data-edit-url="{% url 'expense:update' expense.pk %}"
+                data-delete-url="{% url 'expense:delete' expense.pk %}"
+              >
+                <td>{{ expense.expense_date|date:"d M Y" }}</td>
+                <td>{{ expense.case.case_number }}</td>
+                <td>{{ expense.case.client_names }}</td>
+                <td>{{ expense.expense_type.name }}</td>
+                <td><strong>₹{{ expense.amount }}</strong></td>
+                <td>
+                  {% if expense.is_reimbursable %}
+                    <span class="badge bg-success">Yes</span>
+                  {% else %}
+                    <span class="badge bg-secondary">No</span>
+                  {% endif %}
+                </td>
+                <td>{{ expense.description|default:"-"|truncatechars:40 }}</td>
+                <td>
+                  <a href="{% url 'expense:update' expense.pk %}" class="btn btn-sm btn-light">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                  <a href="{% url 'expense:delete' expense.pk %}" class="btn btn-sm btn-light">
+                    <i class="bi bi-trash"></i>
+                  </a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="8" class="text-center text-muted py-4">
+                  <i class="bi bi-receipt" style="font-size: 32px;"></i>
+                  <p class="mt-2 mb-0">No expenses found</p>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        {% include "core/components/pagination.html" %}
+
+      </div>
+    </div>
+
+    <!-- Right Sidebar: Expense Details -->
+    <div class="col-lg-3">
+      <div class="card p-3" id="expense-detail-panel">
+
+        <div id="detail-placeholder" class="text-muted text-center py-4">
+          <i class="bi bi-receipt" style="font-size: 40px;"></i>
+          <p class="mt-2 mb-0">Select an expense to view details</p>
+        </div>
+
+        <div id="detail-content" style="display:none;">
+          <h6 class="fw-bold mb-3" id="detail-amount"></h6>
+          <hr class="mt-0">
+
+          <p class="detail-label">Expense Date</p>
+          <p class="detail-value" id="detail-date"></p>
+
+          <p class="detail-label">Case No.</p>
+          <p class="detail-value" id="detail-case"></p>
+
+          <p class="detail-label">Client</p>
+          <p class="detail-value" id="detail-client"></p>
+
+          <p class="detail-label">Expense Type</p>
+          <p class="detail-value" id="detail-type"></p>
+
+          <p class="detail-label">Reimbursable</p>
+          <p class="detail-value" id="detail-reimbursable"></p>
+
+          <p class="detail-label">Description</p>
+          <p class="detail-value" id="detail-description"></p>
+
+          <div class="d-grid gap-2 mt-3">
+            <a id="detail-edit-btn" href="#" class="btn btn-outline-primary btn-sm">
+              <i class="bi bi-pencil"></i> Edit Expense
+            </a>
+            <a id="detail-delete-btn" href="#" class="btn btn-outline-danger btn-sm">
+              <i class="bi bi-trash"></i> Delete Expense
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.expense-row').forEach(function(row) {
+    row.addEventListener('click', function(e) {
+      // Don't trigger if clicking the edit/delete buttons
+      if (e.target.closest('a')) return;
+
+      // Highlight selected row
+      document.querySelectorAll('.expense-row').forEach(r => r.classList.remove('selected'));
+      row.classList.add('selected');
+
+      // Populate sidebar
+      document.getElementById('detail-amount').textContent       = '₹' + row.dataset.amount;
+      document.getElementById('detail-date').textContent         = row.dataset.date;
+      document.getElementById('detail-case').textContent         = row.dataset.case;
+      document.getElementById('detail-client').textContent       = row.dataset.client;
+      document.getElementById('detail-type').textContent         = row.dataset.type;
+      document.getElementById('detail-reimbursable').textContent = row.dataset.reimbursable;
+      document.getElementById('detail-description').textContent  = row.dataset.description;
+      document.getElementById('detail-edit-btn').href            = row.dataset.editUrl;
+      document.getElementById('detail-delete-btn').href          = row.dataset.deleteUrl;
+
+      // Show content, hide placeholder
+      document.getElementById('detail-placeholder').style.display = 'none';
+      document.getElementById('detail-content').style.display     = 'block';
+    });
+  });
+</script>
+
 {% endblock %}
