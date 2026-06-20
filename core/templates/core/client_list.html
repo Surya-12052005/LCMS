@@ -1,26 +1,295 @@
-{% extends 'core/dashboard.html' %}
+{% extends "core/dashboard.html" %}
+{% load static %}
 
 {% block title %}Clients | LCMS{% endblock %}
 
+{% block style %}
+<style>
+  .card {
+    border-radius: 12px;
+  }
+
+  .stat-card i {
+    font-size: 22px;
+  }
+
+  .table td,
+  .table th {
+    vertical-align: middle;
+  }
+
+  .badge {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+  }
+
+  .client-row {
+    cursor: pointer;
+  }
+
+  .client-row:hover {
+    background-color: #f0f4ff;
+  }
+
+  .client-row.selected {
+    background-color: #e0e9ff;
+    font-weight: 500;
+  }
+
+  .detail-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6c757d;
+    margin-bottom: 2px;
+  }
+
+  .detail-value {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 14px;
+    word-break: break-word;
+  }
+
+  #client-detail-panel {
+    position: sticky;
+    top: 20px;
+  }
+</style>
+{% endblock %}
+
 {% block main-content %}
-<h1>My Clients</h1>
+{% csrf_token %}
+<div class="container-fluid">
 
-<a href="{% url 'client:create' %}" class="btn btn-primary btn-sm">New client</a>
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold mb-0">Clients</h3>
+      <small class="text-muted">Manage all your clients.</small>
+    </div>
+    <a href="{% url 'client:create' %}" class="btn btn-primary">
+      + Add New Client
+    </a>
+  </div>
 
-<br><br>Frontend Team<br>
-Access client related field by . dot operator followed by name of field<br>
-Check client model in models.py for field names<br>
-<ul>
-    {% for client in clients %}
-        <li>{{ client }}</li>
-        <a href="{% url 'client:update' client.pk %}" class="btn btn-outline-success btn-sm"><i class="bi bi-pencil-square"></i></a>
-        <a href="{% url 'client:delete' client.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
-        <!-- <form method="post" action="{% url 'client:delete' client.pk %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
-        </form> -->
-    {% empty %}
-        <li>No client found.</li>
-    {% endfor %}
-</ul>
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Total Clients</small>
+            <h4>{{ total_clients }}</h4>
+            <small class="text-muted">All clients</small>
+          </div>
+          <i class="bi bi-people text-primary"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Referred Clients</small>
+            <h4>{{ referred_clients }}</h4>
+            <small class="text-muted">With a referral source</small>
+            <small>Active Clients</small>
+            <h4>{{ active_clients }}</h4>
+            <small class="text-muted">{{ client_active_percent }}%</small>
+          </div>
+          <i class="bi bi-person-check text-success"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Added This Month</small>
+            <h4>{{ new_clients_count }}</h4>
+            <small class="text-muted">New clients this month</small>
+          </div>
+          <i class="bi bi-calendar-plus text-warning"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+
+    <!-- Table -->
+    <div class="col-lg-9">
+      <div class="card p-3">
+
+        <div class="table-responsive">
+          <table class="table align-middle">
+
+            <thead class="table-light">
+              <tr>
+                <th>Client Name</th>
+                <th>Phone Number</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Referred By</th>
+                <th></th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for client in clients %}
+              <tr class="client-row"
+                data-name="{{ client.name }}"
+                data-phone="{{ client.phone|default:"-" }}"
+                data-email="{{ client.email|default:"-" }}"
+                data-address="{{ client.address|default:"-" }}"
+                data-referred="{{ client.referred_person|default:"-" }}"
+                data-edit-url="{% url 'client:update' client.pk %}"
+                data-delete-url="{% url 'client:delete' client.pk %}"
+              >
+                <td>{{ client.name }}</td>
+                <td>{{ client.phone|default:"-" }}</td>
+                <td>{{ client.email|default:"-" }}</td>
+                <td>{{ client.address|default:"-"|truncatechars:30 }}</td>
+                <td>{{ client.referred_person|default:"-" }}</td>
+                <td>
+                  <a href="{% url 'client:update' client.pk %}" class="btn btn-sm btn-light">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                  <a href="{% url 'client:delete' client.pk %}" class="btn btn-sm btn-light">
+                    <i class="bi bi-trash"></i>
+                  </a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="6" class="text-center text-muted">
+                  No clients found
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        {% if is_paginated %}
+          <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination">
+              {% if page_obj.has_previous %}
+                <li class="page-item">
+                  <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                  </a>
+                </li>
+              {% else %}
+                <li class="page-item disabled">
+                  <span class="page-link" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                  </span>
+                </li>
+              {% endif %}
+
+              {% for i in paginator.page_range %}
+                {% if page_obj.number == i %}
+                  <li class="page-item active" aria-current="page">
+                    <span class="page-link">{{ i }}</span>
+                  </li>
+                {% else %}
+                  <li class="page-item"><a class="page-link" href="?page={{ i }}">{{ i }}</a></li>
+                {% endif %}
+              {% endfor %}
+
+              {% if page_obj.has_next %}
+                <li class="page-item">
+                  <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                  </a>
+                </li>
+              {% else %}
+                <li class="page-item disabled">
+                  <span class="page-link" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                  </span>
+                </li>
+              {% endif %}
+            </ul>
+          </nav>
+        {% endif %}
+
+      </div>
+    </div>
+
+    <!-- Right Sidebar: Client Details -->
+    <div class="col-lg-3">
+      <div class="card p-3" id="client-detail-panel">
+
+        <div id="detail-placeholder" class="text-muted text-center py-4">
+          <i class="bi bi-person-circle" style="font-size: 40px;"></i>
+          <p class="mt-2 mb-0">Select a client to view details</p>
+        </div>
+
+        <div id="detail-content" style="display:none;">
+          <h6 class="fw-bold mb-3" id="detail-name"></h6>
+          <hr class="mt-0">
+
+          <p class="detail-label">Phone Number</p>
+          <p class="detail-value" id="detail-phone"></p>
+
+          <p class="detail-label">Email</p>
+          <p class="detail-value" id="detail-email"></p>
+
+          <p class="detail-label">Address</p>
+          <p class="detail-value" id="detail-address"></p>
+
+          <p class="detail-label">Referred By</p>
+          <p class="detail-value" id="detail-referred"></p>
+
+          <div class="d-grid gap-2 mt-3">
+            <a id="detail-edit-btn" href="#" class="btn btn-outline-primary btn-sm">
+              <i class="bi bi-pencil"></i> Edit Client
+            </a>
+            <a id="detail-delete-btn" href="#" class="btn btn-outline-danger btn-sm">
+              <i class="bi bi-trash"></i> Delete Client
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.client-row').forEach(function(row) {
+    row.addEventListener('click', function(e) {
+      // Don't trigger if clicking the edit/delete buttons
+      if (e.target.closest('a')) return;
+
+      // Highlight selected row
+      document.querySelectorAll('.client-row').forEach(r => r.classList.remove('selected'));
+      row.classList.add('selected');
+
+      // Populate sidebar
+      document.getElementById('detail-name').textContent    = row.dataset.name;
+      document.getElementById('detail-phone').textContent   = row.dataset.phone;
+      document.getElementById('detail-email').textContent   = row.dataset.email;
+      document.getElementById('detail-address').textContent = row.dataset.address;
+      document.getElementById('detail-referred').textContent = row.dataset.referred;
+      document.getElementById('detail-edit-btn').href       = row.dataset.editUrl;
+      document.getElementById('detail-delete-btn').href     = row.dataset.deleteUrl;
+
+      // Show content, hide placeholder
+      document.getElementById('detail-placeholder').style.display = 'none';
+      document.getElementById('detail-content').style.display     = 'block';
+    });
+  });
+</script>
+
 {% endblock %}

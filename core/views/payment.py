@@ -4,8 +4,6 @@ from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import PaymentForm
 from core.models import Payment
-
-
 class PaymentListView(LoginRequiredMixin, ListView):
     model = Payment
     context_object_name = 'payments'
