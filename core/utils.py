@@ -32,21 +32,40 @@ def dashboard_stats(request):
         )
 
         if total_cases == 0:
-            active_percent = 0
-            decided_percent = 0
+            case_active_percent = 0
+            case_decided_percent = 0
         else:
-            active_percent = round((active_cases / total_cases * 100), 1)
-            decided_percent = round((decided_cases / total_cases * 100), 1)
+            case_active_percent = round((active_cases / total_cases * 100), 1)
+            case_decided_percent = round((decided_cases / total_cases * 100), 1)
+
+        total_clients = request.user.clients.count()
+        active_clients = request.user.clients.filter(cases__status='active').distinct().count()
+        client_active_percent = int((active_clients / total_clients) * 100) if total_clients > 0 else 0
 
         return {
             'total_cases': total_cases,
             'active_cases': active_cases,
-            'active_percent': active_percent,
+            'case_active_percent': case_active_percent,
             'decided_cases': decided_cases,
-            'decided_percent': decided_percent,
+            'case_decided_percent': case_decided_percent,
             'today_count': today_count,
             'tomorrow_count': tomorrow_count,
             'today_date': today.strftime('%Y-%m-%d'),
             'tomorrow_date': tomorrow.strftime('%Y-%m-%d'),
+            'total_clients': total_clients,
+            'active_clients': active_clients,
+            'client_active_percent': client_active_percent,
         }
     return {}
+
+
+def get_annotated_clients(queryset):
+    """
+    Annotates a client queryset with total_cases and active_cases_count.
+    Useful globally to avoid N+1 queries when accessing these stats per client.
+    """
+    from django.db.models import Count, Q
+    return queryset.annotate(
+        total_cases=Count('cases', distinct=True),
+        active_cases_count=Count('cases', filter=Q(cases__status='active'), distinct=True)
+    )
