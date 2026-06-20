@@ -1,5 +1,4 @@
 {% extends 'core/dashboard.html' %}
-{% include "components/pagination.html" %}
 {% block title %}Courts | LCMS{% endblock %}
 
 {% block main-content %}
@@ -163,4 +162,6 @@ Check court model in models.py for field names<br> -->
         <!-- <li>No court found.</li> -->
     {% endfor %}
 </ul>
+
+    {% include "core/components/pagination.html" %}
 {% endblock %}

@@ -1,5 +1,4 @@
 {% extends 'core/dashboard.html' %}
-{% include "components/pagination.html" %}
 {% block title %} Advocates | LCMS{% endblock %}
 
 {% block main-content %}
@@ -182,4 +181,6 @@
                     </tbody>
 
                 </table>
+
+    {% include "core/components/pagination.html" %}
 {% endblock %}

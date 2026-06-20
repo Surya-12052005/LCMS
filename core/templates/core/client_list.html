@@ -1,5 +1,4 @@
 {% extends 'core/dashboard.html' %}
-{% include "components/pagination.html" %}
 {% block title %}Clients | LCMS{% endblock %}
 
 {% block main-content %}
@@ -23,4 +22,6 @@ Check client model in models.py for field names<br>
         <li>No client found.</li>
     {% endfor %}
 </ul>
+
+    {% include "core/components/pagination.html" %}
 {% endblock %}
