@@ -9,6 +9,7 @@ from core.models import Advocate
 class AdvocateListView(LoginRequiredMixin, ListView):
     model = Advocate
     context_object_name = 'advocates'
+    paginate_by = 10
 
     def get_queryset(self):
         return self.request.user.advocates.all()

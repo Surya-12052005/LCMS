@@ -9,6 +9,7 @@ from core.models import Hearing
 class HearingListView(LoginRequiredMixin, ListView):
     model = Hearing
     context_object_name = 'hearings'
+    paginate_by = 10
 
     def get_queryset(self):
         return self.request.user.hearings.all()

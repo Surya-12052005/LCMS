@@ -9,6 +9,7 @@ from core.models import Expense
 class ExpenseListView(LoginRequiredMixin, ListView):
     model = Expense
     context_object_name = 'expenses'
+    paginate_by = 10
 
     def get_queryset(self):
         return self.request.user.expenses.all()

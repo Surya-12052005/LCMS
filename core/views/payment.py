@@ -9,6 +9,7 @@ from core.models import Payment
 class PaymentListView(LoginRequiredMixin, ListView):
     model = Payment
     context_object_name = 'payments'
+    paginate_by = 10
 
     def get_queryset(self):
         return self.request.user.payments.all()

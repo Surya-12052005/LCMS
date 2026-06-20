@@ -9,6 +9,7 @@ from core.models import Client
 class ClientListView(LoginRequiredMixin, ListView):
     model = Client
     context_object_name = 'clients'
+    paginate_by = 10
 
     def get_queryset(self):
         return self.request.user.clients.all()

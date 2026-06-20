@@ -9,6 +9,7 @@ from core.models import Court
 class CourtListView(LoginRequiredMixin, ListView):
     model = Court
     context_object_name = 'courts'
+    paginate_by = 10
 
     def get_queryset(self):
         return self.request.user.courts.all()

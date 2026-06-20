@@ -9,6 +9,7 @@ from core.models import CaseType
 class CaseTypeListView(LoginRequiredMixin, ListView):
     model = CaseType
     context_object_name = 'case_types'
+    paginate_by = 10
 
     def get_queryset(self):
         return self.request.user.case_types.all()
