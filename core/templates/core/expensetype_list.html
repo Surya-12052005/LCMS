@@ -13,12 +13,15 @@ Check expense_type model in models.py for field names<br>
 <ul>
     {% for expense_type in expense_types %}
         <li>{{ expense_type }}</li>
+        <li class="d-flex align-items-center gap-2">
         <a href="{% url 'expense_type:update' expense_type.pk %}" class="btn btn-outline-success btn-sm"><i class="bi bi-pencil-square"></i></a>
-        <a href="{% url 'expense_type:delete' expense_type.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
-        <!-- <form method="post" action="{% url 'expense_type:delete' expense_type.pk %}">
+        <!-- <a href="{% url 'expense_type:delete' expense_type.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a> -->
+        <form method="post" action="{% url 'expense_type:delete' expense_type.pk %}"
+         onsubmit="return confirm('Are you sure you want to delete this expense?');">
             {% csrf_token %}
             <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
-        </form> -->
+        </form>
+        </li>
     {% empty %}
         <li>No expense type found.</li>
     {% endfor %}
