@@ -38,9 +38,21 @@ def dashboard_stats(request):
             case_active_percent = round((active_cases / total_cases * 100), 1)
             case_decided_percent = round((decided_cases / total_cases * 100), 1)
 
+        # Global client stats
         total_clients = request.user.clients.count()
         active_clients = request.user.clients.filter(cases__status='active').distinct().count()
         client_active_percent = int((active_clients / total_clients) * 100) if total_clients > 0 else 0
+
+        # Global payment stats
+        from django.db.models import Sum
+        now = timezone.now()
+        user_payments = request.user.payments.all()
+        month_payments = user_payments.filter(payment_date__year=now.year, payment_date__month=now.month)
+        
+        total_payments = user_payments.count()
+        total_amount = user_payments.aggregate(total=Sum('amount'))['total'] or 0
+        month_amount = month_payments.aggregate(total=Sum('amount'))['total'] or 0
+        month_count = month_payments.count()
 
         return {
             'total_cases': total_cases,
@@ -55,6 +67,10 @@ def dashboard_stats(request):
             'total_clients': total_clients,
             'active_clients': active_clients,
             'client_active_percent': client_active_percent,
+            'total_payments': total_payments,
+            'total_amount': total_amount,
+            'month_amount': month_amount,
+            'month_count': month_count,
         }
     return {}
 
