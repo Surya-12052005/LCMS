@@ -11,7 +11,7 @@ class PaymentListView(LoginRequiredMixin, ListView):
     paginate_by = DEFAULT_PAGINATE_BY
 
     def get_queryset(self):
-        return self.request.user.payments.all()
+        return self.request.user.payments.select_related('case', 'hearing').all()
 
 
 class PaymentCreateView(LoginRequiredMixin, CreateView):
