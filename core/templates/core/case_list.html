@@ -1,70 +1,288 @@
-{% extends 'core/dashboard.html' %}
+{% extends "core/dashboard.html" %}
+{% load static %}
 
 {% block title %}Cases | LCMS{% endblock %}
 
+{% block style %}
+<style>
+  .card {
+    border-radius: 12px;
+  }
+
+  .stat-card i {
+    font-size: 22px;
+  }
+
+  .table td,
+  .table th {
+    vertical-align: middle;
+  }
+
+  .badge {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+  }
+</style>
+{% endblock %}
+
 {% block main-content %}
-<h1>My Cases</h1>
+ {% csrf_token %}
+<div class="container-fluid">
 
-<a href="{% url 'case:create' %}" class="btn btn-primary btn-sm">New case</a>
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold mb-0">Cases</h3>
+      <small class="text-muted">Manage all cases and their progress.</small>
+    </div>
+    <a href="{% url 'case:create' %}" class="btn btn-primary">
+      + Add New Case
+    </a>
+  </div>
 
-<br><br>Frontend Team<br>
-Access case related field by . dot operator followed by name of field<br>
-Check case model in models.py for field names<br>
-<ul>
-    {% for case in cases %}
-        <li>{{ case }}</li>
-        <a href="{% url 'case:update' case.pk %}" class="btn btn-outline-success btn-sm"><i class="bi bi-pencil-square"></i></a>
-        <a href="{% url 'case:delete' case.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
-        <!-- <form method="post" action="{% url 'case:delete' case.pk %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
-        </form> -->
-    {% empty %}
-        <li>No case found.</li>
-    {% endfor %}
-</ul>
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Total Cases</small>
+            <h4>{{ total_cases }}</h4>
+            <small class="text-muted">All cases</small>
+          </div>
+          <i class="bi bi-folder text-primary"></i>
+        </div>
+      </div>
+    </div>
 
-{% if is_paginated %}
-  <nav aria-label="Page navigation" class="mt-4">
-    <ul class="pagination">
-      {% if page_obj.has_previous %}
-        <li class="page-item">
-          <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
-            <span aria-hidden="true">&laquo;</span>
-          </a>
-        </li>
-      {% else %}
-        <li class="page-item disabled">
-          <span class="page-link" aria-label="Previous">
-            <span aria-hidden="true">&laquo;</span>
-          </span>
-        </li>
-      {% endif %}
+    <div class="col-md-3">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Active Cases</small>
+            <h4>{{ active_cases }}</h4>
+            <small class="text-muted">{{ active_percent }}%</small>
+          </div>
+          <i class="bi bi-check2-square text-success"></i>
+        </div>
+      </div>
+    </div>
 
-      {% for i in paginator.page_range %}
-        {% if page_obj.number == i %}
-          <li class="page-item active" aria-current="page">
-            <span class="page-link">{{ i }}</span>
-          </li>
+    <div class="col-md-3">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Pending Cases</small>
+            <h4>{{ pending_cases }}</h4>
+            <small class="text-muted">{{ pending_percent }}%</small>
+          </div>
+          <i class="bi bi-clock text-warning"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Closed Cases</small>
+            <h4>{{ closed_cases }}</h4>
+            <small class="text-muted">{{ closed_percent }}%</small>
+          </div>
+          <i class="bi bi-hammer text-info"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <form method="GET">
+    <div class="card p-3 mb-4">
+      <div class="row g-2">
+
+        <div class="col-md-4">
+          <input type="text" name="search" value="{{ request.GET.search }}" class="form-control"
+            placeholder="Search cases by title, client, or case no...">
+        </div>
+
+        <div class="col-md-2">
+          <select name="status" class="form-select">
+            <option value="">All Status</option>
+            {% for key, value in status_choices %}
+            <option value="{{ key }}" {% if request.GET.status == key %}selected{% endif %}>
+              {{ value }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <select name="case_type" class="form-select">
+            <option value="">All Case Types</option>
+            {% for ct in case_types %}
+            <option value="{{ ct.id }}" {% if request.GET.case_type == ct.id|stringformat:"s" %}selected{% endif %}>
+              {{ ct.name }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <select name="court" class="form-select">
+            <option value="">{{ form.court }}</option>
+           {% for court in courts %}
+            <option value="{{ court.id }}" {% if request.GET.court == court.id|stringformat:"s" %}selected{% endif %}>
+              {{ court.name }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <button class="btn btn-dark w-100">Filter</button>
+        </div>
+
+      </div>
+    </div>
+  </form>
+
+  <div class="row">
+
+    <!-- Table -->
+    <div class="col-lg-9">
+      <div class="card p-3">
+
+        <div class="table-responsive">
+          <table class="table align-middle">
+
+            <thead class="table-light">
+              <tr>
+                <th>Case No</th>
+                <th>Case Title</th>
+                <th>Client</th>
+                <th>Advocate</th>
+                <th>Court</th>
+                <th>Status</th>
+                <th>Next Hearing</th>
+                <th></th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for case in cases %}
+              <tr>
+                <td>{{ case.case_no }}</td>
+                <td>{{ case.title }}</td>
+                <td>{{ case.client.name }}</td>
+                <td>{{ case.advocate.name }}</td>
+                <td>{{ case.court.name }}</td>
+
+                <td>
+                  {% if case.status == "active" %}
+                  <span class="badge bg-success">Active</span>
+                  {% elif case.status == "pending" %}
+                  <span class="badge bg-warning text-dark">Pending</span>
+                  {% elif case.status == "closed" %}
+                  <span class="badge bg-secondary">Closed</span>
+                  {% else %}
+                  <span class="badge bg-secondary">Unknown</span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  {% if case.next_hearing %}
+                    {{ case.next_hearing|date:"d M Y" }} <br>
+                    <small class="text-muted">
+                      {{ case.next_hearing|time:"h:i A" }}
+                    </small>
+                  {% else %}
+                    <span class="text-muted">No hearing scheduled</span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  <a href="{% url 'case:update' case.pk %}" class="btn btn-sm btn-light">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                  <a href="{% url 'case:delete' case.pk %}" class="btn btn-sm btn-light">
+                    <i class="bi bi-trash"></i>
+                  </a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="8" class="text-center text-muted">
+                  No cases found
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <small>
+            Showing {{ cases.start_index }} to {{ cases.end_index }} of {{ cases.paginator.count }} cases
+          </small>
+
+          <nav>
+            <ul class="pagination mb-0">
+              {% if cases.has_previous %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ cases.previous_page_number }}">«</a>
+              </li>
+              {% endif %}
+
+              {% for num in cases.paginator.page_range %}
+              <li class="page-item {% if cases.number == num %}active{% endif %}">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+              </li>
+              {% endfor %}
+
+              {% if cases.has_next %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ cases.next_page_number }}">»</a>
+              </li>
+              {% endif %}
+            </ul>
+          </nav>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-lg-3">
+      <div class="card p-3">
+
+        {% if selected_case %}
+        <h6 class="fw-bold">{{ selected_case.title }}</h6>
+        <small class="text-muted">{{ selected_case.case_no }}</small>
+
+        <hr>
+
+        <p><strong>Client:</strong><br>{{ selected_case.client.name }}</p>
+        <p><strong>Advocate:</strong><br>{{ selected_case.advocate.name }}</p>
+        <p><strong>Court:</strong><br>{{ selected_case.court.name }}</p>
+        <p><strong>Case Type:</strong><br>{{ selected_case.case_type.name }}</p>
+        <p><strong>Filed On:</strong><br>{{ selected_case.filed_on }}</p>
+        <p><strong>Next Hearing:</strong><br>{{ selected_case.next_hearing }}</p>
+
+        <a href="{% url 'case:update' selected_case.pk %}" class="btn btn-outline-primary w-100">
+          View Full Details
+        </a>
         {% else %}
-          <li class="page-item"><a class="page-link" href="?page={{ i }}">{{ i }}</a></li>
+        <p class="text-muted text-center">Select a case to view details</p>
         {% endif %}
-      {% endfor %}
 
-      {% if page_obj.has_next %}
-        <li class="page-item">
-          <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
-            <span aria-hidden="true">&raquo;</span>
-          </a>
-        </li>
-      {% else %}
-        <li class="page-item disabled">
-          <span class="page-link" aria-label="Next">
-            <span aria-hidden="true">&raquo;</span>
-          </span>
-        </li>
-      {% endif %}
-    </ul>
-  </nav>
-{% endif %}
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
 {% endblock %}
