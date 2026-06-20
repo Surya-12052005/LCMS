@@ -13,8 +13,10 @@
             <p class="text-muted mb-0">Manage all case types used in the system.</p>
         </div>
 
-        <a href="{% url 'case_type:create' %}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-2"></i>New case
-            type</a>
+        <a href="{% url 'case_type:create' %}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-lg me-2"></i>
+            New Case Type
+        </a>
     </div>
 
     <!-- Stats Cards -->
@@ -127,9 +129,8 @@
 
                         <thead class="table-light">
                             <tr>
-                                <th>TYPE ID</th>
+                                <th>SERIAL NO</th>
                                 <th>TYPE NAME</th>
-                                <th>DESCRIPTION</th>
                                 <th>STATUS</th>
                                 <th>ACTIONS</th>
                             </tr>
@@ -139,9 +140,8 @@
 
                             {% for case_type in case_types %}
                             <tr>
-                                <td>CT-{{ case_type.id }}</td>
+                                <td>{{ forloop.counter }}</td>
                                 <td>{{ case_type.name }}</td>
-                                <td>{{ case_type.description }}</td>
                                 <td>
                                     <span class="badge bg-success">Active</span>
                                 </td>
@@ -150,10 +150,17 @@
                                         class="btn btn-sm btn-outline-primary">
                                         Edit
                                     </a>
+
                                     <a href="{% url 'case_type:delete' case_type.pk %}"
                                         class="btn btn-sm btn-outline-danger">
                                         Delete
                                     </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    No case types found.
                                 </td>
                             </tr>
                             {% endfor %}
@@ -174,6 +181,7 @@
 
                         <nav>
                             <ul class="pagination pagination-sm mb-0">
+
                                 <li class="page-item">
                                     <a class="page-link" href="#">«</a>
                                 </li>
@@ -189,6 +197,7 @@
                                 <li class="page-item">
                                     <a class="page-link" href="#">»</a>
                                 </li>
+
                             </ul>
                         </nav>
 
@@ -216,19 +225,15 @@
                     </div>
 
                     <div class="text-center mb-4">
+
                         <div class="bg-light rounded-circle d-inline-flex p-4">
                             <i class="bi bi-folder fs-2 text-primary"></i>
                         </div>
 
                         <h5 class="mt-3">Civil Case</h5>
-                        <small class="text-muted">CT-0001</small>
+                        <small class="text-muted">Serial No. 1</small>
+
                     </div>
-
-                    <h6>Description</h6>
-
-                    <p class="text-muted">
-                        Disputes between individuals or organizations related to civil matters.
-                    </p>
 
                     <hr>
 
@@ -261,13 +266,3 @@
 
 </div>
 {% endblock %}
-
-
-
-
-
-
-
-
-
-
