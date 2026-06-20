@@ -13,10 +13,6 @@ urlpatterns = [
     path('', ExpenseTypeListView.as_view(), name='list'),
     path('create/', ExpenseTypeCreateView.as_view(), name='create'),
     # path('<int:pk>/', ExpenseTypeDetailView.as_view(), name='detail'),
-    path(
-        '<int:pk>/update/', ExpenseTypeUpdateView.as_view(), name='update'
-    ),
-    path(
-        '<int:pk>/delete/', ExpenseTypeDeleteView.as_view(), name='delete'
-    ),
+    path('<int:pk>/update/', ExpenseTypeUpdateView.as_view(), name='update'),
+    path('<int:pk>/delete/', ExpenseTypeDeleteView.as_view(), name='delete'),
 ]

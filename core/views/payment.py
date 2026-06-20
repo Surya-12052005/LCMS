@@ -1,10 +1,12 @@
-from core.utils import DEFAULT_PAGINATE_BY
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import PaymentForm
 from core.models import Payment
+from core.utils import DEFAULT_PAGINATE_BY
+
+
 class PaymentListView(LoginRequiredMixin, ListView):
     model = Payment
     context_object_name = 'payments'
@@ -38,7 +40,7 @@ class PaymentUpdateView(LoginRequiredMixin, UpdateView):
         kwargs = super().get_form_kwargs()
         kwargs['user'] = self.request.user
         return kwargs
-    
+
     def get_queryset(self):
         return self.request.user.payments.all()
 

@@ -1,7 +1,9 @@
 from datetime import timedelta
+
 from django.utils import timezone
 
 DEFAULT_PAGINATE_BY = 15
+
 
 def get_current_date():
     """
@@ -42,28 +44,51 @@ def dashboard_stats(request):
         # Global client stats
         now = timezone.now()
         total_clients = request.user.clients.count()
-        active_clients = request.user.clients.filter(cases__status='active').distinct().count()
-        client_active_percent = int((active_clients / total_clients) * 100) if total_clients > 0 else 0
-        referred_clients = request.user.clients.exclude(referred_person='').exclude(referred_person__isnull=True).count()
-        new_clients_count = request.user.clients.filter(created_at__year=now.year, created_at__month=now.month).count()
+        active_clients = (
+            request.user.clients.filter(cases__status='active').distinct().count()
+        )
+        client_active_percent = (
+            int((active_clients / total_clients) * 100) if total_clients > 0 else 0
+        )
+        referred_clients = (
+            request.user.clients.exclude(referred_person='')
+            .exclude(referred_person__isnull=True)
+            .count()
+        )
+        new_clients_count = request.user.clients.filter(
+            created_at__year=now.year, created_at__month=now.month
+        ).count()
 
         # Global payment stats
         from django.db.models import Sum
+
         user_payments = request.user.payments.all()
-        month_payments = user_payments.filter(payment_date__year=now.year, payment_date__month=now.month)
-        
+        month_payments = user_payments.filter(
+            payment_date__year=now.year, payment_date__month=now.month
+        )
+
         total_payments = user_payments.count()
-        payments_total_amount = user_payments.aggregate(total=Sum('amount'))['total'] or 0
-        payments_month_amount = month_payments.aggregate(total=Sum('amount'))['total'] or 0
+        payments_total_amount = (
+            user_payments.aggregate(total=Sum('amount'))['total'] or 0
+        )
+        payments_month_amount = (
+            month_payments.aggregate(total=Sum('amount'))['total'] or 0
+        )
         payments_month_count = month_payments.count()
 
         # Global expense stats
         user_expenses = request.user.expenses.all()
-        month_expenses = user_expenses.filter(expense_date__year=now.year, expense_date__month=now.month)
+        month_expenses = user_expenses.filter(
+            expense_date__year=now.year, expense_date__month=now.month
+        )
 
         total_expenses = user_expenses.count()
-        expenses_total_amount = user_expenses.aggregate(total=Sum('amount'))['total'] or 0
-        expenses_month_amount = month_expenses.aggregate(total=Sum('amount'))['total'] or 0
+        expenses_total_amount = (
+            user_expenses.aggregate(total=Sum('amount'))['total'] or 0
+        )
+        expenses_month_amount = (
+            month_expenses.aggregate(total=Sum('amount'))['total'] or 0
+        )
         expenses_month_count = month_expenses.count()
 
         return {
@@ -99,7 +124,10 @@ def get_annotated_clients(queryset):
     Useful globally to avoid N+1 queries when accessing these stats per client.
     """
     from django.db.models import Count, Q
+
     return queryset.annotate(
         total_cases=Count('cases', distinct=True),
-        active_cases_count=Count('cases', filter=Q(cases__status='active'), distinct=True)
+        active_cases_count=Count(
+            'cases', filter=Q(cases__status='active'), distinct=True
+        ),
     )

@@ -348,12 +348,12 @@ class Case(models.Model):
     @property
     def client_names(self):
         """Returns a comma-separated string of all client names."""
-        return ", ".join(client.name for client in self.clients.all()) or "-"
+        return ', '.join(client.name for client in self.clients.all()) or '-'
 
     @property
     def advocate_names(self):
         """Returns a comma-separated string of all advocate names."""
-        return ", ".join(advocate.name for advocate in self.advocates.all()) or "-"
+        return ', '.join(advocate.name for advocate in self.advocates.all()) or '-'
 
 
 # ---------------------------------------------------------------------------

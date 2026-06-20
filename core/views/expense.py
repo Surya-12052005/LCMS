@@ -1,10 +1,10 @@
-from core.utils import DEFAULT_PAGINATE_BY
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import ExpenseForm
 from core.models import Expense
+from core.utils import DEFAULT_PAGINATE_BY
 
 
 class ExpenseListView(LoginRequiredMixin, ListView):
@@ -25,7 +25,7 @@ class ExpenseCreateView(LoginRequiredMixin, CreateView):
         kwargs = super().get_form_kwargs()
         kwargs['user'] = self.request.user
         return kwargs
-    
+
     def form_valid(self, form):
         form.instance.user = self.request.user
         return super().form_valid(form)
@@ -40,7 +40,7 @@ class ExpenseUpdateView(LoginRequiredMixin, UpdateView):
         kwargs = super().get_form_kwargs()
         kwargs['user'] = self.request.user
         return kwargs
-    
+
     def get_queryset(self):
         return self.request.user.expenses.all()
 

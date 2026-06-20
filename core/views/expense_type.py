@@ -1,10 +1,10 @@
-from core.utils import DEFAULT_PAGINATE_BY
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import ExpenseTypeForm
 from core.models import ExpenseType
+from core.utils import DEFAULT_PAGINATE_BY
 
 
 class ExpenseTypeListView(LoginRequiredMixin, ListView):

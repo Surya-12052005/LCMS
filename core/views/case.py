@@ -1,13 +1,12 @@
-from core.utils import DEFAULT_PAGINATE_BY
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db.models import F, Min, Q
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import CaseForm
 from core.models import Case
+from core.utils import DEFAULT_PAGINATE_BY, get_current_date
 
-from django.db.models import Min, Q, F
-from core.utils import get_current_date
 
 class CaseListView(LoginRequiredMixin, ListView):
     model = Case
@@ -22,8 +21,7 @@ class CaseListView(LoginRequiredMixin, ListView):
             .prefetch_related('clients', 'advocates')
             .annotate(
                 upcoming_hearing=Min(
-                    'hearings__next_date',
-                    filter=Q(hearings__next_date__gte=today)
+                    'hearings__next_date', filter=Q(hearings__next_date__gte=today)
                 )
             )
             .order_by(F('upcoming_hearing').asc(nulls_last=True), '-created_at')
