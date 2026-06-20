@@ -205,7 +205,7 @@
             document.getElementById('expenseForm').reset();
             charLabel.textContent = '0 / 300';
             ['sumCase','sumType','sumReimb'].forEach(id => document.getElementById(id).textContent = '-');
-            document.getElementById('sumAmount').textContent = '$0.00';
+            document.getElementById('sumAmount').textContent = '₹0.00';
             document.getElementById('sumDate').textContent = friendlyDate(new Date().toISOString().split('T')[0]);
         }
     });
