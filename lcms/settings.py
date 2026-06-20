@@ -36,6 +36,10 @@ SECRET_KEY = env(
 DEBUG = env.bool('DEBUG', default=True)
 
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=[])
+CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=[])
+
+# Trust the X-Forwarded-Proto header from the proxy for HTTPS detection
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 if not DEBUG:
     SECURE_SSL_REDIRECT = True
@@ -79,6 +83,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'core.utils.dashboard_stats',
             ],
         },
     },
@@ -96,6 +101,14 @@ DATABASES = {
         default=f'sqlite:///{BASE_DIR / "db.sqlite3"}',
     )
 }
+
+# Neon uses PgBouncer in transaction-pooling mode, which drops server-side
+# cursors between statements. Disabling them prevents InvalidCursorName errors
+# when Django renders ModelChoiceField widgets (select dropdowns).
+#
+# NOTE: This must be a top-level DB dict key, NOT inside OPTIONS (which is
+# forwarded to psycopg3 as raw connection parameters).
+DATABASES['default']['DISABLE_SERVER_SIDE_CURSORS'] = True
 
 
 # Password validation

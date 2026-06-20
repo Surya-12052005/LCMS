@@ -12,23 +12,23 @@
 
     <title>{% block title %}{% endblock %}</title>
 
-    <!-- Custom Style -->
-      {% block style %}{% endblock %}
+    <!-- External CSS -->
+    {% block css %}{% endblock %}
+
+    <!-- Custom CSS -->
+    {% block style %}{% endblock %}
 </head>
 
 <body>
-    
-    {% block navbar %}{% endblock %}
-
-    <div class="d-flex">
-        {% block sidebar %}{% endblock %}
-        <div class="flex-grow-1 p-4">
-            {% block content %}{% endblock %}
-        </div>
-
-    {% block script-bottom %}{% endblock %}
+    {% block content %}{% endblock %}
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    
+    <!-- External JS -->
+    {% block js %}{% endblock %}
+
+    <!-- Custom JS -->
+    {% block script %}{% endblock %}
 </body>
 </html>

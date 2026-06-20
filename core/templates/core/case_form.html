@@ -1,0 +1,38 @@
+{% extends 'core/dashboard.html' %}
+
+{% block title %}
+    {% if object %}
+        Update
+    {% else %}
+        Create
+    {% endif %}
+        Case | LCMS
+{% endblock %}
+
+{% block main-content %}
+<h1>
+    {% if object %}
+        Update
+    {% else %}
+        Create
+    {% endif %}
+        Case
+</h1>
+
+Frontend Team<br>
+Access case related field by . dot operator followed by name of field<br>
+Check case model in models.py for field names<br>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">
+        {% if object %}
+            Update
+        {% else %}
+            Create
+        {% endif %}
+            Case
+    </button>
+</form>
+{% endblock %}

@@ -1,0 +1,91 @@
+/* Ensure the wrapper takes full height */
+#wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+}
+
+/* Base Sidebar Styles */
+#sidebar {
+    z-index: 1000;
+    min-width: 250px;
+    max-width: 250px;
+    transition: all 0.3s ease;
+}
+
+/* Base style for sidebar list items */
+#sidebar .list-group-item {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    color: #495057; /* Off-black/muted text */
+    background-color: transparent;
+    transition: all 0.2s ease;
+}
+
+#sidebar .list-group-item i {
+    font-size: 1.2rem;
+    min-width: 30px; /* Perfect icon grid alignment */
+    color: #6c757d;  /* Muted icon color */
+}
+
+/* Soft light background effect on hover */
+#sidebar .list-group-item:hover {
+    background-color: #f1f3f5 !important;
+    color: #212529;
+}
+#sidebar .list-group-item:hover i {
+    color: #212529;
+}
+
+/* --- Active Item & Left Side Indicator --- */
+#sidebar .list-group-item.active {
+    color: #212529 !important; 
+    background-color: #eceef0 !important;
+    box-shadow: inset 4px 0 0 0 #0d6efd; 
+}
+
+#sidebar .list-group-item.active i {
+    color: #212529 !important;
+}
+
+/* --- Collapsed State (Icons Only) --- */
+#sidebar.collapsed {
+    min-width: 70px;
+    max-width: 70px;
+}
+
+/* Hide text labels and logo */
+#sidebar.collapsed .logo-text,
+#sidebar.collapsed .list-group-item span {
+    display: none;
+}
+
+/* Center elements perfectly when collapsed */
+#sidebar.collapsed .sidebar-heading {
+    justify-content: center !important;
+}
+#sidebar.collapsed .list-group-item {
+    justify-content: center;
+}
+#sidebar.collapsed .list-group-item i {
+    margin-right: -10px !important; /* Strips spacing from icons */
+}
+
+.dropdown-menu {
+    padding: 0.5rem;
+}
+
+.dropdown-item {
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.dropdown-item:active {
+    background-color: #e9ecef;
+    color: #212529;
+}
+
+.logout:hover {
+    background-color: #f8d7da;
+}

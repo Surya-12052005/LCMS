@@ -1,95 +1,57 @@
-{% block style %}
-<style>
-    .custom-shadow {
-        background-color: transparent;
-        box-shadow: none;
-        transition: all 0.2s ease;
-    }
+<!-- Sidebar -->
+    <div class="bg-white border-end vh-100 sticky-top" id="sidebar">
+        <script>
+            if (localStorage.getItem("sidebarStatus") === "collapsed") {
+                document.getElementById("sidebar").classList.add("collapsed");
+            }
+        </script>
 
-    .custom-shadow:hover {
-        background-color: #f1f3f5;
-        color: #000 !important;
-    }
+        <!-- <div class="sidebar-heading p-3 d-flex justify-content-between align-items-center">
+            <span class="text-truncate fw-bold logo-text text-dark">Brand</span>
+            <button class="btn" id="sidebarToggle">
+                <i class="bi bi-arrow-bar-left fs-5"></i>
+            </button>
+        </div> -->
 
-    .custom-shadow:active {
-        background-color: #e9ecef;
-    }
-
-    .custom-shadow:focus {
-        box-shadow: none !important;
-        outline: none;
-    }
-
-    .nav-link i {
-        font-size: 18px;
-    }
-</style>
-{% endblock %}
-
-<div class="bg-white border-end p-2 h-100" style="width: 250px">
-
-    <ul class="nav flex-column">
-
-        <li class="nav-item mt-2 mb-2">
-            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'case-list' %}">
-                <i class="bi bi-briefcase"></i> Cases
+        <div class="list-group list-group-flush">
+            <a href="{% url 'case:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'case' %}active{% endif %}" data-bs-toggle="tooltip" title="Cases">
+                <i class="bi bi-briefcase me-2"></i><span>Cases</span>
             </a>
-        </li>
 
-        <li class="nav-item mb-2">
-            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="#">
-                <i class="bi bi-calendar-event"></i> Hearings
+            <a href="{% url 'hearing:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'hearing' %}active{% endif %}">
+                <i class="bi bi-calendar-event me-2"></i><span>Hearings</span>
             </a>
-        </li>
 
-        <li class="nav-item mb-2">
-            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'client-list' %}">
-                <i class="bi bi-file-person"></i> Clients
+            <a href="{% url 'client:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'client' %}active{% endif %}" data-bs-toggle="tooltip" title="Clients">
+                <i class="bi bi-file-person me-2"></i><span>Clients</span>
             </a>
-        </li>
 
-        <li class="nav-item mb-2">
-            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'advocate-list' %}">
-                <i class="bi bi-people"></i> Advocates
+            <a href="{% url 'advocate:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'advocate' %}active{% endif %}" data-bs-toggle="tooltip" title="Advocates">
+                <i class="bi bi-people me-2"></i><span>Advocates</span>
             </a>
-        </li>
 
-        <li class="nav-item mb-2">
-            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'payments' %}">
-                <i class="bi bi-wallet2"></i> Payments
+            <a href="{% url 'expense:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'expense' %}active{% endif %}">
+                <i class="bi bi-currency-rupee me-2"></i><span>Expenses</span>
             </a>
-        </li>
 
-        <li class="nav-item mb-2">
-            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="#">
-                <i class="bi bi-currency-rupee"></i> Expenses
+            <a href="{% url 'payment:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'payment' %}active{% endif %}">
+                <i class="bi bi-wallet2 me-2"></i><span>Payments</span>
             </a>
-        </li>
 
-        <li class="nav-item mb-2">
-            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="#">
-                <i class="bi bi-card-text"></i> Case Types
+            <a href="{% url 'court:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'court' %}active{% endif %}" data-bs-toggle="tooltip" title="Courts">
+                <i class="bi bi-bank me-2"></i><span>Courts</span>
             </a>
-        </li>
 
-        <li class="nav-item mb-2">
-            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'court-list' %}">
-                <i class="bi bi-bank"></i> Courts
+            <a href="{% url 'case_type:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'case_type' %}active{% endif %}">
+                <i class="bi bi-card-text me-2"></i><span>Case Types</span>
             </a>
-        </li>
 
-        <li class="nav-item mb-2">
-            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="#">
-                <i class="bi bi-tag"></i> Expenses Types
+            <a href="{% url 'expense_type:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'expense_type' %}active{% endif %}">
+                <i class="bi bi-tag me-2"></i><span>Expenses Types</span>
             </a>
-        </li>
 
-        <li class="nav-item mb-2">
-            <a class="nav-link d-flex align-items-center gap-2 w-100 text-secondary fw-medium rounded-3 ms-2 px-3 py-2 custom-shadow" href="{% url 'calendar' %}">
-                <i class="bi bi-calendar3"></i> Calendar
+            <a href="{% url 'calendar' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'calendar' %}active{% endif %}">
+                <i class="bi bi-calendar3 me-2"></i><span>Calendar</span>
             </a>
-        </li>
-
-    </ul>
-
-</div>
+        </div>
+    </div>

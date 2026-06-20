@@ -1,28 +1,49 @@
 {% extends 'core/base.html' %}
+{% load static %}
 
-{% block title %}Dashboard | {{ user.username }}{% endblock %}
-
-{% block navbar %}
-    {% include 'core/components/navbar.html' %}
+{% block title %}
+Dashboard
 {% endblock %}
 
-{% block sidebar %}
-    {% include 'core/components/sidebar.html' %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'core/css/dashboard.css' %}">
 {% endblock %}
 
 {% block content %}
-    <h1 class="d-flex ">Welcome, {{ user.username }}!</h1>
-    <p>This is your dashboard.</p>
+<div class="d-flex" id="wrapper">
+
+    {% include 'core/components/sidebar.html' %}
+
+    <!-- Page Content Box -->
+    <div id="page-content-wrapper" class="w-100 bg-light">
+
+        {% include 'core/components/navbar.html' %}
+
+        <!-- Main Content -->
+        {% block main-content %}
+        <h2>Main Content Area</h2>
+        <!-- today_count, today_date, tomorrow_count, tomorrow_date , total_cases, active_cases are variables supplied by backend-->
+        <h4>
+            <p>TODAY'S CASES : <a href="/cases/?hearing_date={{ today_date }}"> {{today_count}} | {{today_date}} </a>
+            </p>
+        </h4>
+        <br>
+        <h4>
+            <p>TOMORROW'S CASES : <a href="/cases/?hearing_date={{ tomorrow_date }}"> {{tomorrow_count}} |
+                    {{tomorrow_date}}
+                </a></p>
+        </h4>
+        <br>
+        <h4>
+            <p>TOTAL CASES : <a href="/cases"> {{total_cases}} </a></p>
+            <p>ACTIVE CASES : <a href="/cases/?status=active"> {{active_cases}} </a></p>
+            <p>DECIDED CASES : <a href="/cases/?status=decided"> {{decided_cases}} </a></p>
+        </h4>
+        {% endblock %}
+    </div>
+</div>
 {% endblock %}
 
-{% block script-bottom %}
-<script>
-    function toggleSidebar() {
-        alert("Sidebar button clicked");
-    }
-
-    function showNotifications() {
-        alert("Notifications button clicked");
-    }
-</script>
+{% block js %}
+<script src="{% static 'core/js/dashboard.js' %}"></script>
 {% endblock %}
