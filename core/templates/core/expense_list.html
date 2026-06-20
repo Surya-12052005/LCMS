@@ -129,6 +129,7 @@
               <tr>
                 <th>Date</th>
                 <th>Case No.</th>
+                <th>Client</th>
                 <th>Expense Type</th>
                 <th>Amount</th>
                 <th>Reimbursable</th>
@@ -152,6 +153,7 @@
               >
                 <td>{{ expense.expense_date|date:"d M Y" }}</td>
                 <td>{{ expense.case.case_number }}</td>
+                <td>{{ expense.case.client_names }}</td>
                 <td>{{ expense.expense_type.name }}</td>
                 <td><strong>₹{{ expense.amount }}</strong></td>
                 <td>
@@ -173,7 +175,7 @@
               </tr>
               {% empty %}
               <tr>
-                <td colspan="7" class="text-center text-muted py-4">
+                <td colspan="8" class="text-center text-muted py-4">
                   <i class="bi bi-receipt" style="font-size: 32px;"></i>
                   <p class="mt-2 mb-0">No expenses found</p>
                 </td>

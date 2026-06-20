@@ -133,6 +133,7 @@
                 <th>Amount</th>
                 <th>Mode</th>
                 <th>Reference No.</th>
+                <th>Hearing</th>
                 <th></th>
               </tr>
             </thead>
@@ -147,6 +148,7 @@
                 data-mode="{{ payment.get_payment_mode_display }}"
                 data-reference="{{ payment.reference_number|default:'-' }}"
                 data-notes="{{ payment.notes|default:'-' }}"
+                data-hearing="{% if payment.hearing %}{{ payment.hearing.hearing_date|date:'d M Y' }} ({{ payment.hearing.get_purpose_display }}){% else %}-{% endif %}"
                 data-edit-url="{% url 'payment:update' payment.pk %}"
                 data-delete-url="{% url 'payment:delete' payment.pk %}"
               >
@@ -169,6 +171,13 @@
                 </td>
                 <td>{{ payment.reference_number|default:"-" }}</td>
                 <td>
+                  {% if payment.hearing %}
+                    <span class="text-muted small">{{ payment.hearing.hearing_date|date:"d M Y" }}</span>
+                  {% else %}
+                    <span class="text-muted">—</span>
+                  {% endif %}
+                </td>
+                <td>
                   <a href="{% url 'payment:update' payment.pk %}" class="btn btn-sm btn-light">
                     <i class="bi bi-pencil"></i>
                   </a>
@@ -179,7 +188,7 @@
               </tr>
               {% empty %}
               <tr>
-                <td colspan="7" class="text-center text-muted py-4">
+                <td colspan="8" class="text-center text-muted py-4">
                   <i class="bi bi-credit-card" style="font-size: 32px;"></i>
                   <p class="mt-2 mb-0">No payments found</p>
                 </td>
@@ -266,6 +275,9 @@
           <p class="detail-label">Reference No.</p>
           <p class="detail-value" id="detail-reference"></p>
 
+          <p class="detail-label">Linked Hearing</p>
+          <p class="detail-value" id="detail-hearing"></p>
+
           <p class="detail-label">Notes</p>
           <p class="detail-value" id="detail-notes"></p>
 
@@ -303,6 +315,7 @@
       document.getElementById('detail-client').textContent    = row.dataset.client;
       document.getElementById('detail-mode').textContent      = row.dataset.mode;
       document.getElementById('detail-reference').textContent = row.dataset.reference;
+      document.getElementById('detail-hearing').textContent   = row.dataset.hearing;
       document.getElementById('detail-notes').textContent     = row.dataset.notes;
       document.getElementById('detail-edit-btn').href         = row.dataset.editUrl;
       document.getElementById('detail-delete-btn').href       = row.dataset.deleteUrl;

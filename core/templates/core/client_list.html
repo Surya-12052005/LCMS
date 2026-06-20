@@ -93,11 +93,24 @@
       <div class="card stat-card p-3">
         <div class="d-flex justify-content-between">
           <div>
-            <small>Active Clients</small>
-            <h4>{{ active_clients }}</h4>
-            <small class="text-muted">{{ active_percent }}%</small>
+            <small>Referred Clients</small>
+            <h4>{{ referred_clients }}</h4>
+            <small class="text-muted">With a referral source</small>
           </div>
-          <i class="bi bi-check2-square text-success"></i>
+          <i class="bi bi-person-check text-success"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Added This Month</small>
+            <h4>{{ new_clients_count }}</h4>
+            <small class="text-muted">New clients this month</small>
+          </div>
+          <i class="bi bi-calendar-plus text-warning"></i>
         </div>
       </div>
     </div>
@@ -137,7 +150,7 @@
                 <td>{{ client.name }}</td>
                 <td>{{ client.phone|default:"-" }}</td>
                 <td>{{ client.email|default:"-" }}</td>
-                <td>{{ client.address|default:"-" }}</td>
+                <td>{{ client.address|default:"-"|truncatechars:30 }}</td>
                 <td>{{ client.referred_person|default:"-" }}</td>
                 <td>
                   <a href="{% url 'client:update' client.pk %}" class="btn btn-sm btn-light">
