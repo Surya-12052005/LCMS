@@ -7,7 +7,6 @@ urlpatterns = [
     path('login/', auth.CustomLoginView.as_view(), name='login'),
     path('logout/', auth.CustomLogoutView.as_view(), name='logout'),
     path('signup/', auth.SignUpView.as_view(), name='signup'),
-    path('calendar/', auth.calendar, name='calendar'),
     path('cases/', include('core.urls.case')),
     path('clients/', include(('core.urls.client', 'client'), namespace='client')),
     path('advocates/', include('core.urls.advocate')),
