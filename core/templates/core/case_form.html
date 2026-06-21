@@ -1,22 +1,51 @@
 {% extends 'core/dashboard.html' %}
 
 {% block title %}
-{% if object %}
-Update
-{% else %}
-Create
-{% endif %}
-Case | LCMS
+{% if object %}Update{% else %}Create{% endif %} Case | LCMS
 {% endblock %}
+
 {% block style %}
 <style>
     .card {
         border-radius: 12px;
+        border: none;
     }
 
     .section-title {
         font-weight: 600;
-        margin-bottom: 15px;
+        margin-bottom: 18px;
+        font-size: 15px;
+        color: #444;
+    }
+
+    .form-label {
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    /* 🔥 MAKE ALL FIELDS SAME */
+    input,
+    select,
+    textarea {
+        width: 100% !important;
+        border-radius: 8px !important;
+        height: 44px;
+        border: 1px solid #ced4da;
+        padding: 8px 10px;
+    }
+
+    select {
+        height: 44px;
+    }
+
+    textarea {
+        height: auto;
+        min-height: 100px;
+    }
+
+    .row.g-3>div {
+        display: flex;
+        flex-direction: column;
     }
 </style>
 {% endblock %}
@@ -25,17 +54,17 @@ Case | LCMS
 <div class="container py-4">
 
     <!-- HEADER -->
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <div>
-            <h4 class="mb-0">Create Case</h4>
-            <small class="text-muted">Enter case details</small>
-        </div>
+    <div class="mb-4">
+        <h4 class="mb-1">
+            {% if object %}Update{% else %}Create{% endif %} Case
+        </h4>
+        <small class="text-muted">Enter case details</small>
     </div>
 
     <form method="POST">
         {% csrf_token %}
 
-        <div class="card p-4 shadow-sm">
+        <div class="card shadow-sm p-4 bg-white">
 
             <!-- BASIC -->
             <div class="section-title">Basic Information</div>
@@ -43,99 +72,59 @@ Case | LCMS
             <div class="row g-3">
 
                 <div class="col-md-4">
-                    <label for="{{ form.client.id_for_label }}" class="form-label ">
-                        Client*
-                    </label>
+                    <label class="form-label">Client*</label>
                     {{ form.client }}
-                    {% for error in form.client.errors %}
-                    <div class="text-danger small mt-1"> {{ error }}
-                    </div>
-                    {% endfor %}
                 </div>
 
                 <div class="col-md-4">
-                    <label for="{{ form.court.id_for_label }}" class="form-label ">
-                        Court*
-                    </label>
+                    <label class="form-label">Court*</label>
                     {{ form.court }}
-                    {% for error in form.court.errors %}
-                    <div class="text-danger small mt-1">
-                        {{ error }}
-                    </div>
-                    {% endfor %}
                 </div>
 
                 <div class="col-md-4">
-                    <label for="{{ form.advocate.id_for_label }}" class="form-label ">
-                        Advocate*
-                    </label>
+                    <label class="form-label">Advocate*</label>
                     {{ form.advocate }}
-                    {% for error in form.advocate.errors %}
-                    <div class="text-danger small mt-1">
-                        {{ error }}
-                    </div>
-                    {% endfor %}
                 </div>
 
                 <div class="col-md-4">
-                    <label>CNR Number</label>
-                    <input name="cnr_number" class="form-control">
+                    <label class="form-label">CNR Number</label>
+                    {{ form.cnr_number }}
                 </div>
 
                 <div class="col-md-4">
-                    <label>Case Number *</label>
-                    <input name="case_number" class="form-control">
+                    <label class="form-label">Case Number</label>
+                    {{ form.case_number }}
                 </div>
 
                 <div class="col-md-4">
-                    <label>File Name</label>
-                    <input name="file_name" class="form-control">
-                </div>
-                <div class="col-md-4">
-                    <label>Filing Date</label>
-                    <input type="date" name="filing_date" class="form-control">
+                    <label class="form-label">File Name</label>
+                    {{ form.file_name }}
                 </div>
 
                 <div class="col-md-4">
-                    <label>Under Section</label>
-                    <input name="under_section" class="form-control">
-                </div>
-                <div class="col-md-4">
-                    <label>Status</label>
-                    <select name="status" class="form-select">
-                        <option>Active</option>
-                        <option>Closed</option>
-                    </select>
+                    <label class="form-label">Filing Date</label>
+                    {{ form.filing_date }}
                 </div>
 
                 <div class="col-md-4">
-                    <label for="{{ form.case_type.id_for_label }}" class="form-label ">
-                        Case Type*
-                    </label>
+                    <label class="form-label">Under Section</label>
+                    {{ form.under_section }}
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Status</label>
+                    {{ form.status }}
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Case Type*</label>
                     {{ form.case_type }}
-                    {% for error in form.case_type.errors %}
-                    <div class="text-danger small mt-1">
-                        {{ error }}
-                    </div>
-                    {% endfor %}
                 </div>
 
-                <div class="col-md-4">
-                    <label for="{{ form.client_side.id_for_label }}" class="form-label ">
-                        Client Side*
-                    </label>
+                <div class="col-md-6">
+                    <label class="form-label">Client Side*</label>
                     {{ form.client_side }}
-                    {% for error in form.client_side.errors %}
-                    <div class="text-danger small mt-1">
-                        {{ error }}
-                    </div>
-                    {% endfor %}
                 </div>
-
-
-
-
-
 
             </div>
 
@@ -145,24 +134,17 @@ Case | LCMS
             <div class="section-title">Police & FIR</div>
 
             <div class="row g-3">
+
                 <div class="col-md-6">
-                    <label for="{{ form.police_station.id_for_label }}" class="form-label ">
-                        Police Station*
-                    </label>
+                    <label class="form-label">Police Station*</label>
                     {{ form.police_station }}
-                    {% for error in form.police_station.errors %}
-                    <div class="text-danger small mt-1">
-                        {{ error }}
-                    </div>
-                    {% endfor %}
                 </div>
 
                 <div class="col-md-6">
-                    <label>FIR Number</label>
-                    <div class="mt-2">
-                        <input name="fir_number" class="form-control">
-                    </div>
+                    <label class="form-label">FIR Number</label>
+                    <input type="text" name="fir_number">
                 </div>
+
             </div>
 
             <hr>
@@ -171,56 +153,95 @@ Case | LCMS
             <div class="section-title">Opposing Party</div>
 
             <div class="row g-3">
+
+                <!-- Opposing Party Name -->
                 <div class="col-md-4">
-                    <input name="opposing_party_name" placeholder="Party name" class="form-control">
+                    <label class="form-label">
+                        Opposing Party Name
+                    </label>
+                    {{ form.opposing_party_name }}
+                    {% for error in form.opposing_party_name.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
                 </div>
+
+                <!-- Opposing Counsel Name -->
                 <div class="col-md-4">
-                    <input name="opposing_counsel_name" placeholder="Counsel name" class="form-control">
+                    <label class="form-label">
+                        Counsel Name
+                    </label>
+                    {{ form.opposing_counsel_name }}
+                    {% for error in form.opposing_counsel_name.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
                 </div>
+
+                <!-- Opposing Counsel Phone -->
                 <div class="col-md-4">
-                    <input name="opposing_counsel_phone" placeholder="Phone" class="form-control">
+                    <label class="form-label">
+                        Counsel Phone
+                    </label>
+                    {{ form.opposing_counsel_phone }}
+                    {% for error in form.opposing_counsel_phone.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
                 </div>
+
             </div>
-
-            <hr>
-
             <!-- BILLING -->
             <div class="section-title">Billing</div>
 
             <div class="mb-3">
-                <input type="radio" name="billing_type" value="fixed" checked onclick="toggleBilling()"> Fixed Fee
-                <input type="radio" name="billing_type" value="hearing" onclick="toggleBilling()"> Per Hearing
+                <label class="me-3">
+                    <input type="radio" name="billing_type" value="fixed" checked onclick="toggleBilling()"> Fixed Fee
+                </label>
+                <label>
+                    <input type="radio" name="billing_type" value="hearing" onclick="toggleBilling()"> Per Hearing
+                </label>
             </div>
 
             <div class="row g-3">
+
                 <div class="col-md-6" id="fixedDiv">
-                    <label>Fixed Amount</label>
-                    <input type="number" name="fixed_amount" class="form-control" value="0">
+                    <label class="form-label">Fixed Amount</label>
+                    <input type="number" name="fixed_amount" value="0">
                 </div>
 
                 <div class="col-md-6" id="hearingDiv">
-                    <label>Per Hearing Amount</label>
-                    <input type="number" name="per_hearing_amount" class="form-control" value="0">
+                    <label class="form-label">Per Hearing Amount</label>
+                    <input type="number" name="per_hearing_amount" value="0">
                 </div>
+
             </div>
 
             <hr>
 
             <!-- NOTES -->
-            <textarea name="notes" class="form-control" placeholder="Notes..."></textarea>
+            <div class="mb-3">
+                <label class="form-label">Notes</label>
+                <textarea name="notes" placeholder="Notes..."></textarea>
+            </div>
 
-            <div class="text-end mt-3">
-                <a href="{% url 'case-list' %}" class="btn btn-secondary me-2">
+            <!-- ACTIONS -->
+            <div class="text-end">
+                <a href="{% url 'case:list' %}" class="btn btn-light border me-2">
                     Cancel
                 </a>
-                 <button type="submit" class="btn btn-primary">
+
+                <button type="submit" class="btn btn-primary px-4">
                     {% if object %}Update{% else %}Create{% endif %} Case
                 </button>
             </div>
+
         </div>
     </form>
 </div>
-
 {% endblock %}
 
 {% block script %}
@@ -235,8 +256,6 @@ Case | LCMS
             (type === "hearing") ? "block" : "none";
     }
 
-    // init
     toggleBilling();
 </script>
-
 {% endblock %}
