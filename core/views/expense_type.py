@@ -4,11 +4,13 @@ from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import ExpenseTypeForm
 from core.models import ExpenseType
+from core.utils import DEFAULT_PAGINATE_BY
 
 
 class ExpenseTypeListView(LoginRequiredMixin, ListView):
     model = ExpenseType
     context_object_name = 'expense_types'
+    paginate_by = DEFAULT_PAGINATE_BY
 
     def get_queryset(self):
         return self.request.user.expense_types.all()

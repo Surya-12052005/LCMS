@@ -4,11 +4,13 @@ from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import CourtForm
 from core.models import Court
+from core.utils import DEFAULT_PAGINATE_BY
 
 
 class CourtListView(LoginRequiredMixin, ListView):
     model = Court
     context_object_name = 'courts'
+    paginate_by = DEFAULT_PAGINATE_BY
 
     def get_queryset(self):
         return self.request.user.courts.all()

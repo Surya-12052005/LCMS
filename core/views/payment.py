@@ -4,14 +4,16 @@ from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import PaymentForm
 from core.models import Payment
+from core.utils import DEFAULT_PAGINATE_BY
 
 
 class PaymentListView(LoginRequiredMixin, ListView):
     model = Payment
     context_object_name = 'payments'
+    paginate_by = DEFAULT_PAGINATE_BY
 
     def get_queryset(self):
-        return self.request.user.payments.all()
+        return self.request.user.payments.select_related('case', 'hearing').all()
 
 
 class PaymentCreateView(LoginRequiredMixin, CreateView):
@@ -38,7 +40,7 @@ class PaymentUpdateView(LoginRequiredMixin, UpdateView):
         kwargs = super().get_form_kwargs()
         kwargs['user'] = self.request.user
         return kwargs
-    
+
     def get_queryset(self):
         return self.request.user.payments.all()
 
