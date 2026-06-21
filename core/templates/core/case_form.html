@@ -1,38 +1,261 @@
 {% extends 'core/dashboard.html' %}
 
 {% block title %}
-    {% if object %}
-        Update
-    {% else %}
-        Create
-    {% endif %}
-        Case | LCMS
+{% if object %}Update{% else %}Create{% endif %} Case | LCMS
+{% endblock %}
+
+{% block style %}
+<style>
+    .card {
+        border-radius: 12px;
+        border: none;
+    }
+
+    .section-title {
+        font-weight: 600;
+        margin-bottom: 18px;
+        font-size: 15px;
+        color: #444;
+    }
+
+    .form-label {
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+
+    /* 🔥 MAKE ALL FIELDS SAME */
+    input,
+    select,
+    textarea {
+        width: 100% !important;
+        border-radius: 8px !important;
+        height: 44px;
+        border: 1px solid #ced4da;
+        padding: 8px 10px;
+    }
+
+    select {
+        height: 44px;
+    }
+
+    textarea {
+        height: auto;
+        min-height: 100px;
+    }
+
+    .row.g-3>div {
+        display: flex;
+        flex-direction: column;
+    }
+</style>
 {% endblock %}
 
 {% block main-content %}
-<h1>
-    {% if object %}
-        Update
-    {% else %}
-        Create
-    {% endif %}
-        Case
-</h1>
+<div class="container py-4">
 
-Frontend Team<br>
-Access case related field by . dot operator followed by name of field<br>
-Check case model in models.py for field names<br>
+    <!-- HEADER -->
+    <div class="mb-4">
+        <h4 class="mb-1">
+            {% if object %}Update{% else %}Create{% endif %} Case
+        </h4>
+        <small class="text-muted">Enter case details</small>
+    </div>
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">
-        {% if object %}
-            Update
-        {% else %}
-            Create
-        {% endif %}
-            Case
-    </button>
-</form>
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="card shadow-sm p-4 bg-white">
+
+            <!-- BASIC -->
+            <div class="section-title">Basic Information</div>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <label class="form-label">Client*</label>
+                    {{ form.client }}
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Court*</label>
+                    {{ form.court }}
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Advocate*</label>
+                    {{ form.advocate }}
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">CNR Number</label>
+                    {{ form.cnr_number }}
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Case Number</label>
+                    {{ form.case_number }}
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">File Name</label>
+                    {{ form.file_name }}
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Filing Date</label>
+                    {{ form.filing_date }}
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Under Section</label>
+                    {{ form.under_section }}
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Status</label>
+                    {{ form.status }}
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Case Type*</label>
+                    {{ form.case_type }}
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">Client Side*</label>
+                    {{ form.client_side }}
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- POLICE -->
+            <div class="section-title">Police & FIR</div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label">Police Station*</label>
+                    {{ form.police_station }}
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label">FIR Number</label>
+                    <input type="text" name="fir_number">
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- OPPOSING -->
+            <div class="section-title">Opposing Party</div>
+
+            <div class="row g-3">
+
+                <!-- Opposing Party Name -->
+                <div class="col-md-4">
+                    <label class="form-label">
+                        Opposing Party Name
+                    </label>
+                    {{ form.opposing_party_name }}
+                    {% for error in form.opposing_party_name.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Opposing Counsel Name -->
+                <div class="col-md-4">
+                    <label class="form-label">
+                        Counsel Name
+                    </label>
+                    {{ form.opposing_counsel_name }}
+                    {% for error in form.opposing_counsel_name.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Opposing Counsel Phone -->
+                <div class="col-md-4">
+                    <label class="form-label">
+                        Counsel Phone
+                    </label>
+                    {{ form.opposing_counsel_phone }}
+                    {% for error in form.opposing_counsel_phone.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                    {% endfor %}
+                </div>
+
+            </div>
+            <!-- BILLING -->
+            <div class="section-title">Billing</div>
+
+            <div class="mb-3">
+                <label class="me-3">
+                    <input type="radio" name="billing_type" value="fixed" checked onclick="toggleBilling()"> Fixed Fee
+                </label>
+                <label>
+                    <input type="radio" name="billing_type" value="hearing" onclick="toggleBilling()"> Per Hearing
+                </label>
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-md-6" id="fixedDiv">
+                    <label class="form-label">Fixed Amount</label>
+                    <input type="number" name="fixed_amount" value="0">
+                </div>
+
+                <div class="col-md-6" id="hearingDiv">
+                    <label class="form-label">Per Hearing Amount</label>
+                    <input type="number" name="per_hearing_amount" value="0">
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- NOTES -->
+            <div class="mb-3">
+                <label class="form-label">Notes</label>
+                <textarea name="notes" placeholder="Notes..."></textarea>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="text-end">
+                <a href="{% url 'case:list' %}" class="btn btn-light border me-2">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary px-4">
+                    {% if object %}Update{% else %}Create{% endif %} Case
+                </button>
+            </div>
+
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    function toggleBilling() {
+        let type = document.querySelector('input[name="billing_type"]:checked').value;
+
+        document.getElementById("fixedDiv").style.display =
+            (type === "fixed") ? "block" : "none";
+
+        document.getElementById("hearingDiv").style.display =
+            (type === "hearing") ? "block" : "none";
+    }
+
+    toggleBilling();
+</script>
 {% endblock %}
