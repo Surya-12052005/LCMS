@@ -49,9 +49,5 @@
             <a href="{% url 'expense_type:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'expense_type' %}active{% endif %}" data-bs-toggle="tooltip" title="Expense Types">
                 <i class="bi bi-tag me-2"></i><span>Expense Types</span>
             </a>
-
-            <!-- <a href="{% url 'calendar' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'calendar' %}active{% endif %}">
-                <i class="bi bi-calendar3 me-2"></i><span>Calendar</span>
-            </a> -->
         </div>
     </div>
