@@ -1,26 +1,255 @@
-{% extends 'core/dashboard.html' %}
-
+{% extends "core/dashboard.html" %}
+{% load static %}
 {% block title %}Cases | LCMS{% endblock %}
 
+{% block style %}
+<style>
+  .card {
+    border-radius: 12px;
+  }
+
+  .stat-card i {
+    font-size: 22px;
+  }
+
+  .table td,
+  .table th {
+    vertical-align: middle;
+  }
+
+  .badge {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+  }
+</style>
+{% endblock %}
+
 {% block main-content %}
-<h1>My Cases</h1>
+ {% csrf_token %}
+<div class="container-fluid">
 
-<a href="{% url 'case-create' %}" class="btn btn-primary btn-sm">New case</a>
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold mb-0">Cases</h3>
+      <small class="text-muted">Manage all cases and their progress.</small>
+    </div>
+    <a href="{% url 'case:create' %}" class="btn btn-primary">
+      + Add New Case
+    </a>
+  </div>
 
-<br><br>Frontend Team<br>
-Access case related field by . dot operator followed by name of field<br>
-Check case model in models.py for field names<br>
-<ul>
-    {% for case in cases %}
-        <li>{{ case }}</li>
-        <a href="{% url 'case-update' case.pk %}" class="btn btn-outline-success btn-sm"><i class="bi bi-pencil-square"></i></a>
-        <a href="{% url 'case-delete' case.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
-        <!-- <form method="post" action="{% url 'case-delete' case.pk %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
-        </form> -->
-    {% empty %}
-        <li>No case found.</li>
-    {% endfor %}
-</ul>
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Total Cases</small>
+            <h4>{{ total_cases }}</h4>
+            <small class="text-muted">All cases</small>
+          </div>
+          <i class="bi bi-folder text-primary"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Active Cases</small>
+            <h4>{{ active_cases }}</h4>
+            <small class="text-muted">{{ case_active_percent }}%</small>
+          </div>
+          <i class="bi bi-check2-square text-success"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Decided Cases</small>
+            <h4>{{ decided_cases }}</h4>
+            <small class="text-muted">{{ case_decided_percent }}%</small>
+          </div>
+          <i class="bi bi-clock text-warning"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filters REIMPLEMENTATION INCOMPLETE--> 
+  <!-- <form method="GET">
+    <div class="card p-3 mb-4">
+      <div class="row g-2">
+
+        <div class="col-md-4">
+          <input type="text" name="search" value="{{ request.GET.search }}" class="form-control"
+            placeholder="Search cases by title, client, or case no...">
+        </div>
+
+        <div class="col-md-2">
+          <select name="status" class="form-select">
+            <option value="">All Status</option>
+            {% for key, value in status_choices %}
+            <option value="{{ key }}" {% if request.GET.status == key %}selected{% endif %}>
+              {{ value }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <select name="case_type" class="form-select">
+            <option value="">All Case Types</option>
+            {% for case_type in case_types %}
+            <option value="{{ case_type.id }}" {% if request.GET.case_type == case_type.id|stringformat:"s" %}selected{% endif %}>
+              {{ case_type.name }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <select name="court" class="form-select">
+            <option value="">{{ form.court }}</option>
+           {% for court in courts %}
+            <option value="{{ court.id }}" {% if request.GET.court == court.id|stringformat:"s" %}selected{% endif %}>
+              {{ court.name }}
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-md-2">
+          <button class="btn btn-dark w-100">Filter</button>
+        </div>
+
+      </div>
+    </div>
+  </form> -->
+
+  <div class="row">
+
+    <!-- Table -->
+    <div class="col-lg-9">
+      <div class="card p-3">
+
+        <div class="table-responsive">
+          <table class="table align-middle">
+
+            <thead class="table-light">
+              <tr>
+                <th>Case No</th>
+                <th>Case Type</th>
+                <th>Court</th>
+                <th>Advocate</th>
+                <th>Client</th>
+                <th>Opposing Party</th>
+                <th>Status</th>
+                <th>Next Hearing</th>
+                <th></th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for case in cases %}
+              <tr>
+                <td>{{ case.case_number }}</td>
+                <td>{{ case.case_type.name|default:"-" }}</td>
+                <td>{{ case.court.name|default:"-" }}</td>
+                <td>
+                  {{ case.advocate_names }}
+                </td>
+                <td>
+                  {{ case.client_names }}
+                </td>
+                <td>{{ case.opposing_party_name|default:"-" }}</td>
+
+                <td>
+                  {% if case.status == "active" %}
+                  <span class="badge bg-success">Active</span>
+                  {% elif case.status == "decided" %}
+                  <span class="badge bg-warning text-dark">Decided</span>
+                  {% else %}
+                  <span class="badge bg-secondary">Unknown</span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  {% if case.upcoming_hearing %}
+                    {{ case.upcoming_hearing|date:"d M Y" }} <br>
+                    <small class="text-muted">
+                      <!-- Note: upcoming_hearing is just a date, so time will not be available unless annotated -->
+                    </small>
+                  {% else %}
+                    <span class="text-muted">No hearing scheduled</span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  <li class="d-flex align-items-center gap-2" id="case-row-{{ case.pk }}">
+                  <a href="{% url 'case:update' case.pk %}" class="btn btn-sm btn-light">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                  {% include "core/components/pop_up.html" with object=case type_name="case" object_label=case.title delete_url_name="case:delete" %}
+                  </li>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="8" class="text-center text-muted">
+                  No cases found
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+
+          </table>
+        </div>
+
+       
+
+      </div>
+    </div>
+
+    <!-- Sidebar IMPLEMENTATION INCOMPLETE-->
+    <!-- <div class="col-lg-3">
+      <div class="card p-3">
+
+        {% if selected_case %}
+        <h6 class="fw-bold">{{ selected_case.title }}</h6>
+        <small class="text-muted">{{ selected_case.case_no }}</small>
+
+        <hr>
+
+        <p><strong>Client:</strong><br>{{ selected_case.client.name }}</p>
+        <p><strong>Advocate:</strong><br>{{ selected_case.advocate.name }}</p>
+        <p><strong>Court:</strong><br>{{ selected_case.court.name }}</p>
+        <p><strong>Case Type:</strong><br>{{ selected_case.case_type.name }}</p>
+        <p><strong>Filed On:</strong><br>{{ selected_case.filed_on }}</p>
+        <p><strong>Next Hearing:</strong><br>{{ selected_case.next_hearing }}</p>
+
+        <a href="{% url 'case:update' selected_case.pk %}" class="btn btn-outline-primary w-100">
+          View Full Details
+        </a>
+        {% else %}
+        <p class="text-muted text-center">Select a case to view details</p>
+        {% endif %}
+
+      </div>
+    </div> -->
+
+     
+
+  </div>
+
+</div>
+
+
+    {% include "core/components/pagination.html" %}
 {% endblock %}

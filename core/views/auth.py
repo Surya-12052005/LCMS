@@ -38,11 +38,3 @@ class SignUpView(CreateView):
         if request.user.is_authenticated:
             return redirect('index')
         return super().dispatch(request, *args, **kwargs)
-
-
-def payments(request):
-    return render(request, 'core/payments.html')
-
-
-def calendar(request):
-    return render(request, 'core/calendar.html')

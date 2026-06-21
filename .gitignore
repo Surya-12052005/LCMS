@@ -209,3 +209,4 @@ __marimo__/
 # Agents memory
 gemini.md
 claude.md
+.agents/

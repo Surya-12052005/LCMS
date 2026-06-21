@@ -232,7 +232,7 @@ class CaseAdmin(admin.ModelAdmin):
 
     @admin.display(description='Clients')
     def get_clients(self, obj):
-        return ", ".join([c.name for c in obj.clients.all()])
+        return ', '.join([c.name for c in obj.clients.all()])
 
     # Custom Display Methods
     @admin.display(description='Status')
@@ -255,10 +255,11 @@ class CaseAdmin(admin.ModelAdmin):
     def next_hearing_date(self, obj):
         h = obj.next_hearing
         if h:
+            purpose_str = h.next_purpose or h.get_purpose_display()
             return format_html(
                 '<strong>{}</strong><br/><small style="color:#666">{}</small>',
-                h.hearing_date.strftime('%d %b %Y'),
-                h.get_purpose_display(),
+                h.next_date.strftime('%d %b %Y'),
+                purpose_str,
             )
         return '—'
 

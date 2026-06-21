@@ -11,6 +11,10 @@ from core.models import (
     Client,
     ClientSide,
     Court,
+    Expense,
+    ExpenseType,
+    Hearing,
+    Payment,
     PoliceStation,
 )
 
@@ -245,3 +249,103 @@ class AdvocateForm(forms.ModelForm):
     class Meta:
         model = Advocate
         exclude = ['user']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        for field in self.fields.values():
+            field.widget.attrs.update({'class': 'form-control'})
+
+        if 'address' in self.fields:
+            self.fields['address'].widget.attrs.update(
+                {'class': 'form-control', 'rows': 3}
+            )
+
+
+class ExpenseForm(forms.ModelForm):
+    class Meta:
+        model = Expense
+        exclude = ['user']
+        widgets = {
+            'case': forms.Select(attrs={'class': 'form-select', 'id': 'id_case'}),
+            'expense_type': forms.Select(
+                attrs={'class': 'form-select', 'id': 'id_expense_type'}
+            ),
+            'amount': forms.NumberInput(
+                attrs={
+                    'class': 'form-control',
+                    'step': '0.01',
+                    'min': '0',
+                    'placeholder': '0.00',
+                    'id': 'id_amount',
+                }
+            ),
+            'expense_date': forms.DateInput(
+                attrs={'class': 'form-control', 'type': 'date', 'id': 'id_expense_date'}
+            ),
+            'description': forms.Textarea(
+                attrs={
+                    'class': 'form-control',
+                    'rows': 4,
+                    'maxlength': 300,
+                    'placeholder': 'Enter expense description',
+                    'id': 'id_description',
+                }
+            ),
+            'is_reimbursable': forms.CheckboxInput(
+                attrs={'class': 'form-check-input', 'id': 'id_is_reimbursable'}
+            ),
+        }
+
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop('user')
+        super().__init__(*args, **kwargs)
+        self.fields['case'].queryset = Case.objects.filter(user=user)
+        self.fields['expense_type'].queryset = ExpenseType.objects.filter(user=user)
+
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop('user')
+        super().__init__(*args, **kwargs)
+
+        self.fields['case'].queryset = Case.objects.filter(user=user)
+        self.fields['expense_type'].queryset = ExpenseType.objects.filter(user=user)
+
+
+class HearingForm(forms.ModelForm):
+    class Meta:
+        model = Hearing
+        exclude = ['user']
+
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop('user')
+        super().__init__(*args, **kwargs)
+
+        self.fields['case'].queryset = Case.objects.filter(user=user)
+
+
+class ExpenseTypeForm(forms.ModelForm):
+    class Meta:
+        model = ExpenseType
+        exclude = ['user']
+
+
+class CaseTypeForm(forms.ModelForm):
+    class Meta:
+        model = CaseType
+        exclude = ['user']
+
+
+class PaymentForm(forms.ModelForm):
+    class Meta:
+        model = Payment
+        exclude = ['user']
+        widgets = {
+            'payment_date': forms.DateInput(attrs={'type': 'date'}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        user = kwargs.pop('user')
+        super().__init__(*args, **kwargs)
+
+        self.fields['case'].queryset = Case.objects.filter(user=user)
+        self.fields['hearing'].queryset = Hearing.objects.filter(user=user)

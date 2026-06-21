@@ -1,26 +1,167 @@
 {% extends 'core/dashboard.html' %}
-
 {% block title %}Courts | LCMS{% endblock %}
 
 {% block main-content %}
-<h1>My Courts</h1>
 
-<a href="{% url 'court-create' %}" class="btn btn-primary btn-sm">New court</a>
+<div class="bg-light">
+<div class="d-flex h-100 bg-light">
 
-<br><br>Frontend Team<br>
+    <!-- Main Content -->
+    <div class="flex-grow-1 d-flex flex-column">
+
+        <!-- Page Body -->
+        <div class="p-4 overflow-auto">
+
+            <!-- Heading -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="bg-primary rounded p-3 text-white">
+                        <i class="bi bi-bank fs-2"></i>
+                    </div>
+
+                    <div>
+                        <h1 class="fw-bold mb-1">My Courts</h1>
+                        <p class="text-secondary mb-0">
+                            Manage court information, locations and associated details.
+                        </p>
+                    </div>
+
+                </div>
+
+                <button class="btn btn-primary">
+                    <a href="{% url 'court:create' %}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-plus-lg me-2"></i>Add court</a>
+                </button>
+
+            </div>
+
+            <!-- Statistics -->
+            <div class="row g-4 mb-4">
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <div class="bg-primary-subtle rounded p-3">
+                                <i class="bi bi-bank text-primary fs-3"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted">Total Courts</small>
+                                <h2 class="fw-bold mb-0"> Line 52 <!-- Backend data --></h2>
+                                <small class="text-muted">Courts added</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <div class="bg-success-subtle rounded p-3">
+                                <i class="bi bi-geo-alt text-success fs-3"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted">Cities Covered</small>
+                                <h2 class="fw-bold mb-0">Line 67 <!-- Backend data --></h2>
+                                <small class="text-muted">Across all states</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <div class="bg-warning-subtle rounded p-3">
+                                <i class="bi bi-building text-warning fs-3"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted">Active Courts</small>
+                                <h2 class="fw-bold mb-0">Line 82 <!-- Backend data --></h2>
+                                <small class="text-muted">Currently Active</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body d-flex align-items-center gap-3">
+                            <div class="bg-danger-subtle rounded p-3">
+                                <i class="bi bi-trash text-danger fs-3"></i>
+                            </div>
+                            <div>
+                                <small class="text-muted">Inactive Courts</small>
+                                <h2 class="fw-bold mb-0">Line 97 <!-- Backend data --></h2>
+                                <small class="text-muted">Currently Inactive</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Court Table -->
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body">
+
+                    {% include 'core/components/search.html' %}
+
+                    <div class="table-responsive">
+
+                        <table class="table align-middle">
+
+                            <thead class="table-light">
+                                <tr>
+                                    <th>COURT NAME</th>
+                                    <th>COURT CODE</th>
+                                    <th>CITY</th>
+                                    <th>STATE</th>
+                                    <th>ADDRESS</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <!-- backend data needed -->
+                                    line below 156
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+<!-- <br>
 Access court related field by . dot operator followed by name of field<br>
-Check court model in models.py for field names<br>
+Check court model in models.py for field names<br> -->
 <ul>
     {% for court in courts %}
         <li>{{ court }}</li>
-        <a href="{% url 'court-update' court.pk %}" class="btn btn-outline-success btn-sm"><i class="bi bi-pencil-square"></i></a>
-        <a href="{% url 'court-delete' court.pk %}" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></a>
-        <!-- <form method="post" action="{% url 'court-delete' court.pk %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-danger btn-sm"><i class="bi bi-trash"></i></button>
-        </form> -->
+        <li class="d-flex align-items-center gap-2" id="court-row-{{ court.pk }}">
+        <a href="{% url 'court:update' court.pk %}" class="btn btn-outline-success btn-sm"><i class="bi bi-pencil-square"></i></a>
+        
+        {% include "core/components/pop_up.html" with object=court type_name="court" object_label=court.name delete_url_name="court:delete" %}
+        
+        </li> 
     {% empty %}
-        <li>No court found.</li>
+        <!-- <li>No court found.</li> -->
     {% endfor %}
 </ul>
+
+    {% include "core/components/pagination.html" %}
 {% endblock %}

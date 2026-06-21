@@ -142,7 +142,9 @@ class CaseType(models.Model):
         verbose_name = 'Case Type'
         verbose_name_plural = 'Case Types'
         constraints = [
-            models.UniqueConstraint(fields=['user', 'name'], name='unique_case_type_name')
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_case_type_name'
+            )
         ]
 
     def __str__(self):
@@ -167,7 +169,9 @@ class ClientSide(models.Model):
         verbose_name = 'Client Side'
         verbose_name_plural = 'Client Sides'
         constraints = [
-            models.UniqueConstraint(fields=['user', 'name'], name='unique_client_side_name')
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_client_side_name'
+            )
         ]
 
     def __str__(self):
@@ -192,7 +196,9 @@ class PoliceStation(models.Model):
         verbose_name = 'Police Station'
         verbose_name_plural = 'Police Stations'
         constraints = [
-            models.UniqueConstraint(fields=['user', 'name'], name='unique_police_station_name')
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_police_station_name'
+            )
         ]
 
     def __str__(self):
@@ -224,10 +230,8 @@ class Case(models.Model):
     )
 
     # ---- core ----
-    clients = models.ManyToManyField(
-        Client, through='CaseClient', related_name='cases'
-    )
-    court = models.ForeignKey(Court, on_delete=models.PROTECT, related_name='cases')
+    clients = models.ManyToManyField(Client, through='CaseClient', related_name='cases')
+    court = models.ForeignKey(Court, on_delete=models.CASCADE, related_name='cases')
     advocates = models.ManyToManyField(
         Advocate, through='CaseAdvocate', related_name='cases'
     )
@@ -242,8 +246,8 @@ class Case(models.Model):
         blank=True,
         null=True,
     )
-    case_type = models.ForeignKey(CaseType, on_delete=models.PROTECT)
-    client_side = models.ForeignKey(ClientSide, on_delete=models.PROTECT)
+    case_type = models.ForeignKey(CaseType, on_delete=models.CASCADE)
+    client_side = models.ForeignKey(ClientSide, on_delete=models.CASCADE)
     filing_date = models.DateField(blank=True, null=True)
     status = models.CharField(max_length=15, choices=STATUS_CHOICES, default='active')
     under_section = models.CharField(
@@ -251,7 +255,7 @@ class Case(models.Model):
         blank=True,
     )
     police_station = models.ForeignKey(
-        PoliceStation, on_delete=models.PROTECT, blank=True, null=True
+        PoliceStation, on_delete=models.CASCADE, blank=True, null=True
     )
     fir_number = models.CharField(
         max_length=20, blank=True, null=True, verbose_name='FIR number'
@@ -311,12 +315,12 @@ class Case(models.Model):
 
     def __str__(self):
         clients = self.clients.all()
-        client_name = clients[0].name if clients else "N/A"
+        client_name = clients[0].name if clients else 'N/A'
         advocates = self.advocates.all()
-        advocate_name = advocates[0].name if advocates else "N/A"
-        opp_party = self.opposing_party_name or "N/A"
+        advocate_name = advocates[0].name if advocates else 'N/A'
+        opp_party = self.opposing_party_name or 'N/A'
         next_hr = self.next_hearing
-        hr_date = next_hr.hearing_date if next_hr else "No hearing scheduled"
+        hr_date = next_hr.next_date if next_hr else 'No hearing scheduled'
         return f'{self.case_number} - Client: {client_name} | Advocate: {advocate_name} | Opposing Party: {opp_party} | Next Hearing: {hr_date}'
 
     # ---- helper properties ----
@@ -333,13 +337,23 @@ class Case(models.Model):
     @property
     def next_hearing(self):
         """Returns the nearest upcoming hearing date, if any."""
-        from django.utils import timezone
+        from core.utils import get_current_date
 
         return (
-            self.hearings.filter(hearing_date__gte=timezone.now().date())
-            .order_by('hearing_date')
+            self.hearings.filter(next_date__gte=get_current_date())
+            .order_by('next_date')
             .first()
         )
+
+    @property
+    def client_names(self):
+        """Returns a comma-separated string of all client names."""
+        return ', '.join(client.name for client in self.clients.all()) or '-'
+
+    @property
+    def advocate_names(self):
+        """Returns a comma-separated string of all advocate names."""
+        return ', '.join(advocate.name for advocate in self.advocates.all()) or '-'
 
 
 # ---------------------------------------------------------------------------
@@ -457,7 +471,7 @@ class Hearing(models.Model):
         on_delete=models.CASCADE,
         related_name='hearings',
     )
-    case = models.ForeignKey(Case, on_delete=models.PROTECT, related_name='hearings')
+    case = models.ForeignKey(Case, on_delete=models.CASCADE, related_name='hearings')
     hearing_date = models.DateField()
     purpose = models.CharField(max_length=20, choices=PURPOSE_CHOICES, default='misc')
     next_date = models.DateField(blank=True, null=True)
@@ -495,7 +509,7 @@ class Payment(models.Model):
         on_delete=models.CASCADE,
         related_name='payments',
     )
-    case = models.ForeignKey(Case, on_delete=models.PROTECT, related_name='payments')
+    case = models.ForeignKey(Case, on_delete=models.CASCADE, related_name='payments')
     hearing = models.ForeignKey(
         Hearing,
         on_delete=models.SET_NULL,
@@ -542,7 +556,9 @@ class ExpenseType(models.Model):
         verbose_name = 'Expense Type'
         verbose_name_plural = 'Expense Types'
         constraints = [
-            models.UniqueConstraint(fields=['user', 'name'], name='unique_expense_type_name')
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_expense_type_name'
+            )
         ]
 
     def __str__(self):
@@ -562,11 +578,11 @@ class Expense(models.Model):
     )
     case = models.ForeignKey(
         'Case',  # Use string reference if Case is defined later or in another app
-        on_delete=models.PROTECT,
+        on_delete=models.CASCADE,
         related_name='expenses',
     )
     expense_type = models.ForeignKey(
-        ExpenseType, on_delete=models.PROTECT, related_name='expenses'
+        ExpenseType, on_delete=models.CASCADE, related_name='expenses'
     )
     amount = models.DecimalField(max_digits=10, decimal_places=2)
     expense_date = models.DateField()

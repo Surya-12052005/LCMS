@@ -1,38 +1,124 @@
 {% extends 'core/dashboard.html' %}
+{% load crispy_forms_tags %}
 
 {% block title %}
-    {% if object %}
-        Update
-    {% else %}
-        Create
-    {% endif %}
-        Client | LCMS
+{% if object %}Edit{% else %}New{% endif %} Client | LCMS
 {% endblock %}
 
 {% block main-content %}
-<h1>
-    {% if object %}
-        Update
-    {% else %}
-        Create
-    {% endif %}
-        Client
-</h1>
 
-Frontend Team<br>
-Access client related field by . dot operator followed by name of field<br>
-Check client model in models.py for field names<br>
+<div class="container-fluid px-3 px-md-4 py-4">
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">
+<!-- Page Header -->
+<div class="mb-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb small">
+            <li class="breadcrumb-item">
+                <a href="{% url 'index' %}">Dashboard</a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="{% url 'client:list' %}">Clients</a>
+            </li>
+            <li class="breadcrumb-item active">
+                {% if object %}Edit Client{% else %}New Client{% endif %}
+            </li>
+        </ol>
+    </nav>
+
+    <h1 class="h3 mb-1">
+        {% if object %}Edit Client{% else %}New Client{% endif %}
+    </h1>
+
+    <p class="text-muted mb-0">
         {% if object %}
-            Update
+            Update client information.
         {% else %}
-            Create
+            Add a new client.
         {% endif %}
-            Client
-    </button>
-</form>
+    </p>
+</div>
+
+<!-- Validation Errors -->
+{% if form.errors %}
+<div class="alert alert-danger">
+    <div class="fw-semibold mb-1">
+        Please correct the errors below.
+    </div>
+    {{ form.non_field_errors }}
+</div>
+{% endif %}
+
+<!-- Form Card -->
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3">
+        <h5 class="mb-0">Client Information</h5>
+    </div>
+
+    <div class="card-body">
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <!-- Basic Information -->
+            <div class="row g-3">
+
+                <div class="col-12">
+                    {{ form.name|as_crispy_field }}
+                </div>
+
+                <div class="col-12 col-md-6">
+                    {{ form.phone|as_crispy_field }}
+                </div>
+
+                <div class="col-12 col-md-6">
+                    {{ form.email|as_crispy_field }}
+                </div>
+
+                <div class="col-12">
+                    {{ form.address|as_crispy_field }}
+                </div>
+
+            </div>
+
+            <hr class="my-4">
+
+            <!-- Additional Information -->
+            <h6 class="text-uppercase text-muted fw-bold mb-3">
+                Additional Information
+            </h6>
+
+            <div class="row g-3">
+                <div class="col-12">
+                    {{ form.referred_person|as_crispy_field }}
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 mt-4">
+
+                <a href="{% url 'client:list' %}"
+                   class="btn btn-light border order-2 order-sm-1">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="btn btn-primary order-1 order-sm-2">
+                    {% if object %}
+                        <i class="bi bi-check-lg me-1"></i>
+                        Save Changes
+                    {% else %}
+                        <i class="bi bi-plus-lg me-1"></i>
+                        Create Client
+                    {% endif %}
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+</div>
 {% endblock %}
+
