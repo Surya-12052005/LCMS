@@ -1,39 +1,118 @@
 {% extends 'core/dashboard.html' %}
+{% load crispy_forms_tags %}
 
 {% block title %}
-    {% if object %}
-        Update
-    {% else %}
-        Create
-    {% endif %}
-        Hearing | LCMS
+    {% if object %}Update{% else %}Create{% endif %} Hearing | LCMS
 {% endblock %}
 
 {% block main-content %}
-<h1>
-    {% if object %}
-        Update
-    {% else %}
-        Create
-    {% endif %}
-        Hearing
-</h1>
+<div class="container-fluid p-4">
 
-Frontend Team<br>
-Access hearing related field by . dot operator followed by name of field<br>
-Check hearing model in models.py for field names<br>
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-semibold mb-1">
+                {% if object %}Update{% else %}Create{% endif %} Hearing
+            </h3>
+            <p class="text-muted small mb-0">
+                Add hearing details for a case.
+            </p>
+        </div>
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
+        <a href="{% url 'hearing:list' %}" class="btn btn-light border">
+            ← Back to Hearings
+        </a>
+    </div>
 
-    <button type="submit">
-        {% if object %}
-            Update
-        {% else %}
-            Create
-        {% endif %}
-            Hearing
-    </button>
-</form>
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="row g-4">
+
+            <!-- LEFT FORM -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-3">
+                    <div class="card-body p-4">
+
+                        <h6 class="fw-semibold mb-3">Hearing Information</h6>
+
+                        {{ form|crispy }}
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                            <a href="{% url 'hearing:list' %}" class="btn btn-light">
+                                Cancel
+                            </a>
+
+                            <button type="submit" class="btn btn-primary px-4">
+                                {% if object %}Update{% else %}Save{% endif %} Hearing
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="col-lg-4">
+
+                <!-- Preview -->
+                <div class="card border-0 shadow-sm rounded-3 mb-3">
+                    <div class="card-body p-4">
+                        <h6 class="fw-semibold mb-3">Hearing Preview</h6>
+
+                        <div class="mb-2">
+                            <small class="text-muted">Case</small>
+                            <div>{{ form.case.value|default:"-" }}</div>
+                        </div>
+
+                        <div class="mb-2">
+                            <small class="text-muted">Hearing Date</small>
+                            <div>{{ form.hearing_date.value|default:"-" }}</div>
+                        </div>
+
+                        <div class="mb-2">
+                            <small class="text-muted">Purpose</small>
+                            <div>{{ form.purpose.value|default:"-" }}</div>
+                        </div>
+
+                        <div class="mb-2">
+                            <small class="text-muted">Next Date</small>
+                            <div>{{ form.next_date.value|default:"-" }}</div>
+                        </div>
+
+                        <div class="mb-2">
+                            <small class="text-muted">Next Purpose</small>
+                            <div>{{ form.next_purpose.value|default:"-" }}</div>
+                        </div>
+
+                        <div class="mt-3">
+                            <small class="text-muted">Attendance</small><br>
+                            <span class="badge bg-success">
+                                {{ form.attendance.value|default:"Present" }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips -->
+                <div class="card border-0 shadow-sm rounded-3">
+                    <div class="card-body p-4">
+                        <h6 class="fw-semibold mb-3">Quick Tips</h6>
+
+                        <ul class="small text-muted mb-0 ps-3">
+                            <li class="mb-2">Select the correct case</li>
+                            <li class="mb-2">Use accurate hearing dates</li>
+                            <li class="mb-2">Update next hearing details</li>
+                            <li>Mark attendance correctly</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </form>
+
+</div>
 {% endblock %}

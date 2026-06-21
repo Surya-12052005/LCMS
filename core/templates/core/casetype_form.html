@@ -1,38 +1,166 @@
 {% extends 'core/dashboard.html' %}
 
 {% block title %}
-    {% if object %}
-        Update
-    {% else %}
-        Create
-    {% endif %}
-        Case Type | LCMS
+    {% if object %}Update{% else %}Create{% endif %}
+    Case Type | LCMS
 {% endblock %}
 
 {% block main-content %}
-<h1>
-    {% if object %}
-        Update
-    {% else %}
-        Create
-    {% endif %}
-        Case Type
-</h1>
+<div class="container-fluid p-4">
 
-Frontend Team<br>
-Access case_type related field by . dot operator followed by name of field<br>
-Check case_type model in models.py for field names<br>
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-semibold mb-1">
+                {% if object %}Update{% else %}Create{% endif %} Case Type
+            </h3>
+            <p class="text-muted small mb-0">
+                Add a new Case Type to categorize your firm expenses.
+            </p>
+        </div>
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">
-        {% if object %}
-            Update
-        {% else %}
-            Create
-        {% endif %}
-            Case Type
-    </button>
-</form>
+        <a href="{% url 'case_type:list' %}" class="btn btn-light border">
+            ← Back to Case Types
+        </a>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="row g-4">
+
+            <!-- LEFT FORM -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-3">
+                    <div class="card-body p-4">
+
+                        <h6 class="fw-semibold mb-3">Case Type Information</h6>
+
+                        <!-- Name -->
+                        <div class="mb-3">
+                            <label class="form-label fw-medium">
+                                Name <span class="text-danger">*</span>
+                            </label>
+                            {{ form.name }}
+                            <div class="form-text">
+                                Enter a unique and descriptive name.
+                            </div>
+                            {{ form.name.errors }}
+                        </div>
+
+                        <!-- Code -->
+                        <!-- <div class="mb-3">
+                            <label class="form-label fw-medium">Code (Optional)</label>
+                            {{ form.code }}
+                            <div class="form-text">
+                                Short code (e.g., TRV, OFF, DOC)
+                            </div>
+                        </div> -->
+
+                        <!-- Description -->
+                        <!-- <div class="mb-3">
+                            <label class="form-label fw-medium">Description</label>
+                            {{ form.description }}
+                        </div> -->
+
+                        <!-- Status -->
+                        <!-- <div class="mb-4">
+                            <label class="form-label fw-medium">
+                                Is Active <span class="text-danger">*</span>
+                            </label>
+
+                            <div class="form-check">
+                                <input type="radio" name="is_active" value="True"
+                                       class="form-check-input"
+                                       {% if form.instance.is_active %}checked{% endif %}>
+                                <label class="form-check-label">
+                                    Yes, this case type is active
+                                </label>
+                            </div>
+
+                            <div class="form-check">
+                                <input type="radio" name="is_active" value="False"
+                                       class="form-check-input"
+                                       {% if not form.instance.is_active %}checked{% endif %}>
+                                <label class="form-check-label">
+                                    No, this case type is inactive
+                                </label>
+                            </div>
+                        </div> -->
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                            <a href="{% url 'case_type:list' %}" class="btn btn-light">
+                                Cancel
+                            </a>
+
+                            <button type="submit" class="btn btn-primary px-4">
+                                {% if object %}Update{% else %}Save{% endif %} Case Type
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="col-lg-4">
+
+                <!-- Preview -->
+                <div class="card border-0 shadow-sm rounded-3 mb-3">
+                    <div class="card-body p-4">
+                        <h6 class="fw-semibold mb-3">Case Type Preview</h6>
+
+                        <div class="mb-2">
+                            <small class="text-muted">Name</small>
+                            <div class="fw-medium">
+                                {{ form.name.value|default:"-" }}
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <small class="text-muted">Code</small>
+                            <div>
+                                {{ form.code.value|default:"-" }}
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <small class="text-muted">Description</small>
+                            <div>
+                                {{ form.description.value|default:"-" }}
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <small class="text-muted">Status</small><br>
+                            {% if form.instance.is_active %}
+                                <span class="badge bg-success">Active</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Inactive</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips -->
+                <div class="card border-0 shadow-sm rounded-3">
+                    <div class="card-body p-4">
+                        <h6 class="fw-semibold mb-3">Quick Tips</h6>
+
+                        <ul class="small text-muted mb-0 ps-3">
+                            <li class="mb-2">Use clear and concise names</li>
+                            <li class="mb-2">Codes help quick identification</li>
+                            <li class="mb-2">You can deactivate anytime</li>
+                            <li>Fields marked * are required</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </form>
+
+</div>
 {% endblock %}
