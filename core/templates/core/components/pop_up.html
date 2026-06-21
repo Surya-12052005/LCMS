@@ -1,0 +1,32 @@
+<!-- Trash icon button — opens the modal instead of submitting directly -->
+<button type="button" 
+        class="btn btn-danger btn-sm" 
+        data-bs-toggle="modal" 
+        data-bs-target="#deleteModal{{ object.pk }}">
+    <i class="bi bi-trash"></i>{% if show_label %}Delete{% endif %}
+</button>
+
+<!-- Confirmation modal -->
+<div class="modal fade" id="deleteModal{{ object.pk }}" tabindex="-1" 
+     aria-labelledby="deleteModalLabel{{ object.pk }}" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel{{ object.pk }}">Confirm Deletion</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete this {{ type_name }}
+                {% if object_label %}"<strong>{{ object_label }}</strong>"{% endif %}?
+                This action cannot be undone.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form method="post" action="{% url delete_url_name object.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

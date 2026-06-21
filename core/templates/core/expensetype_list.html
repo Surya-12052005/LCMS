@@ -162,10 +162,7 @@
                     </a>
 
                     <!-- Delete -->
-                    <a href="{% url 'expense_type:delete' expense_type.pk %}"
-                       class="btn btn-outline-danger btn-sm">
-                        <i class="bi bi-trash"></i>
-                    </a>
+                    {% include "core/components/pop_up.html" with object=expense_type type_name="expense_type" object_label=expense_type.name delete_url_name="expense_type:delete" %}
 
                 </td>
             </tr>

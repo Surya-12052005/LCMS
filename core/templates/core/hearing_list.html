@@ -159,10 +159,7 @@
                                     Edit
                                 </a>
 
-                                <a href="{% url 'hearing:delete' hearing.pk %}" 
-                                   class="btn btn-sm btn-outline-danger">
-                                    Delete
-                                </a>
+                                {% include "core/components/pop_up.html" with object=hearing type_name="hearing" object_label=hearing.name delete_url_name="hearing:delete" %}
                             </td>
                         </tr>
                         {% empty %}

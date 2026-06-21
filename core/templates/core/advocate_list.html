@@ -157,14 +157,9 @@
                                    title="Edit">
                                     <i class="bi bi-pencil"></i>
                                 </a>
-
+                              
                                 <!-- Delete -->
-                                <a href="{% url 'advocate:delete' advocate.pk %}"
-                                   class="btn btn-sm btn-outline-danger"
-                                   title="Delete"
-                                   onclick="return confirm('Delete this advocate?');">
-                                    <i class="bi bi-trash"></i>
-                                </a>
+                                {% include "core/components/pop_up.html" with object=advocate type_name="advocate" object_label=advocate.name delete_url_name="advocate:delete" %}
 
                             </td>
                         </tr>

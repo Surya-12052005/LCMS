@@ -181,9 +181,7 @@
                   <a href="{% url 'payment:update' payment.pk %}" class="btn btn-sm btn-light">
                     <i class="bi bi-pencil"></i>
                   </a>
-                  <a href="{% url 'payment:delete' payment.pk %}" class="btn btn-sm btn-light">
-                    <i class="bi bi-trash"></i>
-                  </a>
+                  {% include "core/components/pop_up.html" with object=payment type_name="payment" object_label=payment.name delete_url_name="payment:delete" %}
                 </td>
               </tr>
               {% empty %}

@@ -146,15 +146,13 @@
                                     <span class="badge bg-success">Active</span>
                                 </td>
                                 <td>
+                               
                                     <a href="{% url 'case_type:update' case_type.pk %}"
                                         class="btn btn-outline-success btn-sm">
                                         <i class="bi bi-pencil-square"></i>
                                     </a>
 
-                                    <a href="{% url 'case_type:delete' case_type.pk %}"
-                                        class="btn btn-danger btn-sm">
-                                        <i class="bi bi-trash"></i>
-                                    </a>
+                                    {% include "core/components/pop_up.html" with object=case_type type_name="case_type" object_label=case_type.name delete_url_name="case_type:delete" show_label=True %}
                                 </td>
                             </tr>
                             {% empty %}
