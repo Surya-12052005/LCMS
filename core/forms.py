@@ -177,7 +177,12 @@ class CaseForm(forms.ModelForm):
             }
         )
 
-        # self.fields['client'].queryset = Client.objects.filter(user=user)
+        self.fields['clients'].queryset = Client.objects.filter(user=user)
+        self.fields['clients'].widget.attrs.update({'class': 'form-select', 'size': 10})
+        self.fields['primary_client'].queryset = Client.objects.filter(user=user)
+        self.fields['advocates'].queryset = Advocate.objects.filter(user=user)
+        self.fields['advocates'].widget.attrs.update({'class': 'form-select', 'size': 10})
+        self.fields['primary_advocate'].queryset = Advocate.objects.filter(user=user)
         self.fields['court'].queryset = Court.objects.filter(user=user)
         self.fields['case_type'].queryset = CaseType.objects.filter(user=user)
         self.fields['client_side'].queryset = ClientSide.objects.filter(user=user)

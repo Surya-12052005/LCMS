@@ -1,5 +1,5 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import F, Min, Q
+from django.db.models import F, Min, OuterRef, Q, Subquery
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
@@ -14,15 +14,26 @@ class CaseListView(LoginRequiredMixin, ListView):
     paginate_by = DEFAULT_PAGINATE_BY
 
     def get_queryset(self):
+        from core.models import Hearing
+
         today = get_current_date()
+
+        # Subquery: pick the single upcoming hearing row ordered by next_date asc
+        upcoming_qs = Hearing.objects.filter(
+            case=OuterRef('pk'),
+            next_date__gte=today,
+        ).order_by('next_date')
+
         queryset = (
             self.request.user.cases.all()
-            .select_related('court', 'case_type', 'client_side')
+            .select_related('court', 'case_type', 'client_side', 'police_station')
             .prefetch_related('clients', 'advocates')
             .annotate(
                 upcoming_hearing=Min(
                     'hearings__next_date', filter=Q(hearings__next_date__gte=today)
-                )
+                ),
+                upcoming_hearing_date=Subquery(upcoming_qs.values('hearing_date')[:1]),
+                upcoming_next_purpose=Subquery(upcoming_qs.values('next_purpose')[:1]),
             )
             .order_by(F('upcoming_hearing').asc(nulls_last=True), '-created_at')
         )
