@@ -136,7 +136,7 @@
   <div class="row">
 
     <!-- Table -->
-    <div class="col-lg-9">
+    <div class="col-lg-12">
       <div class="card p-3">
 
         <div class="table-responsive">
@@ -147,11 +147,15 @@
                 <th>Case No</th>
                 <th>Case Type</th>
                 <th>Court</th>
-                <th>Advocate</th>
+                <th>Police Station</th>
+                <th>Under Section</th>
+                <!-- <th>Advocate</th> -->
                 <th>Client</th>
                 <th>Opposing Party</th>
-                <th>Status</th>
-                <th>Next Hearing</th>
+                <!-- <th>Status</th> -->
+                <th>Prev. Date</th>
+                <th>Next Date</th>
+                <th>Fixed For</th>
                 <th></th>
               </tr>
             </thead>
@@ -162,15 +166,17 @@
                 <td>{{ case.case_number }}</td>
                 <td>{{ case.case_type.name|default:"-" }}</td>
                 <td>{{ case.court.name|default:"-" }}</td>
-                <td>
+                <td>{{ case.police_station.name|default:"-" }}</td>
+                <td>{{ case.under_section|default:"-" }}</td>
+                <!-- <td>
                   {{ case.advocate_names }}
-                </td>
+                </td> -->
                 <td>
                   {{ case.client_names }}
                 </td>
                 <td>{{ case.opposing_party_name|default:"-" }}</td>
 
-                <td>
+                <!-- <td>
                   {% if case.status == "active" %}
                   <span class="badge bg-success">Active</span>
                   {% elif case.status == "decided" %}
@@ -178,16 +184,32 @@
                   {% else %}
                   <span class="badge bg-secondary">Unknown</span>
                   {% endif %}
+                </td> -->
+
+                <td>
+                  {% if case.upcoming_hearing_date %}
+                    {{ case.upcoming_hearing_date|date:"d-m-Y" }}
+                  {% else %}
+                    <span class="text-muted">-</span>
+                  {% endif %}
                 </td>
 
                 <td>
                   {% if case.upcoming_hearing %}
-                    {{ case.upcoming_hearing|date:"d M Y" }} <br>
+                    {{ case.upcoming_hearing|date:"d-m-Y" }} <br>
                     <small class="text-muted">
                       <!-- Note: upcoming_hearing is just a date, so time will not be available unless annotated -->
                     </small>
                   {% else %}
                     <span class="text-muted">No hearing scheduled</span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  {% if case.upcoming_next_purpose %}
+                    {{ case.upcoming_next_purpose }}
+                  {% else %}
+                    <span class="text-muted">-</span>
                   {% endif %}
                 </td>
 
@@ -202,7 +224,7 @@
               </tr>
               {% empty %}
               <tr>
-                <td colspan="8" class="text-center text-muted">
+                <td colspan="12" class="text-center text-muted">
                   No cases found
                 </td>
               </tr>
