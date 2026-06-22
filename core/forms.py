@@ -360,3 +360,9 @@ class PoliceStationForm(forms.ModelForm):
     class Meta:
         model = PoliceStation
         exclude = ['user']
+
+
+class ClientSideForm(forms.ModelForm):
+    class Meta:
+        model = ClientSide
+        exclude = ['user']
