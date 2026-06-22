@@ -2,7 +2,7 @@ from datetime import timedelta
 
 from django.utils import timezone
 
-DEFAULT_PAGINATE_BY = 15
+DEFAULT_PAGINATE_BY = 10
 
 
 def get_current_date():
