@@ -354,3 +354,9 @@ class PaymentForm(forms.ModelForm):
 
         self.fields['case'].queryset = Case.objects.filter(user=user)
         self.fields['hearing'].queryset = Hearing.objects.filter(user=user)
+
+
+class PoliceStationForm(forms.ModelForm):
+    class Meta:
+        model = PoliceStation
+        exclude = ['user']
