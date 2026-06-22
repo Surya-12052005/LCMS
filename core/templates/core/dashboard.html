@@ -38,6 +38,7 @@ Dashboard
             <p>TOTAL CASES : <a href="/cases"> {{total_cases}} </a></p>
             <p>ACTIVE CASES : <a href="/cases/?status=active"> {{active_cases}} </a></p>
             <p>DECIDED CASES : <a href="/cases/?status=decided"> {{decided_cases}} </a></p>
+            <p>AWAITED CASES : <a href="/cases/?status=active&hearing_date__lte={{ today_date }}"> {{awaited_cases}} </a></p>
         </h4>
         {% endblock %}
     </div>

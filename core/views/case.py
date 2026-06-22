@@ -39,7 +39,10 @@ class CaseListView(LoginRequiredMixin, ListView):
         )
         hearing_date = self.request.GET.get('hearing_date')
         status = self.request.GET.get('status')
+        hearing_date__lte = self.request.GET.get('hearing_date__lte')
 
+        if hearing_date__lte:
+            queryset = queryset.filter(hearings__next_date__lte=hearing_date__lte).distinct()
         if hearing_date:
             queryset = queryset.filter(hearings__next_date=hearing_date).distinct()
         if status:
