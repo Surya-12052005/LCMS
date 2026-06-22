@@ -39,7 +39,7 @@ class Client(models.Model):
 
         constraints = [
             models.UniqueConstraint(
-                fields=['phone', 'email'],
+                fields=['user', 'phone', 'email'],
                 name='unique_client_contact',
                 condition=~models.Q(phone='') & ~models.Q(email=''),
             )
@@ -47,6 +47,10 @@ class Client(models.Model):
 
     def __str__(self):
         return self.name
+
+    def save(self, *args, **kwargs):
+        self.email = self.email.strip().lower()
+        super().save(*args, **kwargs)
 
 
 # ---------------------------------------------------------------------------
@@ -106,7 +110,7 @@ class Advocate(models.Model):
 
         constraints = [
             models.UniqueConstraint(
-                fields=['phone', 'email'],
+                fields=['user', 'phone', 'email'],
                 name='unique_advocate_contact',
                 condition=~models.Q(phone='') & ~models.Q(email=''),
             )
@@ -114,6 +118,10 @@ class Advocate(models.Model):
 
     def __str__(self):
         return self.name
+
+    def save(self, *args, **kwargs):
+        self.email = self.email.strip().lower()
+        super().save(*args, **kwargs)
 
 
 # ---------------------------------------------------------------------------
@@ -127,12 +135,17 @@ class CaseType(models.Model):
         on_delete=models.CASCADE,
         related_name='case_types',
     )
-    name = models.CharField(max_length=200, unique=True)
+    name = models.CharField(max_length=200)
 
     class Meta:
         ordering = ['name']
         verbose_name = 'Case Type'
         verbose_name_plural = 'Case Types'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_case_type_name'
+            )
+        ]
 
     def __str__(self):
         return self.name
@@ -149,12 +162,17 @@ class ClientSide(models.Model):
         on_delete=models.CASCADE,
         related_name='client_sides',
     )
-    name = models.CharField(max_length=200, unique=True)
+    name = models.CharField(max_length=200)
 
     class Meta:
         ordering = ['name']
         verbose_name = 'Client Side'
         verbose_name_plural = 'Client Sides'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_client_side_name'
+            )
+        ]
 
     def __str__(self):
         return self.name
@@ -171,12 +189,17 @@ class PoliceStation(models.Model):
         on_delete=models.CASCADE,
         related_name='police_stations',
     )
-    name = models.CharField(max_length=200, unique=True)
+    name = models.CharField(max_length=200)
 
     class Meta:
         ordering = ['name']
         verbose_name = 'Police Station'
         verbose_name_plural = 'Police Stations'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_police_station_name'
+            )
+        ]
 
     def __str__(self):
         return self.name
@@ -207,26 +230,24 @@ class Case(models.Model):
     )
 
     # ---- core ----
-    client = models.ForeignKey(Client, on_delete=models.PROTECT, related_name='cases')
-    court = models.ForeignKey(Court, on_delete=models.PROTECT, related_name='cases')
-    advocate = models.ForeignKey(
-        Advocate, on_delete=models.PROTECT, related_name='cases'
+    clients = models.ManyToManyField(Client, through='CaseClient', related_name='cases')
+    court = models.ForeignKey(Court, on_delete=models.CASCADE, related_name='cases')
+    advocates = models.ManyToManyField(
+        Advocate, through='CaseAdvocate', related_name='cases'
     )
     cnr_number = models.CharField(
-        max_length=20, blank=True, null=True, unique=True, verbose_name='CNR number'
+        max_length=20, blank=True, null=True, verbose_name='CNR number'
     )
     case_number = models.CharField(
         max_length=20,
-        unique=True,
     )
     file_name = models.CharField(
         max_length=100,
         blank=True,
         null=True,
-        unique=True,
     )
-    case_type = models.ForeignKey(CaseType, on_delete=models.PROTECT)
-    client_side = models.ForeignKey(ClientSide, on_delete=models.PROTECT)
+    case_type = models.ForeignKey(CaseType, on_delete=models.CASCADE)
+    client_side = models.ForeignKey(ClientSide, on_delete=models.CASCADE)
     filing_date = models.DateField(blank=True, null=True)
     status = models.CharField(max_length=15, choices=STATUS_CHOICES, default='active')
     under_section = models.CharField(
@@ -234,10 +255,10 @@ class Case(models.Model):
         blank=True,
     )
     police_station = models.ForeignKey(
-        PoliceStation, on_delete=models.PROTECT, blank=True, null=True
+        PoliceStation, on_delete=models.CASCADE, blank=True, null=True
     )
     fir_number = models.CharField(
-        max_length=20, blank=True, null=True, unique=True, verbose_name='FIR number'
+        max_length=20, blank=True, null=True, verbose_name='FIR number'
     )
     notes = models.TextField(blank=True)
 
@@ -270,8 +291,37 @@ class Case(models.Model):
         verbose_name = 'Case'
         verbose_name_plural = 'Cases'
 
+        constraints = [
+            models.UniqueConstraint(
+                fields=['case_number', 'court'],
+                name='unique_case_per_court',
+            ),
+            models.UniqueConstraint(
+                fields=['user', 'cnr_number'],
+                name='unique_cnr_per_user',
+                condition=~models.Q(cnr_number=''),
+            ),
+            models.UniqueConstraint(
+                fields=['user', 'file_name'],
+                name='unique_file_name_per_user',
+                condition=~models.Q(file_name=''),
+            ),
+            models.UniqueConstraint(
+                fields=['user', 'fir_number'],
+                name='unique_fir_per_user',
+                condition=~models.Q(fir_number=''),
+            ),
+        ]
+
     def __str__(self):
-        return f'{self.case_number}'
+        clients = self.clients.all()
+        client_name = clients[0].name if clients else 'N/A'
+        advocates = self.advocates.all()
+        advocate_name = advocates[0].name if advocates else 'N/A'
+        opp_party = self.opposing_party_name or 'N/A'
+        next_hr = self.next_hearing
+        hr_date = next_hr.next_date if next_hr else 'No hearing scheduled'
+        return f'{self.case_number} - Client: {client_name} | Advocate: {advocate_name} | Opposing Party: {opp_party} | Next Hearing: {hr_date}'
 
     # ---- helper properties ----
     @property
@@ -287,13 +337,109 @@ class Case(models.Model):
     @property
     def next_hearing(self):
         """Returns the nearest upcoming hearing date, if any."""
-        from django.utils import timezone
+        from core.utils import get_current_date
 
         return (
-            self.hearings.filter(hearing_date__gte=timezone.now().date())
-            .order_by('hearing_date')
+            self.hearings.filter(next_date__gte=get_current_date())
+            .order_by('next_date')
             .first()
         )
+
+    @property
+    def client_names(self):
+        """Returns a comma-separated string of all client names."""
+        return ', '.join(client.name for client in self.clients.all()) or '-'
+
+    @property
+    def advocate_names(self):
+        """Returns a comma-separated string of all advocate names."""
+        return ', '.join(advocate.name for advocate in self.advocates.all()) or '-'
+
+
+# ---------------------------------------------------------------------------
+# 7B. CASE CLIENT (through-table for Case <-> Client many-to-many)
+# ---------------------------------------------------------------------------
+
+
+class CaseClient(models.Model):
+    """
+    Links a Case to one or more Clients.
+
+    Several Indian court cases are filed jointly by multiple
+    co-complainants/petitioners (or a firm and its officer), which previously
+    caused `case_number` uniqueness violations when each was imported as a
+    separate Case row sharing the same case number. This through-table lets a
+    single Case row be associated with multiple Client rows instead.
+    """
+
+    case = models.ForeignKey(
+        Case, on_delete=models.CASCADE, related_name='case_clients'
+    )
+    client = models.ForeignKey(
+        Client, on_delete=models.CASCADE, related_name='client_cases'
+    )
+    is_primary = models.BooleanField(
+        default=False,
+        help_text='Marks the primary/lead client for this case, if applicable.',
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-is_primary', 'id']
+        verbose_name = 'Case Client'
+        verbose_name_plural = 'Case Clients'
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=['case', 'client'], name='unique_case_client'
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.case.case_number} — {self.client.name}'
+
+
+# ---------------------------------------------------------------------------
+# 7C. CASE ADVOCATE (through-table for Case <-> Advocate many-to-many)
+# ---------------------------------------------------------------------------
+
+
+class CaseAdvocate(models.Model):
+    """
+    Links a Case to one or more Advocates.
+
+    Some cases are handled by more than one advocate (co-counsel on the same
+    matter), which previously caused `case_number` uniqueness violations when
+    each was imported as a separate Case row sharing the same case number.
+    This through-table lets a single Case row be associated with multiple
+    Advocate rows instead.
+    """
+
+    case = models.ForeignKey(
+        Case, on_delete=models.CASCADE, related_name='case_advocates'
+    )
+    advocate = models.ForeignKey(
+        Advocate, on_delete=models.CASCADE, related_name='advocate_cases'
+    )
+    is_primary = models.BooleanField(
+        default=False,
+        help_text='Marks the primary/lead advocate for this case, if applicable.',
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-is_primary', 'id']
+        verbose_name = 'Case Advocate'
+        verbose_name_plural = 'Case Advocates'
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=['case', 'advocate'], name='unique_case_advocate'
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.case.case_number} — {self.advocate.name}'
 
 
 # ---------------------------------------------------------------------------
@@ -325,7 +471,7 @@ class Hearing(models.Model):
         on_delete=models.CASCADE,
         related_name='hearings',
     )
-    case = models.ForeignKey(Case, on_delete=models.PROTECT, related_name='hearings')
+    case = models.ForeignKey(Case, on_delete=models.CASCADE, related_name='hearings')
     hearing_date = models.DateField()
     purpose = models.CharField(max_length=20, choices=PURPOSE_CHOICES, default='misc')
     next_date = models.DateField(blank=True, null=True)
@@ -363,7 +509,7 @@ class Payment(models.Model):
         on_delete=models.CASCADE,
         related_name='payments',
     )
-    case = models.ForeignKey(Case, on_delete=models.PROTECT, related_name='payments')
+    case = models.ForeignKey(Case, on_delete=models.CASCADE, related_name='payments')
     hearing = models.ForeignKey(
         Hearing,
         on_delete=models.SET_NULL,
@@ -403,12 +549,17 @@ class ExpenseType(models.Model):
         on_delete=models.CASCADE,
         related_name='expense_types',
     )
-    name = models.CharField(max_length=200, unique=True)
+    name = models.CharField(max_length=200)
 
     class Meta:
         ordering = ['name']
         verbose_name = 'Expense Type'
         verbose_name_plural = 'Expense Types'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_expense_type_name'
+            )
+        ]
 
     def __str__(self):
         return self.name
@@ -427,11 +578,11 @@ class Expense(models.Model):
     )
     case = models.ForeignKey(
         'Case',  # Use string reference if Case is defined later or in another app
-        on_delete=models.PROTECT,
+        on_delete=models.CASCADE,
         related_name='expenses',
     )
     expense_type = models.ForeignKey(
-        ExpenseType, on_delete=models.PROTECT, related_name='expenses'
+        ExpenseType, on_delete=models.CASCADE, related_name='expenses'
     )
     amount = models.DecimalField(max_digits=10, decimal_places=2)
     expense_date = models.DateField()

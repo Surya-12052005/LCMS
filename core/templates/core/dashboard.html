@@ -1,221 +1,49 @@
 {% extends 'core/base.html' %}
+{% load static %}
 
 {% block title %}
-    Dashboard
+Dashboard
 {% endblock %}
 
-{% block style %}
-    <style>
-        /* Ensure the wrapper takes full height */
-        #wrapper {
-            display: flex;
-            width: 100%;
-            align-items: stretch;
-        }
-
-        /* Base Sidebar Styles */
-        #sidebar {
-            z-index: 1000;
-            min-width: 250px;
-            max-width: 250px;
-            transition: all 0.3s ease;
-        }
-
-        /* Base style for sidebar list items */
-        #sidebar .list-group-item {
-            white-space: nowrap;
-            display: flex;
-            align-items: center;
-            color: #495057; /* Off-black/muted text */
-            background-color: transparent;
-            transition: all 0.2s ease;
-        }
-
-        #sidebar .list-group-item i {
-            font-size: 1.2rem;
-            min-width: 30px; /* Perfect icon grid alignment */
-            color: #6c757d;  /* Muted icon color */
-        }
-
-        /* Soft light background effect on hover */
-        #sidebar .list-group-item:hover {
-            background-color: #f1f3f5 !important;
-            color: #212529;
-        }
-        #sidebar .list-group-item:hover i {
-            color: #212529;
-        }
-
-        /* --- Active Item & Left Side Indicator --- */
-        #sidebar .list-group-item.active {
-            color: #212529 !important; 
-            background-color: #eceef0 !important;
-            box-shadow: inset 4px 0 0 0 #0d6efd; 
-        }
-
-        #sidebar .list-group-item.active i {
-            color: #212529 !important;
-        }
-
-        /* --- Collapsed State (Icons Only) --- */
-        #sidebar.collapsed {
-            min-width: 70px;
-            max-width: 70px;
-        }
-
-        /* Hide text labels and logo */
-        #sidebar.collapsed .logo-text,
-        #sidebar.collapsed .list-group-item span {
-            display: none;
-        }
-
-        /* Center elements perfectly when collapsed */
-        #sidebar.collapsed .sidebar-heading {
-            justify-content: center !important;
-        }
-        #sidebar.collapsed .list-group-item {
-            justify-content: center;
-        }
-        #sidebar.collapsed .list-group-item i {
-            margin-right: -10px !important; /* Strips spacing from icons */
-        }
-
-        .dropdown-menu {
-            padding: 0.5rem;
-        }
-
-        .dropdown-item {
-            border-radius: 0.5rem;
-            padding: 0.5rem 0.75rem;
-        }
-
-        .dropdown-item:active {
-            background-color: #e9ecef;
-            color: #212529;
-        }
-
-        .logout:hover {
-            background-color: #f8d7da;
-        }
-    </style>
+{% block css %}
+<link rel="stylesheet" href="{% static 'core/css/dashboard.css' %}">
 {% endblock %}
 
 {% block content %}
 <div class="d-flex" id="wrapper">
-    <!-- Sidebar -->
-    <div class="bg-white border-end vh-100 sticky-top" id="sidebar">
-        <script>
-            if (localStorage.getItem("sidebarStatus") === "collapsed") {
-                document.getElementById("sidebar").classList.add("collapsed");
-            }
-        </script>
 
-        <!-- <div class="sidebar-heading p-3 d-flex justify-content-between align-items-center">
-            <span class="text-truncate fw-bold logo-text text-dark">Brand</span>
-            <button class="btn" id="sidebarToggle">
-                <i class="bi bi-arrow-bar-left fs-5"></i>
-            </button>
-        </div> -->
-
-        <div class="list-group list-group-flush">
-            <a href="{% url 'case-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'case-list' %}active{% endif %}" data-bs-toggle="tooltip" title="Cases">
-                <i class="bi bi-briefcase me-2"></i><span>Cases</span>
-            </a>
-
-            <a href="#" class="list-group-item list-group-item-action p-3 border-0">
-                <i class="bi bi-calendar-event me-2"></i><span>Hearings</span>
-            </a>
-
-            <a href="{% url 'client-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'client-list' %}active{% endif %}" data-bs-toggle="tooltip" title="Clients">
-                <i class="bi bi-file-person me-2"></i><span>Clients</span>
-            </a>
-
-            <a href="{% url 'advocate-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'advocate-list' %}active{% endif %}" data-bs-toggle="tooltip" title="Advocates">
-                <i class="bi bi-people me-2"></i><span>Advocates</span>
-            </a>
-
-            <a href="#" class="list-group-item list-group-item-action p-3 border-0">
-                <i class="bi bi-currency-rupee me-2"></i><span>Expenses</span>
-            </a>
-
-            <a href="{% url 'payments' %}" class="list-group-item list-group-item-action p-3 border-0">
-                <i class="bi bi-wallet2 me-2"></i><span>Payments</span>
-            </a>
-
-            <a href="{% url 'court-list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'court-list' %}active{% endif %}" data-bs-toggle="tooltip" title="Courts">
-                <i class="bi bi-bank me-2"></i><span>Courts</span>
-            </a>
-
-            <a href="#" class="list-group-item list-group-item-action p-3 border-0">
-                <i class="bi bi-card-text me-2"></i><span>Case Types</span>
-            </a>
-
-            <a href="#" class="list-group-item list-group-item-action p-3 border-0">
-                <i class="bi bi-tag me-2"></i><span>Expenses Types</span>
-            </a>
-
-            <a href="{% url 'calendar' %}" class="list-group-item list-group-item-action p-3 border-0">
-                <i class="bi bi-calendar3 me-2"></i><span>Calendar</span>
-            </a>
-        </div>
-    </div>
+    {% include 'core/components/sidebar.html' %}
 
     <!-- Page Content Box -->
     <div id="page-content-wrapper" class="w-100 bg-light">
+
         {% include 'core/components/navbar.html' %}
 
-        <!-- {% block breadcrumb %}
-            <div class="mt-2 mx-3">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
-                        <li class="breadcrumb-item"><a href="#">Library</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Data</li>
-                    </ol>
-                </nav>
-            </div>
-        {% endblock %} -->
-
+        <!-- Main Content -->
         {% block main-content %}
-            <h2>Main Content Area</h2>
-            <p>The sidebar now sports a clean, light theme with a left-side selection indicator.</p>
+        <h2>Main Content Area</h2>
+        <!-- today_count, today_date, tomorrow_count, tomorrow_date , total_cases, active_cases are variables supplied by backend-->
+        <h4>
+            <p>TODAY'S CASES : <a href="/cases/?hearing_date={{ today_date }}"> {{today_count}} | {{today_date}} </a>
+            </p>
+        </h4>
+        <br>
+        <h4>
+            <p>TOMORROW'S CASES : <a href="/cases/?hearing_date={{ tomorrow_date }}"> {{tomorrow_count}} |
+                    {{tomorrow_date}}
+                </a></p>
+        </h4>
+        <br>
+        <h4>
+            <p>TOTAL CASES : <a href="/cases"> {{total_cases}} </a></p>
+            <p>ACTIVE CASES : <a href="/cases/?status=active"> {{active_cases}} </a></p>
+            <p>DECIDED CASES : <a href="/cases/?status=decided"> {{decided_cases}} </a></p>
+        </h4>
         {% endblock %}
     </div>
-
 </div>
 {% endblock %}
 
-{% block script %}
-    <script>
-        const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
-        const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
-        
-        document.addEventListener("DOMContentLoaded", function () {
-            const sidebarToggle = document.getElementById("sidebarToggle");
-            const sidebar = document.getElementById("sidebar");
-
-            if (sidebarToggle && sidebar) {
-                const toggleIcon = sidebarToggle.querySelector("i");
-
-                if (sidebar.classList.contains("collapsed")) {
-                    toggleIcon.classList.remove("bi-arrow-bar-left");
-                    toggleIcon.classList.add("bi-arrow-bar-right");
-                }
-
-                sidebarToggle.addEventListener("click", function () {
-                    sidebar.classList.toggle("collapsed");
-
-                    if (sidebar.classList.contains("collapsed")) {
-                        toggleIcon.classList.remove("bi-arrow-bar-left");
-                        toggleIcon.classList.add("bi-arrow-bar-right");
-                        localStorage.setItem("sidebarStatus", "collapsed");
-                    } else {
-                        toggleIcon.classList.remove("bi-arrow-bar-right");
-                        toggleIcon.classList.add("bi-arrow-bar-left");
-                        localStorage.setItem("sidebarStatus", "expanded");
-                    }
-                });
-            }
-        });
-    </script>
+{% block js %}
+<script src="{% static 'core/js/dashboard.js' %}"></script>
 {% endblock %}

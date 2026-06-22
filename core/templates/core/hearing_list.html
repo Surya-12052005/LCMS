@@ -1,0 +1,219 @@
+{% extends 'core/dashboard.html' %}
+
+{% block title %}Hearing | LCMS{% endblock %}
+
+{% block main-content %}
+<!-- MAIN CONTENT START -->
+<div class="container-fluid p-4">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Hearing</h2>
+            <p class="text-muted mb-0">Manage all hearing used in the system.</p>
+        </div>
+
+        <a href="{% url 'hearing:create' %}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-lg me-2"></i>
+            New hearing
+        </a>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body d-flex align-items-center">
+                    <div class="bg-primary text-white rounded p-3 me-3">
+                        <i class="bi bi-calendar-event fs-4"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted">Total Hearings</small>
+                        <h2 class="mb-0">{{ hearings.count }}</h2>
+                        <small class="text-muted">All Time</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body d-flex align-items-center">
+                    <div class="bg-success text-white rounded p-3 me-3">
+                        <i class="bi bi-calendar-check fs-4"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted">Completed</small>
+                        <h2 class="mb-0">15</h2>
+                        <small class="text-muted">All Time</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body d-flex align-items-center">
+                    <div class="bg-warning text-white rounded p-3 me-3">
+                        <i class="bi bi-clock-history fs-4"></i>
+                    </div>
+                    <div>
+                        <small class="text-muted">Upcoming</small>
+                        <h2 class="mb-0">48</h2>
+                        <small class="text-muted">All Time</small>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+    <!-- Table + Details Section -->
+    <div class="row">
+
+        <!-- Left Section -->
+        <!-- <div class="col-lg-9"> -->
+
+            <div class="card border-0 shadow-sm">
+
+                <!-- Filters -->
+                <div class="card-header bg-white border-0 p-3">
+
+                    <div class="row g-2">
+
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" placeholder="Search hearing...">
+                        </div>
+                       
+                        <div class="col-md-2 text-end">
+                            <button class="btn btn-outline-secondary w-100">
+                                Export
+                            </button>
+                        </div>
+
+                    </div>
+
+                <!-- </div> -->
+
+               <!-- Table Card -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Case</th>
+                            <th>Hearing Date</th>
+                            <th>Purpose</th>
+                            <th>Next Date</th>
+                            <th>Next Purpose</th>
+                            <th>Attendance</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for hearing in hearings %}
+                        <tr>
+                            <td>
+                                {{ hearing.case.case_number }}
+                            </td>
+
+                            <td>
+                                {{ hearing.hearing_date }}
+                            </td>
+
+                            <td>
+                                <span class="badge bg-info text-dark">
+                                    {{ hearing.get_purpose_display }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ hearing.next_date|default:"-" }}
+                            </td>
+
+                            <td>
+                                {{ hearing.next_purpose|default:"-" }}
+                            </td>
+
+                            <td>
+                                {% if hearing.attendance == 'present' %}
+                                    <span class="badge bg-success">Present</span>
+                                {% elif hearing.attendance == 'absent' %}
+                                    <span class="badge bg-danger">Absent</span>
+                                {% elif hearing.attendance == 'adj_court' %}
+                                    <span class="badge bg-warning text-dark">Adj. by Court</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Adj. by Party</span>
+                                {% endif %}
+                            </td>
+
+                            <td class="text-end">
+                                <a href="{% url 'hearing:update' hearing.pk %}" 
+                                   class="btn btn-sm btn-outline-warning">
+                                    Edit
+                                </a>
+
+                                {% include "core/components/delete_model.html" %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="7" class="text-center text-muted">
+                                No hearings found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+    <!-- Pagination -->
+    <div class="card-footer bg-white">
+
+        <div class="d-flex justify-content-between align-items-center">
+
+            <small class="text-muted">
+                Showing 1 to 8 of 14 hearings
+            </small>
+
+            <nav>
+                <ul class="pagination pagination-sm mb-0">
+
+                    <li class="page-item">
+                        <a class="page-link" href="#">«</a>
+                    </li>
+
+                    <li class="page-item active">
+                        <a class="page-link" href="#">1</a>
+                    </li>
+
+                    <li class="page-item">
+                        <a class="page-link" href="#">2</a>
+                    </li>
+
+                    <li class="page-item">
+                        <a class="page-link" href="#">»</a>
+                    </li>
+
+                </ul>
+            </nav>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+{% endblock %}

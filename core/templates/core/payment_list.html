@@ -1,0 +1,286 @@
+{% extends "core/dashboard.html" %}
+{% load static %}
+
+{% block title %}Payments | LCMS{% endblock %}
+
+{% block style %}
+<style>
+  .card {
+    border-radius: 12px;
+  }
+
+  .stat-card i {
+    font-size: 22px;
+  }
+
+  .table td,
+  .table th {
+    vertical-align: middle;
+  }
+
+  .badge {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+  }
+
+  .payment-row {
+    cursor: pointer;
+  }
+
+  .payment-row:hover {
+    background-color: #f0f4ff;
+  }
+
+  .payment-row.selected {
+    background-color: #e0e9ff;
+    font-weight: 500;
+  }
+
+  .detail-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6c757d;
+    margin-bottom: 2px;
+  }
+
+  .detail-value {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 14px;
+    word-break: break-word;
+  }
+
+  #payment-detail-panel {
+    position: sticky;
+    top: 20px;
+  }
+</style>
+{% endblock %}
+
+{% block main-content %}
+{% csrf_token %}
+<div class="container-fluid">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold mb-0">Payments</h3>
+      <small class="text-muted">Track and manage all payment records.</small>
+    </div>
+    <a href="{% url 'payment:create' %}" class="btn btn-primary">
+      + Add New Payment
+    </a>
+  </div>
+
+  <!-- Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Total Payments</small>
+            <h4>{{ total_payments }}</h4>
+            <small class="text-muted">All payment records</small>
+          </div>
+          <i class="bi bi-credit-card text-primary"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Total Amount Received</small>
+            <h4>₹{{ payments_total_amount }}</h4>
+            <small class="text-muted">Across all cases</small>
+          </div>
+          <i class="bi bi-cash-stack text-success"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>This Month</small>
+            <h4>₹{{ payments_month_amount }}</h4>
+            <small class="text-muted">{{ payments_month_count }} payment(s)</small>
+          </div>
+          <i class="bi bi-calendar-check text-warning"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+
+    <!-- Table -->
+    <div class="col-lg-9">
+      <div class="card p-3">
+
+        <div class="table-responsive">
+          <table class="table align-middle">
+
+            <thead class="table-light">
+              <tr>
+                <th>Date</th>
+                <th>Case No.</th>
+                <th>Client</th>
+                <th>Amount</th>
+                <th>Mode</th>
+                <th>Reference No.</th>
+                <th>Hearing</th>
+                <th></th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for payment in payments %}
+              <tr class="payment-row"
+                data-date="{{ payment.payment_date|date:'d M Y' }}"
+                data-case="{{ payment.case.case_number }}"
+                data-client="{{ payment.case.client_names }}"
+                data-amount="{{ payment.amount }}"
+                data-mode="{{ payment.get_payment_mode_display }}"
+                data-reference="{{ payment.reference_number|default:'-' }}"
+                data-notes="{{ payment.notes|default:'-' }}"
+                data-hearing="{% if payment.hearing %}{{ payment.hearing.hearing_date|date:'d M Y' }} ({{ payment.hearing.get_purpose_display }}){% else %}-{% endif %}"
+                data-edit-url="{% url 'payment:update' payment.pk %}"
+                data-delete-url="{% url 'payment:delete' payment.pk %}"
+              >
+                <td>{{ payment.payment_date|date:"d M Y" }}</td>
+                <td>{{ payment.case.case_number }}</td>
+                <td>{{ payment.case.client_names }}</td>
+                <td><strong>₹{{ payment.amount }}</strong></td>
+                <td>
+                  {% if payment.payment_mode == "cash" %}
+                    <span class="badge bg-success">Cash</span>
+                  {% elif payment.payment_mode == "upi" %}
+                    <span class="badge bg-info text-dark">UPI</span>
+                  {% elif payment.payment_mode == "bank" %}
+                    <span class="badge bg-primary">Bank Transfer</span>
+                  {% elif payment.payment_mode == "cheque" %}
+                    <span class="badge bg-warning text-dark">Cheque</span>
+                  {% else %}
+                    <span class="badge bg-secondary">Other</span>
+                  {% endif %}
+                </td>
+                <td>{{ payment.reference_number|default:"-" }}</td>
+                <td>
+                  {% if payment.hearing %}
+                    <span class="text-muted small">{{ payment.hearing.hearing_date|date:"d M Y" }}</span>
+                  {% else %}
+                    <span class="text-muted">—</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <a href="{% url 'payment:update' payment.pk %}" class="btn btn-sm btn-light">
+                    <i class="bi bi-pencil"></i>
+                  </a>
+                  {% include "core/components/delete_model.html" %}
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="8" class="text-center text-muted py-4">
+                  <i class="bi bi-credit-card" style="font-size: 32px;"></i>
+                  <p class="mt-2 mb-0">No payments found</p>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        {% include "core/components/pagination.html" %}
+
+      </div>
+    </div>
+
+    <!-- Right Sidebar: Payment Details -->
+    <div class="col-lg-3">
+      <div class="card p-3" id="payment-detail-panel">
+
+        <div id="detail-placeholder" class="text-muted text-center py-4">
+          <i class="bi bi-credit-card" style="font-size: 40px;"></i>
+          <p class="mt-2 mb-0">Select a payment to view details</p>
+        </div>
+
+        <div id="detail-content" style="display:none;">
+          <h6 class="fw-bold mb-3" id="detail-amount"></h6>
+          <hr class="mt-0">
+
+          <p class="detail-label">Payment Date</p>
+          <p class="detail-value" id="detail-date"></p>
+
+          <p class="detail-label">Case No.</p>
+          <p class="detail-value" id="detail-case"></p>
+
+          <p class="detail-label">Client</p>
+          <p class="detail-value" id="detail-client"></p>
+
+          <p class="detail-label">Payment Mode</p>
+          <p class="detail-value" id="detail-mode"></p>
+
+          <p class="detail-label">Reference No.</p>
+          <p class="detail-value" id="detail-reference"></p>
+
+          <p class="detail-label">Linked Hearing</p>
+          <p class="detail-value" id="detail-hearing"></p>
+
+          <p class="detail-label">Notes</p>
+          <p class="detail-value" id="detail-notes"></p>
+
+          <div class="d-grid gap-2 mt-3">
+            <a id="detail-edit-btn" href="#" class="btn btn-outline-primary btn-sm">
+              <i class="bi bi-pencil"></i> Edit Payment
+            </a>
+            <a id="detail-delete-btn" href="#" class="btn btn-outline-danger btn-sm">
+              <i class="bi bi-trash"></i> Delete Payment
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.payment-row').forEach(function(row) {
+    row.addEventListener('click', function(e) {
+      // Don't trigger if clicking the edit/delete buttons
+      if (e.target.closest('a')) return;
+
+      // Highlight selected row
+      document.querySelectorAll('.payment-row').forEach(r => r.classList.remove('selected'));
+      row.classList.add('selected');
+
+      // Populate sidebar
+      document.getElementById('detail-amount').textContent    = '₹' + row.dataset.amount;
+      document.getElementById('detail-date').textContent      = row.dataset.date;
+      document.getElementById('detail-case').textContent      = row.dataset.case;
+      document.getElementById('detail-client').textContent    = row.dataset.client;
+      document.getElementById('detail-mode').textContent      = row.dataset.mode;
+      document.getElementById('detail-reference').textContent = row.dataset.reference;
+      document.getElementById('detail-hearing').textContent   = row.dataset.hearing;
+      document.getElementById('detail-notes').textContent     = row.dataset.notes;
+      document.getElementById('detail-edit-btn').href         = row.dataset.editUrl;
+      document.getElementById('detail-delete-btn').href       = row.dataset.deleteUrl;
+
+      // Show content, hide placeholder
+      document.getElementById('detail-placeholder').style.display = 'none';
+      document.getElementById('detail-content').style.display     = 'block';
+    });
+  });
+</script>
+
+{% endblock %}
