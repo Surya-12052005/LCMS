@@ -196,7 +196,7 @@
                   <a href="{% url 'case:update' case.pk %}" class="btn btn-sm btn-light">
                     <i class="bi bi-pencil"></i>
                   </a>
-                  {% include "core/components/pop_up.html" with object=case type_name="case" object_label=case.title delete_url_name="case:delete" %}
+                  {% include "core/components/delete_model.html" %}
                   </li>
                 </td>
               </tr>

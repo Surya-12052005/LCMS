@@ -168,7 +168,7 @@
                   <a href="{% url 'expense:update' expense.pk %}" class="btn btn-sm btn-light">
                     <i class="bi bi-pencil"></i>
                   </a>
-                  {% include "core/components/pop_up.html" with object=expense type_name="expense" object_label=expense.name delete_url_name="expense:delete" %}
+                  {% include "core/components/delete_model.html" %}
                 </td>
               </tr>
               {% empty %}

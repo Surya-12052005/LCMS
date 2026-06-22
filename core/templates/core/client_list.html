@@ -156,7 +156,7 @@
                   <a href="{% url 'client:update' client.pk %}" class="btn btn-sm btn-light">
                     <i class="bi bi-pencil"></i>
                   </a>
-                  {% include "core/components/pop_up.html" with object=client type_name="client" object_label=client.name delete_url_name="client:delete" %}
+                  {% include "core/components/delete_model.html" %}
                 </td>
               </tr>
               {% empty %}
