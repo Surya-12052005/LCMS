@@ -2,7 +2,7 @@ from datetime import timedelta
 
 from django.utils import timezone
 
-DEFAULT_PAGINATE_BY = 10
+DEFAULT_PAGINATE_BY = 100
 
 
 def get_current_date():
@@ -38,9 +38,11 @@ def dashboard_stats(request):
         if total_cases == 0:
             case_active_percent = 0
             case_decided_percent = 0
+            case_awaited_percent = 0
         else:
             case_active_percent = round((active_cases / total_cases * 100), 1)
             case_decided_percent = round((decided_cases / total_cases * 100), 1)
+            case_awaited_percent = round((awaited_cases / total_cases * 100), 1)
 
         # Global client stats
         now = timezone.now()
@@ -99,6 +101,7 @@ def dashboard_stats(request):
             'decided_cases': decided_cases,
             'awaited_cases': awaited_cases,
             'case_decided_percent': case_decided_percent,
+            'case_awaited_percent': case_awaited_percent,
             'today_count': today_count,
             'tomorrow_count': tomorrow_count,
             'today_date': today.strftime('%Y-%m-%d'),

@@ -42,7 +42,7 @@
 
   <!-- Stats -->
   <div class="row g-3 mb-4">
-    <div class="col-md-4">
+    <div class="col-md-3">
       <div class="card stat-card p-3">
         <div class="d-flex justify-content-between">
           <div>
@@ -55,7 +55,7 @@
       </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-md-3">
       <div class="card stat-card p-3">
         <div class="d-flex justify-content-between">
           <div>
@@ -68,13 +68,26 @@
       </div>
     </div>
 
-    <div class="col-md-4">
+    <div class="col-md-3">
       <div class="card stat-card p-3">
         <div class="d-flex justify-content-between">
           <div>
             <small>Decided Cases</small>
             <h4>{{ decided_cases }}</h4>
             <small class="text-muted">{{ case_decided_percent }}%</small>
+          </div>
+          <i class="bi bi-clock text-warning"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card stat-card p-3">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Awaited Cases</small>
+            <h4>{{ awaited_cases }}</h4>
+            <small class="text-muted">{{ case_awaited_percent }}%</small>
           </div>
           <i class="bi bi-clock text-warning"></i>
         </div>
