@@ -16,6 +16,7 @@ urlpatterns = [
     path('expense-types/', include('core.urls.expense_type')),
     path('case-types/', include('core.urls.case_type')),
     path('police-stations/', include('core.urls.police_station')),
+    path('client-sides/', include('core.urls.client_side')),
     path('payments/', include('core.urls.payment')),
     path('calendar/', auth.calendar, name='calendar'),
 ]
