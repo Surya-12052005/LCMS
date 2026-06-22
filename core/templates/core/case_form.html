@@ -34,8 +34,12 @@
         padding: 8px 10px;
     }
 
-    select {
+    select:not([multiple]) {
         height: 44px;
+    }
+
+    select[multiple] {
+        height: auto;
     }
 
     textarea {
@@ -72,8 +76,8 @@
             <div class="row g-3">
 
                 <div class="col-md-4">
-                    <label class="form-label">Client*</label>
-                    {{ form.client }}
+                    <label class="form-label">Clients*</label>
+                    {{ form.clients}}
                 </div>
 
                 <div class="col-md-4">
@@ -82,8 +86,8 @@
                 </div>
 
                 <div class="col-md-4">
-                    <label class="form-label">Advocate*</label>
-                    {{ form.advocate }}
+                    <label class="form-label">Advocates*</label>
+                    {{ form.advocates }}
                 </div>
 
                 <div class="col-md-4">
