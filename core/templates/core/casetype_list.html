@@ -9,13 +9,13 @@
     <!-- Page Header -->
     <div class="d-flex justify-content-between">
         <div>
-            <h2 class="fw-bold">Case Types</h2>
+            <h4 class="fw-bold">Case Types</h4>
             <p class="text-muted">Manage all case types used in the system.</p>
         </div>
 
         <div>
-            <a href="{% url 'case_type:create' %}" class="btn btn-primary">
-                <i class="bi bi-plus-lg me-2"></i>New</a>
+            <a href="{% url 'case_type:create' %}" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-plus-circle me-2"></i>New</a>
         </div>
     </div>
 
@@ -93,7 +93,7 @@
             <div class="card border-0 shadow-sm">
 
                 <!-- Filters -->
-                <div class="card-header bg-white border-0 p-3">
+                <div class="card-header bg-white border-0 py-3">
 
                     <div class="row g-2">
 
@@ -125,13 +125,11 @@
 
                 <!-- Table -->
                 <div class="table-responsive">
-                    <table class="table align-middle mb-0">
+                    <table class="table table-sm table-hover mb-0">
 
-                        <thead class="table-light">
+                        <thead class="table-dark">
                             <tr>
-                                <th>S. No.</th>
                                 <th>Name</th>
-                                <th>Status</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -140,15 +138,11 @@
 
                             {% for case_type in case_types %}
                             <tr>
-                                <td>{{ forloop.counter }}</td>
                                 <td>{{ case_type.name }}</td>
-                                <td>
-                                    <span class="badge bg-success">Active</span>
-                                </td>
-                                <td>
                                
+                                <td>
                                     <a href="{% url 'case_type:update' case_type.pk %}"
-                                        class="btn btn-outline-success btn-sm">
+                                        class="btn btn-outline-success btn-sm me-1">
                                         <i class="bi bi-pencil-square"></i>
                                     </a>
 
@@ -157,7 +151,7 @@
                             </tr>
                             {% empty %}
                             <tr>
-                                <td colspan="4" class="text-center text-muted py-4">
+                                <td colspan="2" class="text-center text-muted p-4">
                                     No case types found.
                                 </td>
                             </tr>
@@ -168,21 +162,16 @@
                     </table>
                 </div>
 
+                
                 <!-- Pagination -->
-                <div class="card-footer bg-white">
+                <div class="card-footer bg-white mt-0 border-0">
 
-                    <div class="d-flex justify-content-between align-items-center">
-
-                        {% if is_paginated %}
-                        <small class="text-muted">
-                            Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ paginator.count }} entries
-                        </small>
-                        {% endif %}
-
-                        {% include "core/components/pagination.html" %}
-
-                    </div>
-
+                    <small class="text-muted">
+                        Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ paginator.count }} entries
+                    </small>
+                    
+                    {% include "core/components/pagination.html" %}
+                
                 </div>
 
             </div>
