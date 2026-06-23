@@ -14,6 +14,7 @@ from core.models import (
     Expense,
     ExpenseType,
     Hearing,
+    HearingPurpose,
     Payment,
     PoliceStation,
 )
@@ -127,6 +128,7 @@ class CaseForm(forms.ModelForm):
 
         widgets = {
             'filing_date': forms.DateInput(attrs={'type': 'date'}),
+            'next_hearing_date': forms.DateInput(attrs={'type': 'date'}),
         }
 
     def __init__(self, *args, **kwargs):
@@ -327,7 +329,6 @@ class HearingForm(forms.ModelForm):
 
         widgets = {
             'hearing_date': forms.DateInput(attrs={'type': 'date'}),
-            'next_date': forms.DateInput(attrs={'type': 'date'}),
         }
 
     def __init__(self, *args, **kwargs):
@@ -335,6 +336,12 @@ class HearingForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
         self.fields['case'].queryset = Case.objects.filter(user=user)
+
+
+class HearingPurposeForm(forms.ModelForm):
+    class Meta:
+        model = HearingPurpose
+        exclude = ['user']
 
 
 class ExpenseTypeForm(forms.ModelForm):
