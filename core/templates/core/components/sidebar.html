@@ -1,5 +1,5 @@
 <!-- Sidebar -->
-    <div class="bg-white border-end vh-100 sticky-top" id="sidebar">
+    <div class="bg-white border-end vh-100 sticky-top overflow-auto" id="sidebar">
         <script>
             if (localStorage.getItem("sidebarStatus") === "collapsed") {
                 document.getElementById("sidebar").classList.add("collapsed");
@@ -24,6 +24,10 @@
 
             <a href="{% url 'hearing:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'hearing' %}active{% endif %}" data-bs-toggle="tooltip" title="Hearings">
                 <i class="bi bi-calendar-event me-2"></i><span>Hearings</span>
+            </a>
+
+            <a href="{% url 'hearing_purpose:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'hearing_purpose' %}active{% endif %}" data-bs-toggle="tooltip" title="Hearing Purposes">
+                <i class="bi bi-calendar-heart me-2"></i><span>Hearing Purposes</span>
             </a>
 
             <a href="{% url 'client:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'client' %}active{% endif %}" data-bs-toggle="tooltip" title="Clients">
@@ -52,6 +56,14 @@
 
             <a href="{% url 'expense_type:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'expense_type' %}active{% endif %}" data-bs-toggle="tooltip" title="Expense Types">
                 <i class="bi bi-tag me-2"></i><span>Expense Types</span>
+            </a>
+
+            <a href="{% url 'police_station:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'police_station' %}active{% endif %}" data-bs-toggle="tooltip" title="Police Stations">
+                <i class="bi bi-building me-2"></i><span>Police Stations</span>
+            </a>
+
+            <a href="{% url 'client_side:list' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.namespace == 'client_side' %}active{% endif %}" data-bs-toggle="tooltip" title="Client Sides">
+                <i class="bi bi-person-vcard me-2"></i><span>Client Sides</span>
             </a>
 
         </div>

@@ -386,17 +386,8 @@
                             <tbody id="paymentTableBody"></tbody>
                         </table>
 
-                        <div class="d-flex justify-content-between align-items-center p-3 border-top">
-
-                            <small class="text-muted">
-        Showing 1 to 8 of 56 payments
-    </small>
-
-                            <nav>
-                                <ul class="pagination pagination-sm mb-0" id="pagination"></ul>
-                            </nav>
-
-                        </div>
+                        <!-- Pagination -->
+                        {% include "core/components/pagination.html" %}
 
                     </div>
 
@@ -931,8 +922,10 @@ Record Payment
     
     }
     
-    document.getElementById("pagination")
-    .innerHTML = html;
+    const paginationEl = document.getElementById("pagination");
+    if (paginationEl) {
+        paginationEl.innerHTML = html;
+    }
     
     }
     

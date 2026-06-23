@@ -109,9 +109,8 @@
                             <th>Case</th>
                             <th>Hearing Date</th>
                             <th>Purpose</th>
-                            <th>Next Date</th>
-                            <th>Next Purpose</th>
                             <th>Attendance</th>
+                            <th>Notes</th>
                             <th class="text-end">Actions</th>
                         </tr>
                     </thead>
@@ -124,21 +123,13 @@
                             </td>
 
                             <td>
-                                {{ hearing.hearing_date }}
+                                {{ hearing.hearing_date|date:"d/m/Y" }}
                             </td>
 
                             <td>
                                 <span class="badge bg-info text-dark">
-                                    {{ hearing.get_purpose_display }}
+                                    {{ hearing.purpose }}
                                 </span>
-                            </td>
-
-                            <td>
-                                {{ hearing.next_date|default:"-" }}
-                            </td>
-
-                            <td>
-                                {{ hearing.next_purpose|default:"-" }}
                             </td>
 
                             <td>
@@ -153,9 +144,13 @@
                                 {% endif %}
                             </td>
 
+                            <td>
+                                {{ hearing.notes|default:"-" }}
+                            </td>
+
                             <td class="text-end">
                                 <a href="{% url 'hearing:update' hearing.pk %}" 
-                                   class="btn btn-sm btn-outline-warning">
+                                   class="btn btn-sm btn-outline-success">
                                     Edit
                                 </a>
 
@@ -164,7 +159,7 @@
                         </tr>
                         {% empty %}
                         <tr>
-                            <td colspan="7" class="text-center text-muted">
+                            <td colspan="6" class="text-center text-muted">
                                 No hearings found.
                             </td>
                         </tr>
@@ -178,39 +173,7 @@
     </div>
 </div>
     <!-- Pagination -->
-    <div class="card-footer bg-white">
-
-        <div class="d-flex justify-content-between align-items-center">
-
-            <small class="text-muted">
-                Showing 1 to 8 of 14 hearings
-            </small>
-
-            <nav>
-                <ul class="pagination pagination-sm mb-0">
-
-                    <li class="page-item">
-                        <a class="page-link" href="#">«</a>
-                    </li>
-
-                    <li class="page-item active">
-                        <a class="page-link" href="#">1</a>
-                    </li>
-
-                    <li class="page-item">
-                        <a class="page-link" href="#">2</a>
-                    </li>
-
-                    <li class="page-item">
-                        <a class="page-link" href="#">»</a>
-                    </li>
-
-                </ul>
-            </nav>
-
-        </div>
-
-    </div>
+    {% include "core/components/pagination.html" %}
 
 </div>
 

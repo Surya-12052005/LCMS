@@ -26,20 +26,26 @@ def dashboard_stats(request):
         total_cases = request.user.cases.count()
         active_cases = request.user.cases.filter(status='active').count()
         decided_cases = request.user.cases.filter(status='decided').count()
+        awaited_cases = request.user.cases.filter(
+            status='active',
+            next_hearing_date__isnull=True
+        ).count()
 
-        today_count = (
-            request.user.cases.filter(hearings__next_date=today).distinct().count()
-        )
-        tomorrow_count = (
-            request.user.cases.filter(hearings__next_date=tomorrow).distinct().count()
-        )
+        today_count = request.user.cases.filter(
+            next_hearing_date=today
+        ).count()
+        tomorrow_count = request.user.cases.filter(
+            next_hearing_date=tomorrow
+        ).count()
 
         if total_cases == 0:
             case_active_percent = 0
             case_decided_percent = 0
+            case_awaited_percent = 0
         else:
             case_active_percent = round((active_cases / total_cases * 100), 1)
             case_decided_percent = round((decided_cases / total_cases * 100), 1)
+            case_awaited_percent = round((awaited_cases / total_cases * 100), 1)
 
         # Global client stats
         now = timezone.now()
@@ -96,7 +102,9 @@ def dashboard_stats(request):
             'active_cases': active_cases,
             'case_active_percent': case_active_percent,
             'decided_cases': decided_cases,
+            'awaited_cases': awaited_cases,
             'case_decided_percent': case_decided_percent,
+            'case_awaited_percent': case_awaited_percent,
             'today_count': today_count,
             'tomorrow_count': tomorrow_count,
             'today_date': today.strftime('%Y-%m-%d'),

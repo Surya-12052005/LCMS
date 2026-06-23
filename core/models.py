@@ -267,6 +267,11 @@ class Case(models.Model):
     opposing_counsel_name = models.CharField(max_length=200, blank=True)
     opposing_counsel_phone = models.CharField(max_length=15, blank=True)
 
+    next_hearing_date = models.DateField(
+        null=True,
+        blank=True
+    )
+
     # ---- billing configuration (flat) ----
     billing_type = models.CharField(
         max_length=20, choices=BILLING_TYPE_CHOICES, default='fixed'
@@ -316,13 +321,22 @@ class Case(models.Model):
     def __str__(self):
         clients = self.clients.all()
         client_name = clients[0].name if clients else 'N/A'
+
         advocates = self.advocates.all()
         advocate_name = advocates[0].name if advocates else 'N/A'
-        opp_party = self.opposing_party_name or 'N/A'
-        next_hr = self.next_hearing
-        hr_date = next_hr.next_date if next_hr else 'No hearing scheduled'
-        return f'{self.case_number} - Client: {client_name} | Advocate: {advocate_name} | Opposing Party: {opp_party} | Next Hearing: {hr_date}'
 
+        opp_party = self.opposing_party_name or 'N/A'
+
+        hr_date = self.next_hearing_date or 'No hearing scheduled'
+
+        return (
+            f'{self.case_number} - '
+            f'Client: {client_name} | '
+            f'Advocate: {advocate_name} | '
+            f'Opposing Party: {opp_party} | '
+            f'Next Hearing: {hr_date}'
+        )
+    
     # ---- helper properties ----
     @property
     def total_billed(self):
@@ -336,14 +350,12 @@ class Case(models.Model):
 
     @property
     def next_hearing(self):
-        """Returns the nearest upcoming hearing date, if any."""
-        from core.utils import get_current_date
+        if not self.next_hearing_date:
+            return None
 
-        return (
-            self.hearings.filter(next_date__gte=get_current_date())
-            .order_by('next_date')
-            .first()
-        )
+        return self.hearings.filter(
+            hearing_date=self.next_hearing_date
+        ).first()
 
     @property
     def client_names(self):
@@ -443,22 +455,38 @@ class CaseAdvocate(models.Model):
 
 
 # ---------------------------------------------------------------------------
-# 8. HEARING
+# 8. HEARING PURPOSE
+# ---------------------------------------------------------------------------
+
+
+class HearingPurpose(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='hearing_purposes',
+    )
+    name = models.CharField(max_length=200)
+
+    class Meta:
+        ordering = ['name']
+        verbose_name = 'Hearing Purpose'
+        verbose_name_plural = 'Hearing Purposes'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_hearing_purpose_name'
+            )
+        ]
+
+    def __str__(self):
+        return self.name
+    
+
+# ---------------------------------------------------------------------------
+# 8A. HEARING
 # ---------------------------------------------------------------------------
 
 
 class Hearing(models.Model):
-    PURPOSE_CHOICES = [
-        ('arguments', 'Arguments'),
-        ('evidence', 'Evidence / Examination'),
-        ('framing', 'Framing of Issues'),
-        ('order', 'Order'),
-        ('judgment', 'Judgment'),
-        ('filing', 'Filing / Presentation'),
-        ('admission', 'Admission'),
-        ('misc', 'Miscellaneous'),
-    ]
-
     ATTENDANCE_CHOICES = [
         ('present', 'Present'),
         ('absent', 'Absent'),
@@ -471,24 +499,45 @@ class Hearing(models.Model):
         on_delete=models.CASCADE,
         related_name='hearings',
     )
-    case = models.ForeignKey(Case, on_delete=models.CASCADE, related_name='hearings')
-    hearing_date = models.DateField()
-    purpose = models.CharField(max_length=20, choices=PURPOSE_CHOICES, default='misc')
-    next_date = models.DateField(blank=True, null=True)
-    next_purpose = models.CharField(max_length=100, blank=True)
-    attendance = models.CharField(
-        max_length=15, choices=ATTENDANCE_CHOICES, default='present'
+
+    case = models.ForeignKey(
+        Case,
+        on_delete=models.CASCADE,
+        related_name='hearings',
     )
+
+    hearing_date = models.DateField()
+
+    purpose = models.ForeignKey(
+        HearingPurpose,
+        on_delete=models.CASCADE,
+        related_name='hearings'
+    )
+
+    attendance = models.CharField(
+        max_length=15,
+        choices=ATTENDANCE_CHOICES,
+        default='present'
+    )
+
+    notes = models.TextField(
+        blank=True,
+        help_text='Proceedings, orders passed, submissions made, etc.'
+    )
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ['-hearing_date']
+        ordering = ['-hearing_date', '-created_at']
         verbose_name = 'Hearing'
         verbose_name_plural = 'Hearings'
 
     def __str__(self):
-        return f'{self.case.case_number} — {self.hearing_date} ({self.get_purpose_display()})'
-
+        return (
+            f'{self.case.case_number} - '
+            f'{self.hearing_date} - '
+            f'{self.purpose.name}'
+        )
 
 # ---------------------------------------------------------------------------
 # 9. PAYMENT

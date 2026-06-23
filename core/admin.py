@@ -12,6 +12,7 @@ from .models import (
     Expense,
     ExpenseType,
     Hearing,
+    HearingPurpose,
     Payment,
     PoliceStation,
 )
@@ -24,7 +25,7 @@ from .models import (
 class HearingInline(admin.TabularInline):
     model = Hearing
     extra = 1
-    fields = ('hearing_date', 'purpose', 'attendance', 'next_date', 'next_purpose')
+    fields = ('hearing_date', 'purpose', 'attendance', 'notes')
     ordering = ('-hearing_date',)
     show_change_link = True
 
@@ -253,14 +254,8 @@ class CaseAdmin(admin.ModelAdmin):
 
     @admin.display(description='Next Hearing')
     def next_hearing_date(self, obj):
-        h = obj.next_hearing
-        if h:
-            purpose_str = h.next_purpose or h.get_purpose_display()
-            return format_html(
-                '<strong>{}</strong><br/><small style="color:#666">{}</small>',
-                h.next_date.strftime('%d %b %Y'),
-                purpose_str,
-            )
+        if obj.next_hearing_date:
+            return obj.next_hearing_date.strftime('%d %b %Y')
         return '—'
 
     @admin.display(description='Billed (₹)', ordering='total_paid')
@@ -282,13 +277,27 @@ class HearingAdmin(admin.ModelAdmin):
         'hearing_date',
         'purpose',
         'attendance',
-        'next_date',
-        'next_purpose',
+        'notes',
     )
     list_filter = ('purpose', 'attendance', 'hearing_date')
     search_fields = ('case__case_number', 'case__cnr_number')
     ordering = ('-hearing_date',)
     autocomplete_fields = ('case',)
+
+
+# ---------------------------------------------------------------------------
+# HEARING PURPOSE
+# ---------------------------------------------------------------------------
+
+
+@admin.register(HearingPurpose)
+class HearingPurposeAdmin(admin.ModelAdmin):
+    list_display = (
+        'user',
+        'name',
+    )
+    search_fields = ('name',)
+    ordering = ('name',)
 
 
 # ---------------------------------------------------------------------------
