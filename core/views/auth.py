@@ -9,7 +9,39 @@ from core.forms import LogInForm, SignUpForm
 
 def index(request):
     if request.user.is_authenticated:
-        return render(request, 'core/dashboard.html')
+        from django.db.models import Count, Q
+        from datetime import timedelta
+        from django.utils import timezone
+        from core.utils import get_current_date
+        
+        today = get_current_date()
+        tomorrow = today + timedelta(days=1)
+        
+        case_stats = request.user.cases.aggregate(
+            total=Count('id', distinct=True),
+            active=Count('id', filter=Q(status='active'), distinct=True),
+            decided=Count('id', filter=Q(status='decided'), distinct=True),
+            awaited=Count('id', filter=Q(status='active', next_hearing_date__isnull=True), distinct=True),
+            today=Count('id', filter=Q(next_hearing_date=today), distinct=True),
+            tomorrow=Count('id', filter=Q(next_hearing_date=tomorrow), distinct=True)
+        )
+        
+        total_cases = case_stats['total'] or 0
+        active_cases = case_stats['active'] or 0
+        decided_cases = case_stats['decided'] or 0
+        awaited_cases = case_stats['awaited'] or 0
+
+        context = {
+            'total_cases': total_cases,
+            'active_cases': active_cases,
+            'decided_cases': decided_cases,
+            'awaited_cases': awaited_cases,
+            'today_count': case_stats['today'] or 0,
+            'tomorrow_count': case_stats['tomorrow'] or 0,
+            'today_date': today.strftime('%Y-%m-%d'),
+            'tomorrow_date': tomorrow.strftime('%Y-%m-%d'),
+        }
+        return render(request, 'core/dashboard.html', context)
 
     return render(request, 'core/index.html')
 
@@ -42,3 +74,10 @@ class SignUpView(CreateView):
 
 def calendar(request):
     return render(request, 'core/calendar.html')
+
+
+def configuration(request):
+    if request.user.is_authenticated:
+        return render(request, 'core/configurations.html')
+
+    return redirect('login')

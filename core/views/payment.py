@@ -1,16 +1,36 @@
+from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import PaymentForm
 from core.models import Payment
-from core.utils import DEFAULT_PAGINATE_BY
 
 
 class PaymentListView(LoginRequiredMixin, ListView):
     model = Payment
     context_object_name = 'payments'
-    paginate_by = DEFAULT_PAGINATE_BY
+    paginate_by = settings.DEFAULT_PAGINATE_BY
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        from django.db.models import Count, Q, Sum
+        from django.utils import timezone
+
+        now = timezone.now()
+        payment_stats = self.request.user.payments.aggregate(
+            total_count=Count('id', distinct=True),
+            total_amount=Sum('amount'),
+            month_count=Count('id', filter=Q(payment_date__year=now.year, payment_date__month=now.month), distinct=True),
+            month_amount=Sum('amount', filter=Q(payment_date__year=now.year, payment_date__month=now.month))
+        )
+        context.update({
+            'total_payments': payment_stats['total_count'] or 0,
+            'payments_total_amount': payment_stats['total_amount'] or 0,
+            'payments_month_count': payment_stats['month_count'] or 0,
+            'payments_month_amount': payment_stats['month_amount'] or 0,
+        })
+        return context
 
     def get_queryset(self):
         return self.request.user.payments.select_related('case', 'hearing').all()

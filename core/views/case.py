@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import F, Min, OuterRef, Q, Subquery
 from django.urls import reverse_lazy
@@ -5,13 +6,54 @@ from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import CaseForm
 from core.models import Case
-from core.utils import DEFAULT_PAGINATE_BY, get_current_date
+from core.utils import get_current_date
 
 
 class CaseListView(LoginRequiredMixin, ListView):
     model = Case
     context_object_name = 'cases'
-    paginate_by = DEFAULT_PAGINATE_BY
+    paginate_by = settings.DEFAULT_PAGINATE_BY
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        from django.db.models import Count, Q
+        from datetime import timedelta
+        from core.utils import get_current_date
+
+        today = get_current_date()
+        tomorrow = today + timedelta(days=1)
+
+        case_stats = self.request.user.cases.aggregate(
+            total=Count('id', distinct=True),
+            active=Count('id', filter=Q(status='active'), distinct=True),
+            decided=Count('id', filter=Q(status='decided'), distinct=True),
+            awaited=Count('id', filter=Q(status='active', next_hearing_date__isnull=True), distinct=True)
+        )
+
+        total_cases = case_stats['total'] or 0
+        active_cases = case_stats['active'] or 0
+        decided_cases = case_stats['decided'] or 0
+        awaited_cases = case_stats['awaited'] or 0
+
+        if total_cases == 0:
+            case_active_percent = 0
+            case_decided_percent = 0
+            case_awaited_percent = 0
+        else:
+            case_active_percent = round((active_cases / total_cases * 100), 1)
+            case_decided_percent = round((decided_cases / total_cases * 100), 1)
+            case_awaited_percent = round((awaited_cases / total_cases * 100), 1)
+
+        context.update({
+            'total_cases': total_cases,
+            'active_cases': active_cases,
+            'decided_cases': decided_cases,
+            'awaited_cases': awaited_cases,
+            'case_active_percent': case_active_percent,
+            'case_decided_percent': case_decided_percent,
+            'case_awaited_percent': case_awaited_percent,
+        })
+        return context
 
     def get_queryset(self):
         queryset = (

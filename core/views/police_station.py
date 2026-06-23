@@ -1,16 +1,16 @@
+from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import PoliceStationForm
 from core.models import PoliceStation
-from core.utils import DEFAULT_PAGINATE_BY
 
 
 class PoliceStationListView(LoginRequiredMixin, ListView):
     model = PoliceStation
     context_object_name = 'police_stations'
-    paginate_by = DEFAULT_PAGINATE_BY
+    paginate_by = settings.DEFAULT_PAGINATE_BY
 
     def get_queryset(self):
         return self.request.user.police_stations.all()
