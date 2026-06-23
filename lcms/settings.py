@@ -49,7 +49,6 @@ if not DEBUG:
 
 INSTALLED_APPS = [
     'core',
-    'debug_toolbar',
     'whitenoise.runserver_nostatic',
     'crispy_forms',
     'crispy_bootstrap5',
@@ -68,7 +67,6 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'debug_toolbar.middleware.DebugToolbarMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -169,17 +167,6 @@ LOGOUT_REDIRECT_URL = 'login'
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = 'bootstrap5'
 CRISPY_TEMPLATE_PACK = 'bootstrap5'
-
-INTERNAL_IPS = [
-    "127.0.0.1",
-]
-
-def show_toolbar(request):                                          
-    return True                                
-                                                                    
-DEBUG_TOOLBAR_CONFIG = {                                            
-    'SHOW_TOOLBAR_CALLBACK': 'lcms.settings.show_toolbar',          
-}
 
 # Pagination
 DEFAULT_PAGINATE_BY = 10
