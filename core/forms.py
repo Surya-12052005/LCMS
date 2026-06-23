@@ -125,6 +125,10 @@ class CaseForm(forms.ModelForm):
         model = Case
         exclude = ['user']
 
+        widgets = {
+            'filing_date': forms.DateInput(attrs={'type': 'date'}),
+        }
+
     def __init__(self, *args, **kwargs):
         user = kwargs.pop('user')
         super().__init__(*args, **kwargs)
@@ -320,6 +324,11 @@ class HearingForm(forms.ModelForm):
     class Meta:
         model = Hearing
         exclude = ['user']
+
+        widgets = {
+            'hearing_date': forms.DateInput(attrs={'type': 'date'}),
+            'next_date': forms.DateInput(attrs={'type': 'date'}),
+        }
 
     def __init__(self, *args, **kwargs):
         user = kwargs.pop('user')
