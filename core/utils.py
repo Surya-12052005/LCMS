@@ -22,6 +22,7 @@ def dashboard_stats(request):
     if request.user.is_authenticated:
         today = get_current_date()
         tomorrow = today + timedelta(days=1)
+        now = timezone.now()
 
         # Global case stats
         total_cases = request.user.cases.count()
@@ -63,23 +64,37 @@ def dashboard_stats(request):
 
 
         # Global client stats
-        now = timezone.now()
         total_clients = request.user.clients.count()
-        active_clients = (
-            request.user.clients.filter(cases__status='active').distinct().count()
-        )
-        client_active_percent = (
-            int((active_clients / total_clients) * 100) if total_clients > 0 else 0
-        )
-        referred_clients = (
-            request.user.clients.exclude(referred_person='')
-            .exclude(referred_person__isnull=True)
-            .count()
-        )
+        active_clients = request.user.clients.filter(cases__status='active').distinct().count()
+
+        if total_clients == 0:
+            client_active_percent = 0
+        else:
+            client_active_percent = round((active_clients / total_clients * 100), 1)
+
         new_clients_count = request.user.clients.filter(
             created_at__year=now.year, created_at__month=now.month
         ).count()
 
+        # referred_clients = (
+        #     request.user.clients.exclude(referred_person='')
+        #     .exclude(referred_person__isnull=True)
+        #     .count()
+        # )
+
+        # Global advocates stats
+        total_advocates = request.user.advocates.count()
+        active_advocates = request.user.advocates.filter(cases__status='active').distinct().count()
+
+        if total_advocates == 0:
+            advocate_active_percent = 0
+        else:
+            advocate_active_percent = round((active_advocates / total_advocates * 100), 1)
+
+        new_advocates_count = request.user.advocates.filter(
+            created_at__year=now.year, created_at__month=now.month
+        ).count()
+        
         # Global payment stats
         from django.db.models import Sum
 
@@ -120,28 +135,38 @@ def dashboard_stats(request):
             'awaited_cases': awaited_cases,
             'case_decided_percent': case_decided_percent,
             'case_awaited_percent': case_awaited_percent,
+
             'today_count': today_count,
             'tomorrow_count': tomorrow_count,
             'today_date': today.strftime('%Y-%m-%d'),
             'tomorrow_date': tomorrow.strftime('%Y-%m-%d'),
+
             'total_clients': total_clients,
             'active_clients': active_clients,
             'client_active_percent': client_active_percent,
-            'referred_clients': referred_clients,
+            # 'referred_clients': referred_clients,
             'new_clients_count': new_clients_count,
+
             'total_payments': total_payments,
             'payments_total_amount': payments_total_amount,
             'payments_month_amount': payments_month_amount,
             'payments_month_count': payments_month_count,
+
             'total_expenses': total_expenses,
             'expenses_total_amount': expenses_total_amount,
             'expenses_month_amount': expenses_month_amount,
             'expenses_month_count': expenses_month_count,
+
             'total_courts': total_courts,
             'active_courts': active_courts,
             'inactive_courts': inactive_courts,
             'court_active_percent': court_active_percent,
             'court_inactive_percent': court_inactive_percent,
+
+            'total_advocates': total_advocates,
+            'active_advocates': active_advocates,
+            'advocate_active_percent': advocate_active_percent,
+            'new_advocates_count': new_advocates_count,
         }
     return {}
 
