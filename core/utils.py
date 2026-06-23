@@ -23,19 +23,13 @@ def dashboard_stats(request):
         today = get_current_date()
         tomorrow = today + timedelta(days=1)
 
+        # Global case stats
         total_cases = request.user.cases.count()
         active_cases = request.user.cases.filter(status='active').count()
         decided_cases = request.user.cases.filter(status='decided').count()
         awaited_cases = request.user.cases.filter(
             status='active',
             next_hearing_date__isnull=True
-        ).count()
-
-        today_count = request.user.cases.filter(
-            next_hearing_date=today
-        ).count()
-        tomorrow_count = request.user.cases.filter(
-            next_hearing_date=tomorrow
         ).count()
 
         if total_cases == 0:
@@ -46,6 +40,27 @@ def dashboard_stats(request):
             case_active_percent = round((active_cases / total_cases * 100), 1)
             case_decided_percent = round((decided_cases / total_cases * 100), 1)
             case_awaited_percent = round((awaited_cases / total_cases * 100), 1)
+
+        # Global Hearing stats
+        today_count = request.user.cases.filter(
+            next_hearing_date=today
+        ).count()
+        tomorrow_count = request.user.cases.filter(
+            next_hearing_date=tomorrow
+        ).count()
+
+        # Global Court stats
+        total_courts = request.user.courts.count()
+        active_courts = request.user.courts.filter(cases__status='active').distinct().count()
+        inactive_courts = total_courts - active_courts
+
+        if total_courts == 0:
+            court_active_percent = 0
+            court_inactive_percent = 0
+        else:
+            court_active_percent = round((active_courts / total_courts * 100), 1)
+            court_inactive_percent = round((inactive_courts / total_courts * 100), 1)
+
 
         # Global client stats
         now = timezone.now()
@@ -122,6 +137,11 @@ def dashboard_stats(request):
             'expenses_total_amount': expenses_total_amount,
             'expenses_month_amount': expenses_month_amount,
             'expenses_month_count': expenses_month_count,
+            'total_courts': total_courts,
+            'active_courts': active_courts,
+            'inactive_courts': inactive_courts,
+            'court_active_percent': court_active_percent,
+            'court_inactive_percent': court_inactive_percent,
         }
     return {}
 

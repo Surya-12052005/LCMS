@@ -40,7 +40,7 @@
             <!-- Statistics -->
             <div class="row g-4 mb-4">
 
-                <div class="col-lg-3 col-md-6">
+                <div class="col-lg-4 col-md-6">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body d-flex align-items-center gap-3">
                             <div class="bg-primary-subtle rounded p-3">
@@ -55,17 +55,7 @@
                     </div>
                 </div>
 
-                <div class="col-lg-3 col-md-6">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body d-flex align-items-center gap-3">
-                            <div class="bg-success-subtle rounded p-3">
-                                <i class="bi bi-geo-alt text-success fs-3"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-3 col-md-6">
+                <div class="col-lg-4 col-md-6">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body d-flex align-items-center gap-3">
                             <div class="bg-warning-subtle rounded p-3">
@@ -74,13 +64,13 @@
                             <div>
                                 <small class="text-muted">Active Courts</small>
                                 <h2 class="fw-bold mb-0">{{ active_courts }}</h2>
-                                <small class="text-muted">Currently Active</small>
+                                <small class="text-muted">{{ court_active_percent }}%</small>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="col-lg-3 col-md-6">
+                <div class="col-lg-4 col-md-6">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body d-flex align-items-center gap-3">
                             <div class="bg-danger-subtle rounded p-3">
@@ -89,7 +79,7 @@
                             <div>
                                 <small class="text-muted">Inactive Courts</small>
                                 <h2 class="fw-bold mb-0">{{ inactive_courts }}</h2>
-                                <small class="text-muted">Currently Inactive</small>
+                                <small class="text-muted">{{ court_inactive_percent }}%</small>
                             </div>
                         </div>
                     </div>
@@ -104,6 +94,8 @@
 
                     {% include 'core/components/search.html' %}
 
+                    <br>
+                    
                     <div class="table-responsive">
 
                         <table class="table align-middle">
