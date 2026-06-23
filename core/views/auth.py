@@ -46,6 +46,6 @@ def calendar(request):
 
 def configuration(request):
     if request.user.is_authenticated:
-        return render(request, 'core/configuration.html')
+        return render(request, 'core/configurations.html')
 
     return redirect('login')
