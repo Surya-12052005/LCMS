@@ -19,5 +19,7 @@ urlpatterns = [
     path('police-stations/', include('core.urls.police_station')),
     path('client-sides/', include('core.urls.client_side')),
     path('payments/', include('core.urls.payment')),
-    path('calendar/', auth.calendar, name='calendar'),
+    path('calendar/', auth.calendar, name='calendar'), 
+    path('configuration/', auth.configuration, name='configuration'),
+
 ]

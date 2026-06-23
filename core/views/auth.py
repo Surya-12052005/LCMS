@@ -42,3 +42,10 @@ class SignUpView(CreateView):
 
 def calendar(request):
     return render(request, 'core/calendar.html')
+
+
+def configuration(request):
+    if request.user.is_authenticated:
+        return render(request, 'core/configuration.html')
+
+    return redirect('login')
