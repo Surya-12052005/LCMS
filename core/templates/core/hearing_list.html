@@ -109,9 +109,8 @@
                             <th>Case</th>
                             <th>Hearing Date</th>
                             <th>Purpose</th>
-                            <th>Next Date</th>
-                            <th>Next Purpose</th>
                             <th>Attendance</th>
+                            <th>Notes</th>
                             <th class="text-end">Actions</th>
                         </tr>
                     </thead>
@@ -131,14 +130,6 @@
                                 <span class="badge bg-info text-dark">
                                     {{ hearing.get_purpose_display }}
                                 </span>
-                            </td>
-
-                            <td>
-                                {{ hearing.next_date|default:"-" }}
-                            </td>
-
-                            <td>
-                                {{ hearing.next_purpose|default:"-" }}
                             </td>
 
                             <td>
@@ -164,7 +155,7 @@
                         </tr>
                         {% empty %}
                         <tr>
-                            <td colspan="7" class="text-center text-muted">
+                            <td colspan="6" class="text-center text-muted">
                                 No hearings found.
                             </td>
                         </tr>

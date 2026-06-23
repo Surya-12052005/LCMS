@@ -14,39 +14,43 @@ class CaseListView(LoginRequiredMixin, ListView):
     paginate_by = DEFAULT_PAGINATE_BY
 
     def get_queryset(self):
-        from core.models import Hearing
-
-        today = get_current_date()
-
-        # Subquery: pick the single upcoming hearing row ordered by next_date asc
-        upcoming_qs = Hearing.objects.filter(
-            case=OuterRef('pk'),
-            next_date__gte=today,
-        ).order_by('next_date')
-
         queryset = (
             self.request.user.cases.all()
-            .select_related('court', 'case_type', 'client_side', 'police_station')
-            .prefetch_related('clients', 'advocates')
-            .annotate(
-                upcoming_hearing=Min(
-                    'hearings__next_date', filter=Q(hearings__next_date__gte=today)
-                ),
-                upcoming_hearing_date=Subquery(upcoming_qs.values('hearing_date')[:1]),
-                upcoming_next_purpose=Subquery(upcoming_qs.values('next_purpose')[:1]),
+            .select_related(
+                'court',
+                'case_type',
+                'client_side',
+                'police_station'
             )
-            .order_by(F('upcoming_hearing').asc(nulls_last=True), '-created_at')
+            .prefetch_related(
+                'clients',
+                'advocates'
+            )
+            .order_by(
+                F('next_hearing_date').asc(nulls_last=True),
+                '-created_at'
+            )
         )
+
         hearing_date = self.request.GET.get('hearing_date')
         status = self.request.GET.get('status')
         hearing_date__lte = self.request.GET.get('hearing_date__lte')
 
         if hearing_date__lte:
-            queryset = queryset.filter(hearings__next_date__lte=hearing_date__lte).distinct()
+            queryset = queryset.filter(
+                next_hearing_date__lte=hearing_date__lte
+            )
+
         if hearing_date:
-            queryset = queryset.filter(hearings__next_date=hearing_date).distinct()
+            queryset = queryset.filter(
+                next_hearing_date=hearing_date
+            )
+
         if status:
-            queryset = queryset.filter(status=status).distinct()
+            queryset = queryset.filter(
+                status=status
+            )
+
         return queryset
 
 

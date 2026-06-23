@@ -26,14 +26,17 @@ def dashboard_stats(request):
         total_cases = request.user.cases.count()
         active_cases = request.user.cases.filter(status='active').count()
         decided_cases = request.user.cases.filter(status='decided').count()
-        awaited_cases = request.user.cases.filter(status='active',hearings__next_date__lte=today).distinct().count()
+        awaited_cases = request.user.cases.filter(
+            status='active',
+            next_hearing_date__isnull=True
+        ).count()
 
-        today_count = (
-            request.user.cases.filter(hearings__next_date=today).distinct().count()
-        )
-        tomorrow_count = (
-            request.user.cases.filter(hearings__next_date=tomorrow).distinct().count()
-        )
+        today_count = request.user.cases.filter(
+            next_hearing_date=today
+        ).count()
+        tomorrow_count = request.user.cases.filter(
+            next_hearing_date=tomorrow
+        ).count()
 
         if total_cases == 0:
             case_active_percent = 0

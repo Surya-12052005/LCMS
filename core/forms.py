@@ -127,6 +127,7 @@ class CaseForm(forms.ModelForm):
 
         widgets = {
             'filing_date': forms.DateInput(attrs={'type': 'date'}),
+            'next_hearing_date': forms.DateInput(attrs={'type': 'date'}),
         }
 
     def __init__(self, *args, **kwargs):
@@ -327,7 +328,6 @@ class HearingForm(forms.ModelForm):
 
         widgets = {
             'hearing_date': forms.DateInput(attrs={'type': 'date'}),
-            'next_date': forms.DateInput(attrs={'type': 'date'}),
         }
 
     def __init__(self, *args, **kwargs):
