@@ -123,12 +123,12 @@
                             </td>
 
                             <td>
-                                {{ hearing.hearing_date }}
+                                {{ hearing.hearing_date|date:"d/m/Y" }}
                             </td>
 
                             <td>
                                 <span class="badge bg-info text-dark">
-                                    {{ hearing.get_purpose_display }}
+                                    {{ hearing.purpose }}
                                 </span>
                             </td>
 
@@ -144,9 +144,13 @@
                                 {% endif %}
                             </td>
 
+                            <td>
+                                {{ hearing.notes|default:"-" }}
+                            </td>
+
                             <td class="text-end">
                                 <a href="{% url 'hearing:update' hearing.pk %}" 
-                                   class="btn btn-sm btn-outline-warning">
+                                   class="btn btn-sm btn-outline-success">
                                     Edit
                                 </a>
 
