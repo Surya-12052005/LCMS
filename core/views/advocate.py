@@ -1,16 +1,17 @@
+from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import AdvocateForm
 from core.models import Advocate
-from core.utils import DEFAULT_PAGINATE_BY, get_annotated_advocates
+from core.utils import get_annotated_advocates
 
 
 class AdvocateListView(LoginRequiredMixin, ListView):
     model = Advocate
     context_object_name = 'advocates'
-    paginate_by = DEFAULT_PAGINATE_BY
+    paginate_by = settings.DEFAULT_PAGINATE_BY
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)

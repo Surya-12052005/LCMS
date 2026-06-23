@@ -180,3 +180,6 @@ def show_toolbar(request):
 DEBUG_TOOLBAR_CONFIG = {                                            
     'SHOW_TOOLBAR_CALLBACK': 'lcms.settings.show_toolbar',          
 }
+
+# Pagination
+DEFAULT_PAGINATE_BY = 10

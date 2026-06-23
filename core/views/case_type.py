@@ -1,16 +1,16 @@
+from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import CaseTypeForm
 from core.models import CaseType
-from core.utils import DEFAULT_PAGINATE_BY
 
 
 class CaseTypeListView(LoginRequiredMixin, ListView):
     model = CaseType
     context_object_name = 'case_types'
-    paginate_by = DEFAULT_PAGINATE_BY
+    paginate_by = settings.DEFAULT_PAGINATE_BY
 
     def get_queryset(self):
         return self.request.user.case_types.all()

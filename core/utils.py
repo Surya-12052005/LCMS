@@ -2,9 +2,6 @@ from datetime import timedelta
 
 from django.utils import timezone
 
-DEFAULT_PAGINATE_BY = 10
-
-
 def get_current_date():
     """
     Returns the current date in the current/default local time zone.

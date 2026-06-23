@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import F, Min, OuterRef, Q, Subquery
 from django.urls import reverse_lazy
@@ -5,13 +6,13 @@ from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import CaseForm
 from core.models import Case
-from core.utils import DEFAULT_PAGINATE_BY, get_current_date
+from core.utils import get_current_date
 
 
 class CaseListView(LoginRequiredMixin, ListView):
     model = Case
     context_object_name = 'cases'
-    paginate_by = DEFAULT_PAGINATE_BY
+    paginate_by = settings.DEFAULT_PAGINATE_BY
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
