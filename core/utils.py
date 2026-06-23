@@ -184,3 +184,18 @@ def get_annotated_clients(queryset):
             'cases', filter=Q(cases__status='active'), distinct=True
         ),
     )
+
+
+def get_annotated_advocates(queryset):
+    """
+    Annotates an advocate queryset with total_cases and active_cases_count.
+    Useful globally to avoid N+1 queries when accessing these stats per advocate.
+    """
+    from django.db.models import Count, Q
+
+    return queryset.annotate(
+        total_cases=Count('cases', distinct=True),
+        active_cases_count=Count(
+            'cases', filter=Q(cases__status='active'), distinct=True
+        ),
+    )

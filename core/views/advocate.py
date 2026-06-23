@@ -4,7 +4,7 @@ from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import AdvocateForm
 from core.models import Advocate
-from core.utils import DEFAULT_PAGINATE_BY
+from core.utils import DEFAULT_PAGINATE_BY, get_annotated_advocates
 
 
 class AdvocateListView(LoginRequiredMixin, ListView):
@@ -13,7 +13,7 @@ class AdvocateListView(LoginRequiredMixin, ListView):
     paginate_by = DEFAULT_PAGINATE_BY
 
     def get_queryset(self):
-        return self.request.user.advocates.all()
+        return get_annotated_advocates(self.request.user.advocates.all())
 
 
 class AdvocateCreateView(LoginRequiredMixin, CreateView):
