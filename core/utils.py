@@ -20,18 +20,27 @@ def dashboard_stats(request):
     These variables will be available on all templates if the user is authenticated.
     """
     if request.user.is_authenticated:
+        from django.db.models import Count, Q, Sum
         today = get_current_date()
         tomorrow = today + timedelta(days=1)
         now = timezone.now()
 
-        # Global case stats
-        total_cases = request.user.cases.count()
-        active_cases = request.user.cases.filter(status='active').count()
-        decided_cases = request.user.cases.filter(status='decided').count()
-        awaited_cases = request.user.cases.filter(
-            status='active',
-            next_hearing_date__isnull=True
-        ).count()
+        # Global Case Stats (1 query)
+        case_stats = request.user.cases.aggregate(
+            total=Count('id', distinct=True),
+            active=Count('id', filter=Q(status='active'), distinct=True),
+            decided=Count('id', filter=Q(status='decided'), distinct=True),
+            awaited=Count('id', filter=Q(status='active', next_hearing_date__isnull=True), distinct=True),
+            today=Count('id', filter=Q(next_hearing_date=today), distinct=True),
+            tomorrow=Count('id', filter=Q(next_hearing_date=tomorrow), distinct=True)
+        )
+        
+        total_cases = case_stats['total'] or 0
+        active_cases = case_stats['active'] or 0
+        decided_cases = case_stats['decided'] or 0
+        awaited_cases = case_stats['awaited'] or 0
+        today_count = case_stats['today'] or 0
+        tomorrow_count = case_stats['tomorrow'] or 0
 
         if total_cases == 0:
             case_active_percent = 0
@@ -42,17 +51,13 @@ def dashboard_stats(request):
             case_decided_percent = round((decided_cases / total_cases * 100), 1)
             case_awaited_percent = round((awaited_cases / total_cases * 100), 1)
 
-        # Global Hearing stats
-        today_count = request.user.cases.filter(
-            next_hearing_date=today
-        ).count()
-        tomorrow_count = request.user.cases.filter(
-            next_hearing_date=tomorrow
-        ).count()
-
-        # Global Court stats
-        total_courts = request.user.courts.count()
-        active_courts = request.user.courts.filter(cases__status='active').distinct().count()
+        # Global Court Stats (1 query)
+        court_stats = request.user.courts.aggregate(
+            total=Count('id', distinct=True),
+            active=Count('id', filter=Q(cases__status='active'), distinct=True)
+        )
+        total_courts = court_stats['total'] or 0
+        active_courts = court_stats['active'] or 0
         inactive_courts = total_courts - active_courts
 
         if total_courts == 0:
@@ -62,70 +67,59 @@ def dashboard_stats(request):
             court_active_percent = round((active_courts / total_courts * 100), 1)
             court_inactive_percent = round((inactive_courts / total_courts * 100), 1)
 
-
-        # Global client stats
-        total_clients = request.user.clients.count()
-        active_clients = request.user.clients.filter(cases__status='active').distinct().count()
+        # Global Client Stats (1 query)
+        client_stats = request.user.clients.aggregate(
+            total=Count('id', distinct=True),
+            active=Count('id', filter=Q(cases__status='active'), distinct=True),
+            new=Count('id', filter=Q(created_at__year=now.year, created_at__month=now.month), distinct=True)
+        )
+        total_clients = client_stats['total'] or 0
+        active_clients = client_stats['active'] or 0
+        new_clients_count = client_stats['new'] or 0
 
         if total_clients == 0:
             client_active_percent = 0
         else:
             client_active_percent = round((active_clients / total_clients * 100), 1)
 
-        new_clients_count = request.user.clients.filter(
-            created_at__year=now.year, created_at__month=now.month
-        ).count()
-
-        # referred_clients = (
-        #     request.user.clients.exclude(referred_person='')
-        #     .exclude(referred_person__isnull=True)
-        #     .count()
-        # )
-
-        # Global advocates stats
-        total_advocates = request.user.advocates.count()
-        active_advocates = request.user.advocates.filter(cases__status='active').distinct().count()
+        # Global Advocate Stats (1 query)
+        advocate_stats = request.user.advocates.aggregate(
+            total=Count('id', distinct=True),
+            active=Count('id', filter=Q(cases__status='active'), distinct=True),
+            new=Count('id', filter=Q(created_at__year=now.year, created_at__month=now.month), distinct=True)
+        )
+        total_advocates = advocate_stats['total'] or 0
+        active_advocates = advocate_stats['active'] or 0
+        new_advocates_count = advocate_stats['new'] or 0
 
         if total_advocates == 0:
             advocate_active_percent = 0
         else:
             advocate_active_percent = round((active_advocates / total_advocates * 100), 1)
 
-        new_advocates_count = request.user.advocates.filter(
-            created_at__year=now.year, created_at__month=now.month
-        ).count()
-        
-        # Global payment stats
-        from django.db.models import Sum
+        # Global Payment Stats (1 query)
+        payment_stats = request.user.payments.aggregate(
+            total_count=Count('id', distinct=True),
+            total_amount=Sum('amount'),
+            month_count=Count('id', filter=Q(payment_date__year=now.year, payment_date__month=now.month), distinct=True),
+            month_amount=Sum('amount', filter=Q(payment_date__year=now.year, payment_date__month=now.month))
+        )
+        total_payments = payment_stats['total_count'] or 0
+        payments_total_amount = payment_stats['total_amount'] or 0
+        payments_month_count = payment_stats['month_count'] or 0
+        payments_month_amount = payment_stats['month_amount'] or 0
 
-        user_payments = request.user.payments.all()
-        month_payments = user_payments.filter(
-            payment_date__year=now.year, payment_date__month=now.month
+        # Global Expense Stats (1 query)
+        expense_stats = request.user.expenses.aggregate(
+            total_count=Count('id', distinct=True),
+            total_amount=Sum('amount'),
+            month_count=Count('id', filter=Q(expense_date__year=now.year, expense_date__month=now.month), distinct=True),
+            month_amount=Sum('amount', filter=Q(expense_date__year=now.year, expense_date__month=now.month))
         )
-
-        total_payments = user_payments.count()
-        payments_total_amount = (
-            user_payments.aggregate(total=Sum('amount'))['total'] or 0
-        )
-        payments_month_amount = (
-            month_payments.aggregate(total=Sum('amount'))['total'] or 0
-        )
-        payments_month_count = month_payments.count()
-
-        # Global expense stats
-        user_expenses = request.user.expenses.all()
-        month_expenses = user_expenses.filter(
-            expense_date__year=now.year, expense_date__month=now.month
-        )
-
-        total_expenses = user_expenses.count()
-        expenses_total_amount = (
-            user_expenses.aggregate(total=Sum('amount'))['total'] or 0
-        )
-        expenses_month_amount = (
-            month_expenses.aggregate(total=Sum('amount'))['total'] or 0
-        )
-        expenses_month_count = month_expenses.count()
+        total_expenses = expense_stats['total_count'] or 0
+        expenses_total_amount = expense_stats['total_amount'] or 0
+        expenses_month_count = expense_stats['month_count'] or 0
+        expenses_month_amount = expense_stats['month_amount'] or 0
 
         return {
             'total_cases': total_cases,
@@ -175,6 +169,21 @@ def get_annotated_clients(queryset):
     """
     Annotates a client queryset with total_cases and active_cases_count.
     Useful globally to avoid N+1 queries when accessing these stats per client.
+    """
+    from django.db.models import Count, Q
+
+    return queryset.annotate(
+        total_cases=Count('cases', distinct=True),
+        active_cases_count=Count(
+            'cases', filter=Q(cases__status='active'), distinct=True
+        ),
+    )
+
+
+def get_annotated_advocates(queryset):
+    """
+    Annotates an advocate queryset with total_cases and active_cases_count.
+    Useful globally to avoid N+1 queries when accessing these stats per advocate.
     """
     from django.db.models import Count, Q
 

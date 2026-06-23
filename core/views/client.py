@@ -5,7 +5,7 @@ from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import ClientForm
 from core.models import Client
-from core.utils import DEFAULT_PAGINATE_BY
+from core.utils import DEFAULT_PAGINATE_BY, get_annotated_clients
 
 
 class ClientListView(LoginRequiredMixin, ListView):
@@ -14,13 +14,8 @@ class ClientListView(LoginRequiredMixin, ListView):
     paginate_by = DEFAULT_PAGINATE_BY
 
     def get_queryset(self):
-        # Annotating the queryset without causing N+1 queries when iterating in the template.
-        return self.request.user.clients.annotate(
-            total_cases=Count('cases', distinct=True),
-            active_cases_count=Count(
-                'cases', filter=Q(cases__status='active'), distinct=True
-            ),
-        )
+        # Annotating the queryset using utility to avoid N+1 queries.
+        return get_annotated_clients(self.request.user.clients.all())
 
 
 class ClientCreateView(LoginRequiredMixin, CreateView):
