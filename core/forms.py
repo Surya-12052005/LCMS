@@ -14,6 +14,7 @@ from core.models import (
     Expense,
     ExpenseType,
     Hearing,
+    HearingPurpose,
     Payment,
     PoliceStation,
 )
@@ -335,6 +336,12 @@ class HearingForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
 
         self.fields['case'].queryset = Case.objects.filter(user=user)
+
+
+class HearingPurposeForm(forms.ModelForm):
+    class Meta:
+        model = HearingPurpose
+        exclude = ['user']
 
 
 class ExpenseTypeForm(forms.ModelForm):
