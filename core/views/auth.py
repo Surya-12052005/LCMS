@@ -9,23 +9,28 @@ from core.forms import LogInForm, SignUpForm
 
 def index(request):
     if request.user.is_authenticated:
-        from django.db.models import Count, Q
         from datetime import timedelta
-        from django.utils import timezone
+
+        from django.db.models import Count, Q
+
         from core.utils import get_current_date
-        
+
         today = get_current_date()
         tomorrow = today + timedelta(days=1)
-        
+
         case_stats = request.user.cases.aggregate(
             total=Count('id', distinct=True),
             active=Count('id', filter=Q(status='active'), distinct=True),
             decided=Count('id', filter=Q(status='decided'), distinct=True),
-            awaited=Count('id', filter=Q(status='active', next_hearing_date__isnull=True), distinct=True),
+            awaited=Count(
+                'id',
+                filter=Q(status='active', next_hearing_date__isnull=True),
+                distinct=True,
+            ),
             today=Count('id', filter=Q(next_hearing_date=today), distinct=True),
-            tomorrow=Count('id', filter=Q(next_hearing_date=tomorrow), distinct=True)
+            tomorrow=Count('id', filter=Q(next_hearing_date=tomorrow), distinct=True),
         )
-        
+
         total_cases = case_stats['total'] or 0
         active_cases = case_stats['active'] or 0
         decided_cases = case_stats['decided'] or 0

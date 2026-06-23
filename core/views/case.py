@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import F, Min, OuterRef, Q, Subquery
+from django.db.models import F, Q
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
@@ -16,9 +16,9 @@ class CaseListView(LoginRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        from django.db.models import Count, Q
         from datetime import timedelta
-        from core.utils import get_current_date
+
+        from django.db.models import Count
 
         today = get_current_date()
         tomorrow = today + timedelta(days=1)
@@ -27,7 +27,11 @@ class CaseListView(LoginRequiredMixin, ListView):
             total=Count('id', distinct=True),
             active=Count('id', filter=Q(status='active'), distinct=True),
             decided=Count('id', filter=Q(status='decided'), distinct=True),
-            awaited=Count('id', filter=Q(status='active', next_hearing_date__isnull=True), distinct=True)
+            awaited=Count(
+                'id',
+                filter=Q(status='active', next_hearing_date__isnull=True),
+                distinct=True,
+            ),
         )
 
         total_cases = case_stats['total'] or 0
@@ -44,34 +48,25 @@ class CaseListView(LoginRequiredMixin, ListView):
             case_decided_percent = round((decided_cases / total_cases * 100), 1)
             case_awaited_percent = round((awaited_cases / total_cases * 100), 1)
 
-        context.update({
-            'total_cases': total_cases,
-            'active_cases': active_cases,
-            'decided_cases': decided_cases,
-            'awaited_cases': awaited_cases,
-            'case_active_percent': case_active_percent,
-            'case_decided_percent': case_decided_percent,
-            'case_awaited_percent': case_awaited_percent,
-        })
+        context.update(
+            {
+                'total_cases': total_cases,
+                'active_cases': active_cases,
+                'decided_cases': decided_cases,
+                'awaited_cases': awaited_cases,
+                'case_active_percent': case_active_percent,
+                'case_decided_percent': case_decided_percent,
+                'case_awaited_percent': case_awaited_percent,
+            }
+        )
         return context
 
     def get_queryset(self):
         queryset = (
             self.request.user.cases.all()
-            .select_related(
-                'court',
-                'case_type',
-                'client_side',
-                'police_station'
-            )
-            .prefetch_related(
-                'clients',
-                'advocates'
-            )
-            .order_by(
-                F('next_hearing_date').asc(nulls_last=True),
-                '-created_at'
-            )
+            .select_related('court', 'case_type', 'client_side', 'police_station')
+            .prefetch_related('clients', 'advocates')
+            .order_by(F('next_hearing_date').asc(nulls_last=True), '-created_at')
         )
 
         hearing_date = self.request.GET.get('hearing_date')
@@ -79,19 +74,13 @@ class CaseListView(LoginRequiredMixin, ListView):
         hearing_date__lte = self.request.GET.get('hearing_date__lte')
 
         if hearing_date__lte:
-            queryset = queryset.filter(
-                next_hearing_date__lte=hearing_date__lte
-            )
+            queryset = queryset.filter(next_hearing_date__lte=hearing_date__lte)
 
         if hearing_date:
-            queryset = queryset.filter(
-                next_hearing_date=hearing_date
-            )
+            queryset = queryset.filter(next_hearing_date=hearing_date)
 
         if status:
-            queryset = queryset.filter(
-                status=status
-            )
+            queryset = queryset.filter(status=status)
 
         return queryset
 

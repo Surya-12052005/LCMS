@@ -16,14 +16,17 @@ class ClientListView(LoginRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        from django.db.models import Count, Q
         from django.utils import timezone
-        
+
         now = timezone.now()
         client_stats = self.request.user.clients.aggregate(
             total=Count('id', distinct=True),
             active=Count('id', filter=Q(cases__status='active'), distinct=True),
-            new=Count('id', filter=Q(created_at__year=now.year, created_at__month=now.month), distinct=True)
+            new=Count(
+                'id',
+                filter=Q(created_at__year=now.year, created_at__month=now.month),
+                distinct=True,
+            ),
         )
         total_clients = client_stats['total'] or 0
         active_clients = client_stats['active'] or 0
@@ -34,12 +37,14 @@ class ClientListView(LoginRequiredMixin, ListView):
         else:
             client_active_percent = round((active_clients / total_clients * 100), 1)
 
-        context.update({
-            'total_clients': total_clients,
-            'active_clients': active_clients,
-            'client_active_percent': client_active_percent,
-            'new_clients_count': new_clients_count,
-        })
+        context.update(
+            {
+                'total_clients': total_clients,
+                'active_clients': active_clients,
+                'client_active_percent': client_active_percent,
+                'new_clients_count': new_clients_count,
+            }
+        )
         return context
 
     def get_queryset(self):

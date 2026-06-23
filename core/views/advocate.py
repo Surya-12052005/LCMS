@@ -17,12 +17,16 @@ class AdvocateListView(LoginRequiredMixin, ListView):
         context = super().get_context_data(**kwargs)
         from django.db.models import Count, Q
         from django.utils import timezone
-        
+
         now = timezone.now()
         advocate_stats = self.request.user.advocates.aggregate(
             total=Count('id', distinct=True),
             active=Count('id', filter=Q(cases__status='active'), distinct=True),
-            new=Count('id', filter=Q(created_at__year=now.year, created_at__month=now.month), distinct=True)
+            new=Count(
+                'id',
+                filter=Q(created_at__year=now.year, created_at__month=now.month),
+                distinct=True,
+            ),
         )
         total_advocates = advocate_stats['total'] or 0
         active_advocates = advocate_stats['active'] or 0
@@ -31,14 +35,18 @@ class AdvocateListView(LoginRequiredMixin, ListView):
         if total_advocates == 0:
             advocate_active_percent = 0
         else:
-            advocate_active_percent = round((active_advocates / total_advocates * 100), 1)
+            advocate_active_percent = round(
+                (active_advocates / total_advocates * 100), 1
+            )
 
-        context.update({
-            'total_advocates': total_advocates,
-            'active_advocates': active_advocates,
-            'advocate_active_percent': advocate_active_percent,
-            'new_advocates_count': new_advocates_count,
-        })
+        context.update(
+            {
+                'total_advocates': total_advocates,
+                'active_advocates': active_advocates,
+                'advocate_active_percent': advocate_active_percent,
+                'new_advocates_count': new_advocates_count,
+            }
+        )
         return context
 
     def get_queryset(self):

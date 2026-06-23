@@ -21,15 +21,24 @@ class ExpenseListView(LoginRequiredMixin, ListView):
         expense_stats = self.request.user.expenses.aggregate(
             total_count=Count('id', distinct=True),
             total_amount=Sum('amount'),
-            month_count=Count('id', filter=Q(expense_date__year=now.year, expense_date__month=now.month), distinct=True),
-            month_amount=Sum('amount', filter=Q(expense_date__year=now.year, expense_date__month=now.month))
+            month_count=Count(
+                'id',
+                filter=Q(expense_date__year=now.year, expense_date__month=now.month),
+                distinct=True,
+            ),
+            month_amount=Sum(
+                'amount',
+                filter=Q(expense_date__year=now.year, expense_date__month=now.month),
+            ),
         )
-        context.update({
-            'total_expenses': expense_stats['total_count'] or 0,
-            'expenses_total_amount': expense_stats['total_amount'] or 0,
-            'expenses_month_count': expense_stats['month_count'] or 0,
-            'expenses_month_amount': expense_stats['month_amount'] or 0,
-        })
+        context.update(
+            {
+                'total_expenses': expense_stats['total_count'] or 0,
+                'expenses_total_amount': expense_stats['total_amount'] or 0,
+                'expenses_month_count': expense_stats['month_count'] or 0,
+                'expenses_month_amount': expense_stats['month_amount'] or 0,
+            }
+        )
         return context
 
     def get_queryset(self):

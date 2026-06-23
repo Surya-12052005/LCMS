@@ -19,7 +19,7 @@ class CourtListView(LoginRequiredMixin, ListView):
 
         court_stats = self.request.user.courts.aggregate(
             total=Count('id', distinct=True),
-            active=Count('id', filter=Q(cases__status='active'), distinct=True)
+            active=Count('id', filter=Q(cases__status='active'), distinct=True),
         )
         total_courts = court_stats['total'] or 0
         active_courts = court_stats['active'] or 0
@@ -32,13 +32,15 @@ class CourtListView(LoginRequiredMixin, ListView):
             court_active_percent = round((active_courts / total_courts * 100), 1)
             court_inactive_percent = round((inactive_courts / total_courts * 100), 1)
 
-        context.update({
-            'total_courts': total_courts,
-            'active_courts': active_courts,
-            'inactive_courts': inactive_courts,
-            'court_active_percent': court_active_percent,
-            'court_inactive_percent': court_inactive_percent,
-        })
+        context.update(
+            {
+                'total_courts': total_courts,
+                'active_courts': active_courts,
+                'inactive_courts': inactive_courts,
+                'court_active_percent': court_active_percent,
+                'court_inactive_percent': court_inactive_percent,
+            }
+        )
         return context
 
     def get_queryset(self):

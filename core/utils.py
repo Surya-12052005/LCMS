@@ -1,6 +1,5 @@
-from datetime import timedelta
-
 from django.utils import timezone
+
 
 def get_current_date():
     """
