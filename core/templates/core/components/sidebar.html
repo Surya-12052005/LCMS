@@ -14,6 +14,10 @@
         </div> -->
 
         <div class="list-group list-group-flush">
+            <a href="{% url 'index' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'index' %}active{% endif %}" data-bs-toggle="tooltip" title="Dashboard">
+                <i class="bi bi-grid me-2"></i><span>Dashboard</span>
+            </a>
+
             <a href="{% url 'calendar' %}" class="list-group-item list-group-item-action p-3 border-0 {% if request.resolver_match.url_name == 'calendar' %}active{% endif %}" data-bs-toggle="tooltip" title="Calendar">
                 <i class="bi bi-calendar3 me-2"></i><span>Calendar</span>
             </a>
