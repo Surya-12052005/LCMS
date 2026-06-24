@@ -146,7 +146,7 @@
     class="btn btn-sm btn-outline-danger delete-btn" 
     data-bs-toggle="modal" 
     data-bs-target="#deleteModal"
-    data-delete-url="{% url 'expensetype:delete' expense_type.pk %}"
+    data-delete-url="{% url 'expense_type:delete' expense_type.pk %}"
     data-object-name="{{ expense_type.name }}"
 >
     <i class="bi bi-trash"></i>
