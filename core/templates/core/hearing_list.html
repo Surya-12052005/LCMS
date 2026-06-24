@@ -30,8 +30,8 @@
                     </div>
                     <div>
                         <small class="text-muted">Total Hearings</small>
-                        <h2 class="mb-0">{{ total_hearings }}</h2>
-                        <small class="text-muted">All Time</small>
+                        <h2 class="fw-bold mb-0">{{ total_hearings }}</h2>
+                        <small class="text-muted">Hearings added</small>
                     </div>
                 </div>
             </div>
@@ -45,8 +45,8 @@
                     </div>
                     <div>
                         <small class="text-muted">Completed</small>
-                        <h2 class="mb-0">15</h2>
-                        <small class="text-muted">All Time</small>
+                        <h2 class="fw-bold mb-0">{{ completed_hearings }}</h2>
+                        <small class="text-muted">{{ hearing_completed_percent }}%</small>
                     </div>
                 </div>
             </div>
@@ -60,8 +60,8 @@
                     </div>
                     <div>
                         <small class="text-muted">Upcoming</small>
-                        <h2 class="mb-0">48</h2>
-                        <small class="text-muted">All Time</small>
+                        <h2 class="fw-bold mb-0">{{ upcoming_hearings }}</h2>
+                        <small class="text-muted">{{ hearing_upcoming_percent }}%</small>
 
                     </div>
                 </div>
@@ -80,7 +80,7 @@
             <div class="card border-0 shadow-sm">
 
                 <!-- Filters -->
-                <div class="card-header bg-white border-0 p-3">
+                <!-- <div class="card-header bg-white border-0 p-3">
 
                     <div class="row g-2">
 
@@ -96,7 +96,7 @@
 
                     </div>
 
-                </div>
+                </div> -->
 
                 <div class="card-body">
 
