@@ -196,7 +196,7 @@
                             <a id="detail-edit-btn" href="#" class="btn btn-outline-success btn-sm">
                                 <i class="bi bi-pencil"></i>
                             </a>
-                            <a ty id="detail-delete-btn" href="#" class="btn btn-danger btn-sm">
+                            <a id="detail-delete-btn" href="#" class="btn btn-danger btn-sm">
                                 <i class="bi bi-trash"></i>
                             </a>
                         </div>
@@ -217,13 +217,14 @@
 {% block script %}
 <script>
 document.querySelectorAll(".delete-btn").forEach(button => {
-    button.addEventListener("click", function () {
-
+    button.addEventListener("click", function (e) {
+        e.stopPropagation();
         const deleteUrl = this.dataset.deleteUrl;
         const objectName = this.dataset.objectName;
-
-        document.getElementById("delete-form").action = deleteUrl;
-        document.getElementById("object-name").textContent = objectName;
+        const form = document.getElementById("delete-form");
+        if(form) { form.action = deleteUrl; }
+        const nameEl = document.getElementById("object-name");
+        if(nameEl) { nameEl.textContent = objectName; }
     });
 });
 

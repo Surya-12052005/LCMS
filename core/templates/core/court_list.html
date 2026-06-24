@@ -30,10 +30,8 @@
 
                 </div>
 
-                <button class="btn btn-primary">
-                    <a href="{% url 'court:create' %}" class="btn btn-primary btn-sm">
-                        <i class="bi bi-plus-lg me-2"></i>Add court</a>
-                </button>
+                <a href="{% url 'court:create' %}" class="btn btn-primary btn-sm">
+                    <i class="bi bi-plus-lg me-2"></i>Add court</a>
 
             </div>
 
@@ -92,9 +90,7 @@
 
                 <div class="card-body">
 
-                    {% include 'core/components/search.html' %}
-
-                    <br>
+                    {# {% include 'core/components/search.html' %} #}
                     
                     <div class="table-responsive">
 
@@ -142,6 +138,7 @@
                         </table>
 
                     </div>
+                    {% include "core/components/pagination.html" %}
 
                 </div>
 
@@ -153,8 +150,6 @@
 
 </div>
 </div>
-
-    {% include "core/components/pagination.html" %}
 
 {% include 'core/components/delete_model.html' %}
 

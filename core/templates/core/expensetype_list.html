@@ -117,7 +117,6 @@
             <tr>
                 <th>#</th>
                 <th>Name</th>
-                <th>Status</th>
                 <th class="text-end">Actions</th>
             </tr>
         </thead>
@@ -132,11 +131,6 @@
                     <strong>{{ expense_type.name }}</strong>
                 </td>
 
-                <td>
-                    <span class="badge bg-success">
-                        Active
-                    </span>
-                </td>
 
                 <td class="text-end">
 
@@ -163,7 +157,7 @@
 
             {% empty %}
             <tr>
-                <td colspan="4" class="text-center text-muted py-4">
+                <td colspan="3" class="text-center text-muted py-4">
                     No Expense Types Found
                 </td>
             </tr>
@@ -180,6 +174,9 @@
 
 </div>
 
+    </div>
+
+</div>
 
 {% include 'core/components/delete_model.html' %}
 
