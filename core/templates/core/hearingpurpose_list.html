@@ -29,7 +29,7 @@
                     </div>
                     <div>
                         <h6 class="mb-1">Total Purposes</h6>
-                        <h4 class="mb-0">{{ hearing_purposes.count }}</h4>
+                        <h4 class="mb-0">{{ total_hearing_purposes }}</h4>
                         <small class="text-muted">All hearing purposes</small>
                     </div>
                 </div>
@@ -44,8 +44,8 @@
                     </div>
                     <div>
                         <h6 class="mb-1">Active Purposes</h6>
-                        <h4 class="mb-0">{{ hearing_purposes.count }}</h4>
-                        <small class="text-muted">85.7% of total</small>
+                        <h4 class="mb-0">{{ active_hearing_purposes }}</h4>
+                        <small class="text-muted">{{active_hearing_purposes_percent}}%</small>
                     </div>
                 </div>
             </div>
@@ -59,8 +59,8 @@
                     </div>
                     <div>
                         <h6 class="mb-1">New This Month</h6>
-                        <h4 class="mb-0">{{ hearing_purposes.count }}</h4>
-                        <small class="text-muted">14.3% of total</small>
+                        <h4 class="mb-0">{{ new_hearing_purposes_count }}</h4>
+                        <small class="text-muted">{{new_hearing_purposes_percent}}%</small>
                     </div>
                 </div>
             </div>
@@ -74,8 +74,8 @@
                     </div>
                     <div>
                         <h6 class="mb-1">Inactive Purposes</h6>
-                        <h4 class="mb-0">{{ hearing_purposes.count }}</h4>
-                        <small class="text-muted">14.3% of total</small>
+                        <h4 class="mb-0">{{ inactive_hearing_purposes }}</h4>
+                        <small class="text-muted">{{inactive_hearing_purposes_percent}}%</small>
                     </div>
                 </div>
             </div>
@@ -91,7 +91,7 @@
 
             <div class="card border-0 shadow-sm">
 
-                <!-- Filters -->
+                <!-- Filters
                 <div class="card-header bg-white border-0 py-3">
 
                     <div class="row g-2">
@@ -120,7 +120,7 @@
 
                     </div>
 
-                </div>
+                </div> -->
 
                 <!-- Table -->
                 <div class="card-body table-responsive py-0">

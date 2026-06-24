@@ -29,7 +29,7 @@
                     </div>
                     <div>
                         <h6 class="mb-1">Total Stations</h6>
-                        <h4 class="mb-0">{{ police_stations.count }}</h4>
+                        <h4 class="mb-0">{{ total_police_stations }}</h4>
                         <small class="text-muted">All police stations</small>
                     </div>
                 </div>
@@ -44,8 +44,8 @@
                     </div>
                     <div>
                         <h6 class="mb-1">Active Stations</h6>
-                        <h4 class="mb-0">{{ police_stations.count }}</h4>
-                        <small class="text-muted">85.7% of total</small>
+                        <h4 class="mb-0">{{ active_police_stations }}</h4>
+                        <small class="text-muted">{{ active_police_stations_percent }}%</small>
                     </div>
                 </div>
             </div>
@@ -59,8 +59,8 @@
                     </div>
                     <div>
                         <h6 class="mb-1">New This Month</h6>
-                        <h4 class="mb-0">{{ police_stations.count }}</h4>
-                        <small class="text-muted">14.3% of total</small>
+                        <h4 class="mb-0">{{ new_police_stations }}</h4>
+                        <small class="text-muted">{{ new_police_stations_percent }}%</small>
                     </div>
                 </div>
             </div>
@@ -74,8 +74,8 @@
                     </div>
                     <div>
                         <h6 class="mb-1">Inactive Stations</h6>
-                        <h4 class="mb-0">{{ police_stations.count }}</h4>
-                        <small class="text-muted">14.3% of total</small>
+                        <h4 class="mb-0">{{ inactive_police_stations }}</h4>
+                        <small class="text-muted">{{ inactive_police_stations_percent }}%</small>
                     </div>
                 </div>
             </div>
