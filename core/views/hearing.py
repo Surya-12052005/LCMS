@@ -50,7 +50,6 @@ class HearingListView(LoginRequiredMixin, ListView):
 class HearingCreateView(LoginRequiredMixin, CreateView):
     model = Hearing
     form_class = HearingForm
-    success_url = reverse_lazy('hearing:list')
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
@@ -60,6 +59,10 @@ class HearingCreateView(LoginRequiredMixin, CreateView):
     def form_valid(self, form):
         form.instance.user = self.request.user
         return super().form_valid(form)
+
+    def get_success_url(self):
+        next_url = self.request.POST.get('next') or self.request.GET.get('next')
+        return next_url or reverse_lazy('hearing:list')
 
 
 class HearingUpdateView(LoginRequiredMixin, UpdateView):

@@ -58,6 +58,7 @@
 
         <form method="post" novalidate>
             {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}">
 
             <!-- Basic Information -->
             <div class="row g-3">
