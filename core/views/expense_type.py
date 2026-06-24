@@ -12,6 +12,34 @@ class ExpenseTypeListView(LoginRequiredMixin, ListView):
     context_object_name = 'expense_types'
     paginate_by = settings.DEFAULT_PAGINATE_BY
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        from django.db.models import Count, Q
+
+        stats = self.request.user.expense_types.aggregate(
+            total=Count('id', distinct=True),
+            active=Count('id', filter=Q(expenses__case__status='active'), distinct=True)
+        )
+        total_expense_types = stats['total'] or 0
+        active_expense_types = stats['active'] or 0
+        inactive_expense_types = total_expense_types - active_expense_types
+
+        if total_expense_types == 0:
+            active_expense_types_percent = 0
+            inactive_expense_types_percent = 0
+        else:
+            active_expense_types_percent = round((active_expense_types / total_expense_types * 100), 1)
+            inactive_expense_types_percent = round((inactive_expense_types / total_expense_types * 100), 1)
+
+        context.update({
+            'total_expense_types': total_expense_types,
+            'active_expense_types': active_expense_types,
+            'inactive_expense_types': inactive_expense_types,
+            'active_expense_types_percent': active_expense_types_percent,
+            'inactive_expense_types_percent': inactive_expense_types_percent,
+        })
+        return context
+
     def get_queryset(self):
         return self.request.user.expense_types.all()
 

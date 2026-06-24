@@ -20,30 +20,24 @@ class HearingPurposeListView(LoginRequiredMixin, ListView):
         now = timezone.now()
         stats = self.request.user.hearing_purposes.aggregate(
             total=Count('id', distinct=True),
-            active=Count('id', filter=Q(hearings__case__status='active'), distinct=True),
-            new=Count('id', filter=Q(hearings__created_at__year=now.year, hearings__created_at__month=now.month), distinct=True)
+            active=Count('id', filter=Q(hearings__case__status='active'), distinct=True)
         )
 
         total = stats['total'] or 0
         active = stats['active'] or 0
-        new_count = stats['new'] or 0
         inactive = total - active
 
         if total == 0:
             active_percent = 0.0
-            new_percent = 0.0
             inactive_percent = 0.0
         else:
             active_percent = round((active / total * 100), 1)
-            new_percent = round((new_count / total * 100), 1)
             inactive_percent = round((inactive / total * 100), 1)
 
         context.update({
             'total_hearing_purposes': total,
             'active_hearing_purposes': active,
             'active_hearing_purposes_percent': active_percent,
-            'new_hearing_purposes_count': new_count,
-            'new_hearing_purposes_percent': new_percent,
             'inactive_hearing_purposes': inactive,
             'inactive_hearing_purposes_percent': inactive_percent,
         })

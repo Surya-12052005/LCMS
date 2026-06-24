@@ -143,7 +143,16 @@
                                         </a>
                                     
                                         <!-- Delete -->
-                                        {% include "core/components/delete_model.html" %}
+                                        <button 
+    type="button" 
+    class="btn btn-sm btn-outline-danger delete-btn" 
+    data-bs-toggle="modal" 
+    data-bs-target="#deleteModal"
+    data-delete-url="{% url 'advocate:delete' advocate.pk %}"
+    data-object-name="{{ advocate.name }}"
+>
+    <i class="bi bi-trash"></i>
+</button>
 
                                     </td>
                                 </tr>
@@ -173,4 +182,25 @@
 </div>
 
     {% include "core/components/pagination.html" %}
+
+{% include 'core/components/delete_model.html' %}
+
+<script>
+document.querySelectorAll(".delete-btn").forEach(button => {
+    button.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const deleteUrl = this.dataset.deleteUrl;
+        const objectName = this.dataset.objectName;
+        const form = document.getElementById("delete-form");
+        if(form) {
+            form.action = deleteUrl;
+        }
+        const nameEl = document.getElementById("object-name");
+        if(nameEl) {
+            nameEl.textContent = objectName;
+        }
+    });
+});
+</script>
+
 {% endblock %}
