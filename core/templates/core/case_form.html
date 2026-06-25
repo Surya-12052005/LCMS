@@ -110,6 +110,13 @@
                     {{ form.filing_date }}
                 </div>
 
+                
+                <div class="col-md-4">
+                    <label class="form-label">Next Hearing Date</label>
+                    {{ form.next_hearing_date }}
+                </div>
+
+
                 <div class="col-md-4">
                     <label class="form-label">Under Section</label>
                     {{ form.under_section }}
@@ -146,7 +153,7 @@
 
                 <div class="col-md-6">
                     <label class="form-label">FIR Number</label>
-                    <input type="text" name="fir_number">
+                    {{ form.fir_number }}
                 </div>
 
             </div>
@@ -214,12 +221,12 @@
 
                 <div class="col-md-6" id="fixedDiv">
                     <label class="form-label">Fixed Amount</label>
-                    <input type="number" name="fixed_amount" value="0">
+                    {{ form.fixed_amount }}
                 </div>
 
                 <div class="col-md-6" id="hearingDiv">
                     <label class="form-label">Per Hearing Amount</label>
-                    <input type="number" name="per_hearing_amount" value="0">
+                    {{ form.per_hearing_amount }}
                 </div>
 
             </div>
