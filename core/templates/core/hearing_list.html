@@ -22,7 +22,7 @@
     <!-- Stats Cards -->
     <div class="row g-3 mb-4">
 
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="card shadow-sm border-0">
                 <div class="card-body d-flex align-items-center">
                     <div class="bg-primary text-white rounded p-3 me-3">
@@ -30,14 +30,14 @@
                     </div>
                     <div>
                         <small class="text-muted">Total Hearings</small>
-                        <h2 class="mb-0">{{ hearings.count }}</h2>
-                        <small class="text-muted">All Time</small>
+                        <h2 class="fw-bold mb-0">{{ total_hearings }}</h2>
+                        <small class="text-muted">Hearings added</small>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="card shadow-sm border-0">
                 <div class="card-body d-flex align-items-center">
                     <div class="bg-success text-white rounded p-3 me-3">
@@ -45,14 +45,14 @@
                     </div>
                     <div>
                         <small class="text-muted">Completed</small>
-                        <h2 class="mb-0">15</h2>
-                        <small class="text-muted">All Time</small>
+                        <h2 class="fw-bold mb-0">{{ completed_hearings }}</h2>
+                        <small class="text-muted">{{ hearing_completed_percent }}%</small>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="card shadow-sm border-0">
                 <div class="card-body d-flex align-items-center">
                     <div class="bg-warning text-white rounded p-3 me-3">
@@ -60,8 +60,8 @@
                     </div>
                     <div>
                         <small class="text-muted">Upcoming</small>
-                        <h2 class="mb-0">48</h2>
-                        <small class="text-muted">All Time</small>
+                        <h2 class="fw-bold mb-0">{{ upcoming_hearings }}</h2>
+                        <small class="text-muted">{{ hearing_upcoming_percent }}%</small>
 
                     </div>
                 </div>
@@ -70,6 +70,7 @@
 
         
     </div>
+    
     <!-- Table + Details Section -->
     <div class="row">
 
@@ -79,7 +80,7 @@
             <div class="card border-0 shadow-sm">
 
                 <!-- Filters -->
-                <div class="card-header bg-white border-0 p-3">
+                <!-- <div class="card-header bg-white border-0 p-3">
 
                     <div class="row g-2">
 
@@ -95,88 +96,113 @@
 
                     </div>
 
-                <!-- </div> -->
+                </div> -->
 
-               <!-- Table Card -->
-    <div class="card shadow-sm">
-        <div class="card-body">
+                <div class="card-body">
 
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
 
-                    <thead class="table-light">
-                        <tr>
-                            <th>Case</th>
-                            <th>Hearing Date</th>
-                            <th>Purpose</th>
-                            <th>Attendance</th>
-                            <th>Notes</th>
-                            <th class="text-end">Actions</th>
-                        </tr>
-                    </thead>
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Case</th>
+                                    <th>Hearing Date</th>
+                                    <th>Purpose</th>
+                                    <th>Attendance</th>
+                                    <th>Notes</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
 
-                    <tbody>
-                        {% for hearing in hearings %}
-                        <tr>
-                            <td>
-                                {{ hearing.case.case_number }}
-                            </td>
+                            <tbody>
+                                {% for hearing in hearings %}
+                                <tr>
+                                    <td>
+                                        {{ hearing.case.case_number }}
+                                    </td>
 
-                            <td>
-                                {{ hearing.hearing_date|date:"d/m/Y" }}
-                            </td>
+                                    <td>
+                                        {{ hearing.hearing_date|date:"d/m/Y" }}
+                                    </td>
 
-                            <td>
-                                <span class="badge bg-info text-dark">
-                                    {{ hearing.purpose }}
-                                </span>
-                            </td>
+                                    <td>
+                                        <span class="badge bg-info text-dark">
+                                            {{ hearing.purpose }}
+                                        </span>
+                                    </td>
 
-                            <td>
-                                {% if hearing.attendance == 'present' %}
-                                    <span class="badge bg-success">Present</span>
-                                {% elif hearing.attendance == 'absent' %}
-                                    <span class="badge bg-danger">Absent</span>
-                                {% elif hearing.attendance == 'adj_court' %}
-                                    <span class="badge bg-warning text-dark">Adj. by Court</span>
-                                {% else %}
-                                    <span class="badge bg-secondary">Adj. by Party</span>
-                                {% endif %}
-                            </td>
+                                    <td>
+                                        {% if hearing.attendance == 'present' %}
+                                            <span class="badge bg-success">Present</span>
+                                        {% elif hearing.attendance == 'absent' %}
+                                            <span class="badge bg-danger">Absent</span>
+                                        {% elif hearing.attendance == 'adj_court' %}
+                                            <span class="badge bg-warning text-dark">Adj. by Court</span>
+                                        {% else %}
+                                            <span class="badge bg-secondary">Adj. by Party</span>
+                                        {% endif %}
+                                    </td>
 
-                            <td>
-                                {{ hearing.notes|default:"-" }}
-                            </td>
+                                    <td>
+                                        {{ hearing.notes|default:"-" }}
+                                    </td>
 
-                            <td class="text-end">
-                                <a href="{% url 'hearing:update' hearing.pk %}" 
-                                   class="btn btn-sm btn-outline-success">
-                                    Edit
-                                </a>
+                                    <td class="text-end">
+                                        <a href="{% url 'hearing:update' hearing.pk %}" 
+                                           class="btn btn-sm btn-outline-success">
+                                            Edit
+                                        </a>
 
-                                {% include "core/components/delete_model.html" %}
-                            </td>
-                        </tr>
-                        {% empty %}
-                        <tr>
-                            <td colspan="6" class="text-center text-muted">
-                                No hearings found.
-                            </td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
+                                        <button 
+    type="button" 
+    class="btn btn-sm btn-outline-danger delete-btn" 
+    data-bs-toggle="modal" 
+    data-bs-target="#deleteModal"
+    data-delete-url="{% url 'hearing:delete' hearing.pk %}"
+    data-object-name="Hearing on {{ hearing.hearing_date }}"
+>
+    <i class="bi bi-trash"></i>
+</button>
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted">
+                                        No hearings found.
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
 
-                </table>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="card-footer bg-white border-0">
+                    {% include "core/components/pagination.html" %}
+                </div>
             </div>
-
-        </div>
     </div>
-</div>
-    <!-- Pagination -->
-    {% include "core/components/pagination.html" %}
 
-</div>
+{% include 'core/components/delete_model.html' %}
 
-</div>
+<script>
+document.querySelectorAll(".delete-btn").forEach(button => {
+    button.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const deleteUrl = this.dataset.deleteUrl;
+        const objectName = this.dataset.objectName;
+        const form = document.getElementById("delete-form");
+        if(form) {
+            form.action = deleteUrl;
+        }
+        const nameEl = document.getElementById("object-name");
+        if(nameEl) {
+            nameEl.textContent = objectName;
+        }
+    });
+});
+</script>
 
 {% endblock %}

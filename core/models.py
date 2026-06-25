@@ -70,6 +70,11 @@ class Court(models.Model):
         ordering = ['name']
         verbose_name = 'Court'
         verbose_name_plural = 'Courts'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_court_name'
+            )
+        ]
 
     def __str__(self):
         return f'{self.name}'
