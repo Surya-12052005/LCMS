@@ -108,6 +108,11 @@
                     </div>
                     <button id="calTodayBtn" class="btn btn-outline-secondary btn-sm bg-white fw-medium px-3 shadow-sm">Today</button>
                     <span id="calMonthHeading" class="fw-semibold fs-6"></span>
+
+                    <!-- Add Case button — pushed to the far right, sits just above Saturday -->
+                    <a href="{% url 'case:create' %}" class="btn btn-primary btn-sm ms-auto px-3 shadow-sm">
+                      <i class="bi bi-plus-lg me-1"></i> Add Case
+                    </a>
                 </div>
 
                 <!-- Calendar Grid -->
@@ -164,36 +169,13 @@
                 <div class="bg-white border rounded-4 p-3 shadow-sm flex-grow-1 d-flex flex-column overflow-hidden">
                     <h6 class="fw-bold mb-2">Selected Date</h6>
                     <div class="text-secondary small mb-3">
-                        <i class="fa-regular fa-calendar me-1"></i> 20 May 2025 <span class="mx-2">|</span> 3 Cases
+                      <i class="fa-regular fa-calendar me-1"></i>
+                      <span id="selected-date-label">Click a date to view cases</span>
                     </div>
 
-                    Scrollable Cases Area
-                    <div class="overflow-auto flex-grow-1 pe-3">
-                        
-                        <div class="border rounded-3 p-2 mb-2 bg-light">
-                            <div class="text-primary small fw-bold mb-1"><i class="fa-solid fa-circle fa-2xs align-middle me-1"></i> Case #140</div>
-                            <div class="ps-2 ms-2 border-start border-2 border-primary">
-                                <div class="fw-bold text-dark small mb-1 lh-1">State vs Martin</div>
-                                <small class="text-secondary d-block"><small>Registered at 10:15 AM</small></small>
-                            </div>
-                        </div>
-                    
-                        <div class="border rounded-3 p-2 mb-2 bg-light">
-                            <div class="text-warning small fw-bold mb-1"><i class="fa-solid fa-circle fa-2xs align-middle me-1"></i> Case #141</div>
-                            <div class="ps-2 ms-2 border-start border-2 border-warning">
-                                <div class="fw-bold text-dark small mb-1 lh-1">Martinez vs State</div>
-                                <small class="text-secondary d-block"><small>Registered at 12:30 PM</small></small>
-                            </div>
-                        </div>
-                    
-                        <div class="border rounded-3 p-2 mb-0 bg-light">
-                            <div class="text-info small fw-bold mb-1"><i class="fa-solid fa-circle fa-2xs align-middle me-1"></i> Case #142</div>
-                            <div class="ps-2 ms-2 border-start border-2 border-info">
-                                <div class="fw-bold text-dark small mb-1 lh-1">Robinson vs State</div>
-                                <small class="text-secondary d-block"><small>Registered at 03:45 PM</small></small>
-                            </div>
-                        </div>
-
+                    <!-- Scrollable Cases Area -->
+                    <div class="overflow-auto flex-grow-1 pe-3" id="selected-cases-list">
+                      <p class="text-muted text-center small mt-3">No cases on this date</p>
                     </div>
 
                     <!-- Fixed Bottom Button -->
@@ -218,6 +200,8 @@
     const calendarEl = document.getElementById('calendar');
     const heading    = document.getElementById('calMonthHeading');
 
+    let selectedDayEl = null; 
+
     const calendar = new FullCalendar.Calendar(calendarEl, {
       initialView: 'dayGridMonth',
       weekends: true,
@@ -227,6 +211,27 @@
       datesSet: function (info) {
         heading.textContent = info.view.title;
       },
+
+      // DATE CLICKING
+      dateClick: function (info) {
+        // Remove highlight from previously selected cell
+        if (selectedDayEl) {
+            selectedDayEl.style.outline = '';
+        }
+        selectedDayEl = info.dayEl;
+
+        // Use outline instead of background so today's bg is never overwritten
+        info.dayEl.style.outline = '2px solid #0d6efd';
+        info.dayEl.style.outlineOffset = '-2px';
+
+        const formatted = info.date.toLocaleDateString('en-IN', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+        document.getElementById('selected-date-label').textContent = formatted;
+    },
+
       events: [
         // placeholder — wire up to backend events here
       ]
@@ -237,7 +242,17 @@
     // Custom nav buttons
     document.getElementById('calBackBtn').addEventListener('click',  () => { calendar.prev();  });
     document.getElementById('calNextBtn').addEventListener('click',  () => { calendar.next();  });
-    document.getElementById('calTodayBtn').addEventListener('click', () => { calendar.today(); });
+    document.getElementById('calTodayBtn').addEventListener('click', () => {
+      if (selectedDayEl) selectedDayEl.style.outline = '';
+      selectedDayEl = null;
+      calendar.today();
+      const today = new Date();
+      document.getElementById('selected-date-label').textContent = today.toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    });
 
     // Right-column view tabs
     document.querySelectorAll('#viewTabs [data-view]').forEach(function (btn) {
