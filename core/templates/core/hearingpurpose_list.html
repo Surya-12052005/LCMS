@@ -14,7 +14,6 @@
 
         <a href="{% url 'hearing_purpose:create' %}" class="btn btn-outline-primary btn-sm">
             <i class="bi bi-plus-circle"></i>
-            New
         </a>
     </div>
 
@@ -28,8 +27,8 @@
                         <i class="bi bi-calendar-heart fs-4"></i>
                     </div>
                     <div>
-                        <h6 class="mb-1">Total Purposes</h6>
-                        <h4 class="mb-0">{{ total_hearing_purposes }}</h4>
+                        <h6 class="mb-0">Total Purposes</h6>
+                        <h4 class="mb-0">{{ stats.total }}</h4>
                         <small class="text-muted">All hearing purposes</small>
                     </div>
                 </div>
@@ -40,12 +39,12 @@
             <div class="card shadow-sm border-0">
                 <div class="card-body d-flex align-items-center">
                     <div class="bg-success text-white rounded p-3 me-3">
-                        <i class="bi bi-check2-square fs-4"></i>
+                        <i class="bi bi-check-square fs-4"></i>
                     </div>
                     <div>
-                        <h6 class="mb-1">Active Purposes</h6>
-                        <h4 class="mb-0">{{ active_hearing_purposes }}</h4>
-                        <small class="text-muted">{{active_hearing_purposes_percent}}%</small>
+                        <h6 class="mb-0">Active Purposes</h6>
+                        <h4 class="mb-0">{{ stats.active }}</h4>
+                        <small class="text-muted" id="active-percentage"></small>
                     </div>
                 </div>
             </div>
@@ -54,13 +53,13 @@
         <div class="col-md-4">
             <div class="card shadow-sm border-0">
                 <div class="card-body d-flex align-items-center">
-                    <div class="bg-info text-white rounded p-3 me-3">
-                        <i class="bi bi-archive fs-4"></i>
+                    <div class="bg-danger text-white rounded p-3 me-3">
+                        <i class="bi bi-x-square fs-4"></i>
                     </div>
                     <div>
-                        <h6 class="mb-1">Inactive Purposes</h6>
-                        <h4 class="mb-0">{{ inactive_hearing_purposes }}</h4>
-                        <small class="text-muted">{{inactive_hearing_purposes_percent}}%</small>
+                        <h6 class="mb-0">Inactive Purposes</h6>
+                        <h4 class="mb-0">{{ stats.inactive }}</h4>
+                        <small class="text-muted" id="inactive-percentage"></small>
                     </div>
                 </div>
             </div>
@@ -108,12 +107,14 @@
                 </div> -->
 
                 <!-- Table -->
-                <div class="card-body table-responsive py-0">
+                <div class="card-body table-responsive">
                     <table class="table table-sm table-bordered table-hover align-middle mb-0">
 
                         <thead class="table-dark">
                             <tr>
+                                <th>S. No.</th>
                                 <th>Name</th>
+                                <th>Status</th>
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -123,15 +124,25 @@
                             {% for hearing_purpose in hearing_purposes %}
                             <tr class="data-row" 
                                 data-name="{{ hearing_purpose.name }}"
+                                data-status="{{ hearing_purpose.is_active }}"
+                                data-created_at="{{ hearing_purpose.created_at }}"
+                                data-updated_at="{{ hearing_purpose.updated_at }}"
                                 data-edit-url="{% url 'hearing_purpose:update' hearing_purpose.pk %}"
                                 data-delete-url="{% url 'hearing_purpose:delete' hearing_purpose.pk %}"
                                 style="cursor: pointer;"
                             >
+                                <td>{{ page_obj.start_index|add:forloop.counter0 }}</td>
                                 <td>{{ hearing_purpose.name }}</td>
+
+                                {% if hearing_purpose.is_active %}
+                                    <td><span class="badge text-bg-success">Active</span></td>
+                                {% else %}
+                                    <td><span class="badge text-bg-danger">Inactive</span></td>
+                                {% endif %}
                                
                                 <td>
                                     <a href="{% url 'hearing_purpose:update' hearing_purpose.pk %}"
-                                        class="btn btn-outline-success btn-sm me-1">
+                                        class="btn btn-outline-secondary btn-sm">
                                         <i class="bi bi-pencil"></i>
                                     </a>
 
@@ -149,8 +160,8 @@
                             </tr>
                             {% empty %}
                             <tr>
-                                <td colspan="2" class="text-center text-muted p-2">
-                                    No hearing purposes found.
+                                <td colspan="12" class="text-center text-muted p-2">
+                                    No items found
                                 </td>
                             </tr>
                             {% endfor %}
@@ -162,10 +173,10 @@
 
                 
                 <!-- Pagination -->
-                <div class="card-footer bg-white border-0">
+                <div class="card-footer bg-white border-0 pt-0 pb-3">
                     <div class="d-flex justify-content-between align-items-center">
                         <small class="text-muted">
-                            Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ paginator.count }} entries
+                            Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ paginator.count }} items
                         </small>
                         
                         {% include "core/components/pagination.html" %}
@@ -181,25 +192,36 @@
         <div class="col-lg-3 mt-4 mt-lg-0">
 
             <div class="card border-0 shadow-sm">
-                <div id="detail-placeholder" class="text-muted text-center p-2 py-4">
-                    <i class="bi bi-calendar-heart fs-4"></i>
-                    <p class="mb-0">Select a hearing purpose to view details</p>
+                <div id="detail-placeholder" class="text-center text-muted py-5">
+                    <i class="bi bi-calendar-heart fs-2"></i>
+                    <p class="mt-3 mb-0">Click an item to view details</p>
                 </div>
                 
-                <div id="detail-content" style="display:none;">
+                <div id="detail-content" class="d-none">
                     <h6 class="card-header text-bg-dark" id="detail-name"></h6>
                     <div class="card-body">
-                        <p class="text-uppercase text-muted mb-0" style="font-size: 12px;"></p>
-                        <p class="fw-bold" id="detail-phone" style="font-size: 14px;"></p>
+                        
+                        <div class="mb-3">
+                            <small class="text-muted fw-semibold d-block">Status</small>
+                            <span id="detail-status"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <small class="text-muted fw-semibold d-block">Created</small>
+                            <span id="detail-created_at"></span>
+                        </div>
 
                         <div>
-                            <a id="detail-edit-btn" href="#" class="btn btn-outline-success btn-sm">
-                                <i class="bi bi-pencil"></i>
-                            </a>
-                            <a id="detail-delete-btn" href="#" class="btn btn-danger btn-sm">
-                                <i class="bi bi-trash"></i>
-                            </a>
+                            <small class="text-muted fw-semibold d-block">Updated</small>
+                            <span id="detail-updated_at"></span>
                         </div>
+
+                        <!-- <a id="detail-edit-btn" href="#" class="btn btn-outline-success btn-sm">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a id="detail-delete-btn" href="#" class="btn btn-danger btn-sm">
+                            <i class="bi bi-trash"></i>
+                        </a> -->
                     </div>
                 </div>
 
@@ -242,8 +264,11 @@ document.querySelectorAll('.data-row').forEach(function(row) {
 
         if (isActive) {
             // Deselected: hide content, show placeholder
-            document.getElementById('detail-content').style.display = 'none';
-            document.getElementById('detail-placeholder').style.display = 'block';
+            // document.getElementById('detail-content').style.display = 'none';
+            // document.getElementById('detail-placeholder').style.display = 'block';
+
+            document.getElementById('detail-content').classList.add('d-none');
+            document.getElementById('detail-placeholder').classList.remove('d-none');
             return;
         }
 
@@ -252,17 +277,50 @@ document.querySelectorAll('.data-row').forEach(function(row) {
 
         // Populate sidebar
         document.getElementById('detail-name').textContent    = row.dataset.name;
+        
+        const statusElement = document.getElementById('detail-status');
+        const isStatusActive = row.dataset.status === "True";
+
+        statusElement.textContent = isStatusActive ? "Active" : "Inactive";
+        statusElement.className = `badge ${isStatusActive ? "bg-success" : "bg-danger"}`;
+        
+        document.getElementById('detail-created_at').textContent    = row.dataset.created_at;
+        document.getElementById('detail-updated_at').textContent    = row.dataset.updated_at;
         //   document.getElementById('detail-phone').textContent   = row.dataset.phone;
         //   document.getElementById('detail-email').textContent   = row.dataset.email;
         //   document.getElementById('detail-address').textContent = row.dataset.address;
         //   document.getElementById('detail-referred').textContent = row.dataset.referred;
-        document.getElementById('detail-edit-btn').href       = row.dataset.editUrl;
-        document.getElementById('detail-delete-btn').href     = row.dataset.deleteUrl;
+        //   document.getElementById('detail-edit-btn').href       = row.dataset.editUrl;
+        //    document.getElementById('detail-delete-btn').href     = row.dataset.deleteUrl;
 
         // Show content, hide placeholder
-        document.getElementById('detail-placeholder').style.display = 'none';
-        document.getElementById('detail-content').style.display     = 'block';
+        // document.getElementById('detail-placeholder').style.display = 'none';
+        // document.getElementById('detail-content').style.display     = 'block';
+
+        document.getElementById('detail-placeholder').classList.add('d-none');
+        document.getElementById('detail-content').classList.remove('d-none');
     });
 });
+</script>
+
+<script>
+    // 1. Safe injection of Django integers into JS variables
+    // (Using the |default:0 filter prevents JS syntax errors if the data is missing)
+    const totalCount = parseInt("{{ stats.total|default:0 }}", 10);
+    const activeCount = parseInt("{{ stats.active|default:0 }}", 10);
+
+    // 2. Calculate the percentage safely, handling the division-by-zero edge case
+    let activePercent = 0;
+    let inactivePercent = 0;
+
+    if (totalCount > 0) {
+        activePercent = (activeCount / totalCount) * 100;
+        inactivePercent = 100 - activePercent;
+    }
+
+    // 3. Inject the formatted result back into the DOM
+    // .toFixed(1) gives you 1 decimal place (e.g., 66.7%). Use .toFixed(0) for whole numbers.
+    document.getElementById('active-percentage').innerText = activePercent.toFixed(1) + ' %';
+    document.getElementById('inactive-percentage').innerText = inactivePercent.toFixed(1) + ' %';
 </script>
 {% endblock %}
