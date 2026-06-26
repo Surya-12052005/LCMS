@@ -255,18 +255,6 @@ class CaseForm(forms.ModelForm):
         return case
 
 
-class ClientForm(forms.ModelForm):
-    class Meta:
-        model = Client
-        exclude = ['user']
-
-
-class CourtForm(forms.ModelForm):
-    class Meta:
-        model = Court
-        exclude = ['user']
-
-
 class AdvocateForm(forms.ModelForm):
     class Meta:
         model = Advocate
@@ -349,21 +337,9 @@ class HearingForm(forms.ModelForm):
         self.fields['case'].queryset = Case.objects.filter(user=user)
 
 
-class HearingPurposeForm(forms.ModelForm):
+class ClientForm(forms.ModelForm):
     class Meta:
-        model = HearingPurpose
-        exclude = ['user']
-
-
-class ExpenseTypeForm(forms.ModelForm):
-    class Meta:
-        model = ExpenseType
-        exclude = ['user']
-
-
-class CaseTypeForm(forms.ModelForm):
-    class Meta:
-        model = CaseType
+        model = Client
         exclude = ['user']
 
 
@@ -381,6 +357,30 @@ class PaymentForm(forms.ModelForm):
 
         self.fields['case'].queryset = Case.objects.filter(user=user)
         self.fields['hearing'].queryset = Hearing.objects.filter(user=user)
+
+
+class HearingPurposeForm(forms.ModelForm):
+    class Meta:
+        model = HearingPurpose
+        exclude = ['user']
+
+
+class CourtForm(forms.ModelForm):
+    class Meta:
+        model = Court
+        exclude = ['user']
+
+
+class CaseTypeForm(forms.ModelForm):
+    class Meta:
+        model = CaseType
+        exclude = ['user']
+
+
+class ExpenseTypeForm(forms.ModelForm):
+    class Meta:
+        model = ExpenseType
+        exclude = ['user']
 
 
 class PoliceStationForm(forms.ModelForm):
