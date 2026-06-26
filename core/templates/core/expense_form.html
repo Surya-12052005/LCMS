@@ -209,7 +209,7 @@
 
     inputCase.addEventListener('change',  () => document.getElementById('sumCase').textContent  = inputCase.options[inputCase.selectedIndex].text  || '-');
     inputType.addEventListener('change',  () => document.getElementById('sumType').textContent  = inputType.options[inputType.selectedIndex].text  || '-');
-    inputAmt.addEventListener('input',    () => document.getElementById('sumAmount').textContent = inputAmt.value ? `$${parseFloat(inputAmt.value).toFixed(2)}` : '$0.00');
+    inputAmt.addEventListener('input',    () => document.getElementById('sumAmount').textContent = inputAmt.value ? `₹${parseFloat(inputAmt.value).toFixed(2)}` : '₹0.00');
     inputDate.addEventListener('change',  () => document.getElementById('sumDate').textContent  = friendlyDate(inputDate.value));
     inputDesc.addEventListener('input',   () => charLabel.textContent = `${inputDesc.value.length} / 300`);
     inputReimb.addEventListener('change', () => document.getElementById('sumReimb').textContent = inputReimb.checked ? 'Yes' : 'No');
