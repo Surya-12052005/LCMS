@@ -1,53 +1,15 @@
-from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, DeleteView, ListView, UpdateView
+from django.views.generic import CreateView, DeleteView, UpdateView
 
 from core.forms import CaseTypeForm
 from core.models import CaseType
+from core.views.base import ListView
 
 
-class CaseTypeListView(LoginRequiredMixin, ListView):
+class CaseTypeListView(ListView):
     model = CaseType
-    context_object_name = 'case_types'
-    paginate_by = settings.DEFAULT_PAGINATE_BY
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        from django.db.models import Count, Q
-
-        casetype_stats = self.request.user.case_types.aggregate(
-            total=Count('id', distinct=True),
-            active=Count('id', filter=Q(case__status='active'), distinct=True),
-        )
-        total_case_types = casetype_stats['total'] or 0
-        active_case_types = casetype_stats['active'] or 0
-        inactive_case_types = total_case_types - active_case_types
-
-        if total_case_types == 0:
-            active_case_types_percent = 0
-            inactive_case_types_percent = 0
-        else:
-            active_case_types_percent = round(
-                (active_case_types / total_case_types * 100), 1
-            )
-            inactive_case_types_percent = round(
-                (inactive_case_types / total_case_types * 100), 1
-            )
-
-        context.update(
-            {
-                'total_case_types': total_case_types,
-                'active_case_types': active_case_types,
-                'inactive_case_types': inactive_case_types,
-                'active_case_types_percent': active_case_types_percent,
-                'inactive_case_types_percent': inactive_case_types_percent,
-            }
-        )
-        return context
-
-    def get_queryset(self):
-        return self.request.user.case_types.all()
+    icon = 'card-text'
 
 
 class CaseTypeCreateView(LoginRequiredMixin, CreateView):
