@@ -24,10 +24,10 @@ class ListView(LoginRequiredMixin, ListView):
             inactive=Count('id', filter=Q(is_active=False)),
         )
 
-        context["name"] = self.model._meta.verbose_name
-        context["name_plural"] = self.model._meta.verbose_name_plural
-        
-        context["icon"] = self.icon
+        context['name'] = self.model._meta.verbose_name
+        context['name_plural'] = self.model._meta.verbose_name_plural
+
+        context['icon'] = self.icon
 
         return context
 

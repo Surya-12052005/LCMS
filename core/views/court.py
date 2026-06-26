@@ -11,6 +11,7 @@ class CourtListView(ListView):
     model = Court
     icon = 'bank'
 
+
 class CourtCreateView(LoginRequiredMixin, CreateView):
     model = Court
     form_class = CourtForm
