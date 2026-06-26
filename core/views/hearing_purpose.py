@@ -1,31 +1,15 @@
-from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import Count, Q
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, DeleteView, ListView, UpdateView
+from django.views.generic import CreateView, DeleteView, UpdateView
 
 from core.forms import HearingPurposeForm
 from core.models import HearingPurpose
+from core.views.base import ListView
 
 
-class HearingPurposeListView(LoginRequiredMixin, ListView):
+class HearingPurposeListView(ListView):
     model = HearingPurpose
-    context_object_name = 'hearing_purposes'
-    paginate_by = settings.DEFAULT_PAGINATE_BY
-
-    def get_queryset(self):
-        return self.request.user.hearing_purposes.all()
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-
-        context['stats'] = self.get_queryset().aggregate(
-            total=Count('id'),
-            active=Count('id', filter=Q(is_active=True)),
-            inactive=Count('id', filter=Q(is_active=False)),
-        )
-
-        return context
+    icon = 'calendar-heart'
 
 
 class HearingPurposeCreateView(LoginRequiredMixin, CreateView):
