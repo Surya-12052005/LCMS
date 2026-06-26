@@ -146,6 +146,10 @@ class CaseType(models.Model):
     )
     name = models.CharField(max_length=200)
 
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Case Type'
@@ -173,6 +177,10 @@ class ClientSide(models.Model):
     )
     name = models.CharField(max_length=200)
 
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Client Side'
@@ -199,6 +207,10 @@ class PoliceStation(models.Model):
         related_name='police_stations',
     )
     name = models.CharField(max_length=200)
+
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         ordering = ['name']
@@ -599,6 +611,10 @@ class ExpenseType(models.Model):
         related_name='expense_types',
     )
     name = models.CharField(max_length=200)
+
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         ordering = ['name']
