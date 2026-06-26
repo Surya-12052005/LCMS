@@ -1,55 +1,15 @@
-from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, DeleteView, ListView, UpdateView
+from django.views.generic import CreateView, DeleteView, UpdateView
 
 from core.forms import ExpenseTypeForm
 from core.models import ExpenseType
+from core.views.base import ListView
 
 
-class ExpenseTypeListView(LoginRequiredMixin, ListView):
+class ExpenseTypeListView(ListView):
     model = ExpenseType
-    context_object_name = 'expense_types'
-    paginate_by = settings.DEFAULT_PAGINATE_BY
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        from django.db.models import Count, Q
-
-        stats = self.request.user.expense_types.aggregate(
-            total=Count('id', distinct=True),
-            active=Count(
-                'id', filter=Q(expenses__case__status='active'), distinct=True
-            ),
-        )
-        total_expense_types = stats['total'] or 0
-        active_expense_types = stats['active'] or 0
-        inactive_expense_types = total_expense_types - active_expense_types
-
-        if total_expense_types == 0:
-            active_expense_types_percent = 0
-            inactive_expense_types_percent = 0
-        else:
-            active_expense_types_percent = round(
-                (active_expense_types / total_expense_types * 100), 1
-            )
-            inactive_expense_types_percent = round(
-                (inactive_expense_types / total_expense_types * 100), 1
-            )
-
-        context.update(
-            {
-                'total_expense_types': total_expense_types,
-                'active_expense_types': active_expense_types,
-                'inactive_expense_types': inactive_expense_types,
-                'active_expense_types_percent': active_expense_types_percent,
-                'inactive_expense_types_percent': inactive_expense_types_percent,
-            }
-        )
-        return context
-
-    def get_queryset(self):
-        return self.request.user.expense_types.all()
+    icon = 'tag'
 
 
 class ExpenseTypeCreateView(LoginRequiredMixin, CreateView):
