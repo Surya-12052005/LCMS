@@ -66,16 +66,22 @@ class Court(models.Model):
     )
     name = models.CharField(max_length=200)
 
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Court'
         verbose_name_plural = 'Courts'
         constraints = [
-            models.UniqueConstraint(fields=['user', 'name'], name='unique_court_name')
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_court_name'
+            )
         ]
 
     def __str__(self):
-        return f'{self.name}'
+        return self.name
 
 
 # ---------------------------------------------------------------------------
