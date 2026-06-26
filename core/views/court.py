@@ -1,34 +1,15 @@
-from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import Count, Q
 from django.urls import reverse_lazy
-from django.views.generic import CreateView, DeleteView, ListView, UpdateView
+from django.views.generic import CreateView, DeleteView, UpdateView
 
 from core.forms import CourtForm
 from core.models import Court
+from core.views.base import ListView
 
 
-class CourtListView(LoginRequiredMixin, ListView):
+class CourtListView(ListView):
     model = Court
-    # context_object_name = 'courts'
-    paginate_by = settings.DEFAULT_PAGINATE_BY
-
-    def get_queryset(self):
-        return self.request.user.courts.all()
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-
-        context['stats'] = self.get_queryset().aggregate(
-            total=Count('id'),
-            active=Count('id', filter=Q(is_active=True)),
-            inactive=Count('id', filter=Q(is_active=False)),
-        )
-
-        context["name"] = 'Courts'
-        context["icon"] = 'bank'
-
-        return context
+    icon = 'bank'
 
 class CourtCreateView(LoginRequiredMixin, CreateView):
     model = Court
