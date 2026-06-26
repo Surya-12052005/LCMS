@@ -18,7 +18,7 @@ class CaseTypeListView(LoginRequiredMixin, ListView):
 
         casetype_stats = self.request.user.case_types.aggregate(
             total=Count('id', distinct=True),
-            active=Count('id', filter=Q(case__status='active'), distinct=True)
+            active=Count('id', filter=Q(case__status='active'), distinct=True),
         )
         total_case_types = casetype_stats['total'] or 0
         active_case_types = casetype_stats['active'] or 0
@@ -28,16 +28,22 @@ class CaseTypeListView(LoginRequiredMixin, ListView):
             active_case_types_percent = 0
             inactive_case_types_percent = 0
         else:
-            active_case_types_percent = round((active_case_types / total_case_types * 100), 1)
-            inactive_case_types_percent = round((inactive_case_types / total_case_types * 100), 1)
+            active_case_types_percent = round(
+                (active_case_types / total_case_types * 100), 1
+            )
+            inactive_case_types_percent = round(
+                (inactive_case_types / total_case_types * 100), 1
+            )
 
-        context.update({
-            'total_case_types': total_case_types,
-            'active_case_types': active_case_types,
-            'inactive_case_types': inactive_case_types,
-            'active_case_types_percent': active_case_types_percent,
-            'inactive_case_types_percent': inactive_case_types_percent,
-        })
+        context.update(
+            {
+                'total_case_types': total_case_types,
+                'active_case_types': active_case_types,
+                'inactive_case_types': inactive_case_types,
+                'active_case_types_percent': active_case_types_percent,
+                'inactive_case_types_percent': inactive_case_types_percent,
+            }
+        )
         return context
 
     def get_queryset(self):

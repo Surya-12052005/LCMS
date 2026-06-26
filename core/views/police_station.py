@@ -15,11 +15,10 @@ class PoliceStationListView(LoginRequiredMixin, ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         from django.db.models import Count, Q
-        from django.utils import timezone
 
         stats = self.request.user.police_stations.aggregate(
             total=Count('id', distinct=True),
-            active=Count('id', filter=Q(case__status='active'), distinct=True)
+            active=Count('id', filter=Q(case__status='active'), distinct=True),
         )
 
         total = stats['total'] or 0
@@ -33,13 +32,15 @@ class PoliceStationListView(LoginRequiredMixin, ListView):
             active_percent = round((active / total * 100), 1)
             inactive_percent = round((inactive / total * 100), 1)
 
-        context.update({
-            'total_police_stations': total,
-            'active_police_stations': active,
-            'active_police_stations_percent': active_percent,
-            'inactive_police_stations': inactive,
-            'inactive_police_stations_percent': inactive_percent,
-        })
+        context.update(
+            {
+                'total_police_stations': total,
+                'active_police_stations': active,
+                'active_police_stations_percent': active_percent,
+                'inactive_police_stations': inactive,
+                'inactive_police_stations_percent': inactive_percent,
+            }
+        )
         return context
 
     def get_queryset(self):

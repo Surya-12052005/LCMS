@@ -18,7 +18,7 @@ class ClientSideListView(LoginRequiredMixin, ListView):
 
         stats = self.request.user.client_sides.aggregate(
             total=Count('id', distinct=True),
-            active=Count('id', filter=Q(case__status='active'), distinct=True)
+            active=Count('id', filter=Q(case__status='active'), distinct=True),
         )
         total_client_sides = stats['total'] or 0
         active_client_sides = stats['active'] or 0
@@ -28,16 +28,22 @@ class ClientSideListView(LoginRequiredMixin, ListView):
             active_client_sides_percent = 0
             inactive_client_sides_percent = 0
         else:
-            active_client_sides_percent = round((active_client_sides / total_client_sides * 100), 1)
-            inactive_client_sides_percent = round((inactive_client_sides / total_client_sides * 100), 1)
+            active_client_sides_percent = round(
+                (active_client_sides / total_client_sides * 100), 1
+            )
+            inactive_client_sides_percent = round(
+                (inactive_client_sides / total_client_sides * 100), 1
+            )
 
-        context.update({
-            'total_client_sides': total_client_sides,
-            'active_client_sides': active_client_sides,
-            'inactive_client_sides': inactive_client_sides,
-            'active_client_sides_percent': active_client_sides_percent,
-            'inactive_client_sides_percent': inactive_client_sides_percent,
-        })
+        context.update(
+            {
+                'total_client_sides': total_client_sides,
+                'active_client_sides': active_client_sides,
+                'inactive_client_sides': inactive_client_sides,
+                'active_client_sides_percent': active_client_sides_percent,
+                'inactive_client_sides_percent': inactive_client_sides_percent,
+            }
+        )
         return context
 
     def get_queryset(self):

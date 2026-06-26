@@ -1,8 +1,8 @@
 from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db.models import Count, Q
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
-from django.db.models import Count, Q
 
 from core.forms import HearingPurposeForm
 from core.models import HearingPurpose
@@ -18,14 +18,15 @@ class HearingPurposeListView(LoginRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        
-        context["stats"] = self.get_queryset().aggregate(
-            total=Count("id"),
-            active=Count("id", filter=Q(is_active=True)),
-            inactive=Count("id", filter=Q(is_active=False)),
+
+        context['stats'] = self.get_queryset().aggregate(
+            total=Count('id'),
+            active=Count('id', filter=Q(is_active=True)),
+            inactive=Count('id', filter=Q(is_active=False)),
         )
-        
+
         return context
+
 
 class HearingPurposeCreateView(LoginRequiredMixin, CreateView):
     model = HearingPurpose
@@ -38,7 +39,6 @@ class HearingPurposeCreateView(LoginRequiredMixin, CreateView):
     def form_valid(self, form):
         form.instance.user = self.request.user
         return super().form_valid(form)
-
 
 
 class HearingPurposeUpdateView(LoginRequiredMixin, UpdateView):

@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('core', '0004_awaited_case_logic'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
@@ -14,6 +13,8 @@ class Migration(migrations.Migration):
     operations = [
         migrations.AddConstraint(
             model_name='court',
-            constraint=models.UniqueConstraint(fields=('user', 'name'), name='unique_court_name'),
+            constraint=models.UniqueConstraint(
+                fields=('user', 'name'), name='unique_court_name'
+            ),
         ),
     ]

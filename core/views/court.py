@@ -2,7 +2,6 @@ from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
-from django.http import QueryDict
 
 from core.forms import CourtForm
 from core.models import Court

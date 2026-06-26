@@ -79,10 +79,9 @@ class SignUpView(CreateView):
 
 def calendar(request):
     from core.utils import get_current_date
+
     today = get_current_date()
-    context = {
-        'today':today
-    }
+    context = {'today': today}
     return render(request, 'core/calendar.html', context)
 
 

@@ -197,18 +197,13 @@ class CaseForm(forms.ModelForm):
         self.fields['client_side'].queryset = ClientSide.objects.filter(user=user)
         self.fields['police_station'].queryset = PoliceStation.objects.filter(user=user)
 
-
     def clean_filing_date(self):
         filing_date = self.cleaned_data.get('filing_date')
 
         if filing_date and filing_date > timezone.now().date():
-            raise forms.ValidationError(
-                'Filing date cannot be in the future.'
-            )
+            raise forms.ValidationError('Filing date cannot be in the future.')
 
         return filing_date
-    
-    
 
         if self.instance.pk:
             self.initial['clients'] = self.instance.clients.all()
