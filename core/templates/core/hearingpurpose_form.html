@@ -1,4 +1,5 @@
 {% extends 'core/dashboard.html' %}
+{% load crispy_forms_tags %}
 
 {% block title %}
     {% if object %}Update{% else %}Create{% endif %}
@@ -38,57 +39,10 @@
 
                         <h6 class="fw-semibold mb-3">Hearing Purpose Information</h6>
 
-                        <!-- Name -->
-                        <div class="mb-3">
-                            <label class="form-label fw-medium">
-                                Name <span class="text-danger">*</span>
-                            </label>
-                            {{ form.name }}
-                            <div class="form-text">
-                                Enter a unique and descriptive name.
-                            </div>
-                            {{ form.name.errors }}
-                        </div>
+                        {{ form.name|as_crispy_field }}
 
-                        <!-- Code -->
-                        <!-- <div class="mb-3">
-                            <label class="form-label fw-medium">Code (Optional)</label>
-                            {{ form.code }}
-                            <div class="form-text">
-                                Short code (e.g., TRV, OFF, DOC)
-                            </div>
-                        </div> -->
+                        {{ form.is_active|as_crispy_field }}
 
-                        <!-- Description -->
-                        <!-- <div class="mb-3">
-                            <label class="form-label fw-medium">Description</label>
-                            {{ form.description }}
-                        </div> -->
-
-                        <!-- Status -->
-                        <!-- <div class="mb-4">
-                            <label class="form-label fw-medium">
-                                Is Active <span class="text-danger">*</span>
-                            </label>
-
-                            <div class="form-check">
-                                <input type="radio" name="is_active" value="True"
-                                       class="form-check-input"
-                                       {% if form.instance.is_active %}checked{% endif %}>
-                                <label class="form-check-label">
-                                    Yes, this Hearing Purpose is active
-                                </label>
-                            </div>
-
-                            <div class="form-check">
-                                <input type="radio" name="is_active" value="False"
-                                       class="form-check-input"
-                                       {% if not form.instance.is_active %}checked{% endif %}>
-                                <label class="form-check-label">
-                                    No, this Hearing Purpose is inactive
-                                </label>
-                            </div>
-                        </div> -->
 
                         <!-- Buttons -->
                         <div class="d-flex justify-content-end gap-2 pt-2 border-top">
