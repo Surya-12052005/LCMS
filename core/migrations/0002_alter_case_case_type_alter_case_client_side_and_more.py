@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('core', '0001_initial'),
     ]
@@ -14,41 +13,70 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='case',
             name='case_type',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.casetype'),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE, to='core.casetype'
+            ),
         ),
         migrations.AlterField(
             model_name='case',
             name='client_side',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='core.clientside'),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE, to='core.clientside'
+            ),
         ),
         migrations.AlterField(
             model_name='case',
             name='court',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='cases', to='core.court'),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name='cases',
+                to='core.court',
+            ),
         ),
         migrations.AlterField(
             model_name='case',
             name='police_station',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, to='core.policestation'),
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.CASCADE,
+                to='core.policestation',
+            ),
         ),
         migrations.AlterField(
             model_name='expense',
             name='case',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='expenses', to='core.case'),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name='expenses',
+                to='core.case',
+            ),
         ),
         migrations.AlterField(
             model_name='expense',
             name='expense_type',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='expenses', to='core.expensetype'),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name='expenses',
+                to='core.expensetype',
+            ),
         ),
         migrations.AlterField(
             model_name='hearing',
             name='case',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='hearings', to='core.case'),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name='hearings',
+                to='core.case',
+            ),
         ),
         migrations.AlterField(
             model_name='payment',
             name='case',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='payments', to='core.case'),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name='payments',
+                to='core.case',
+            ),
         ),
     ]

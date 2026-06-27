@@ -174,6 +174,12 @@ CRISPY_TEMPLATE_PACK = 'bootstrap5'
 DEFAULT_PAGINATE_BY = 10
 
 
+# Point Django to your custom formats folder
+FORMAT_MODULE_PATH = [
+    'lcms.formats',
+]
+
+
 if DEBUG:
     INSTALLED_APPS = [
         *INSTALLED_APPS,

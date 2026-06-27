@@ -1,43 +1,22 @@
-from django.conf import settings
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.urls import reverse_lazy
-from django.views.generic import CreateView, DeleteView, ListView, UpdateView
-
 from core.forms import CaseTypeForm
 from core.models import CaseType
+from core.views.base import CreateView, DeleteView, ListView, UpdateView
 
 
-class CaseTypeListView(LoginRequiredMixin, ListView):
+class CaseTypeListView(ListView):
     model = CaseType
-    context_object_name = 'case_types'
-    paginate_by = settings.DEFAULT_PAGINATE_BY
-
-    def get_queryset(self):
-        return self.request.user.case_types.all()
+    icon = 'card-text'
 
 
-class CaseTypeCreateView(LoginRequiredMixin, CreateView):
+class CaseTypeCreateView(CreateView):
     model = CaseType
     form_class = CaseTypeForm
-    success_url = reverse_lazy('case_type:list')
-
-    def form_valid(self, form):
-        form.instance.user = self.request.user
-        return super().form_valid(form)
 
 
-class CaseTypeUpdateView(LoginRequiredMixin, UpdateView):
+class CaseTypeUpdateView(UpdateView):
     model = CaseType
     form_class = CaseTypeForm
-    success_url = reverse_lazy('case_type:list')
-
-    def get_queryset(self):
-        return self.request.user.case_types.all()
 
 
-class CaseTypeDeleteView(LoginRequiredMixin, DeleteView):
+class CaseTypeDeleteView(DeleteView):
     model = CaseType
-    success_url = reverse_lazy('case_type:list')
-
-    def get_queryset(self):
-        return self.request.user.case_types.all()

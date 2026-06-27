@@ -6,7 +6,7 @@ Update
 {% else %}
 Create
 {% endif %}
-Case | LCMS
+Case
 {% endblock %}
 
 {% block main-content %}
@@ -30,6 +30,7 @@ Case | LCMS
         {% load crispy_forms_tags %}
         <form method="POST">
             {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}">
 
             <!-- Name -->
             <div class="mb-3">

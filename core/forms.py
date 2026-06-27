@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
+from django.utils import timezone
 
 from core.models import (
     Advocate,
@@ -187,12 +188,22 @@ class CaseForm(forms.ModelForm):
         self.fields['clients'].widget.attrs.update({'class': 'form-select', 'size': 10})
         self.fields['primary_client'].queryset = Client.objects.filter(user=user)
         self.fields['advocates'].queryset = Advocate.objects.filter(user=user)
-        self.fields['advocates'].widget.attrs.update({'class': 'form-select', 'size': 10})
+        self.fields['advocates'].widget.attrs.update(
+            {'class': 'form-select', 'size': 10}
+        )
         self.fields['primary_advocate'].queryset = Advocate.objects.filter(user=user)
         self.fields['court'].queryset = Court.objects.filter(user=user)
         self.fields['case_type'].queryset = CaseType.objects.filter(user=user)
         self.fields['client_side'].queryset = ClientSide.objects.filter(user=user)
         self.fields['police_station'].queryset = PoliceStation.objects.filter(user=user)
+
+    def clean_filing_date(self):
+        filing_date = self.cleaned_data.get('filing_date')
+
+        if filing_date and filing_date > timezone.now().date():
+            raise forms.ValidationError('Filing date cannot be in the future.')
+
+        return filing_date
 
         if self.instance.pk:
             self.initial['clients'] = self.instance.clients.all()
@@ -242,18 +253,6 @@ class CaseForm(forms.ModelForm):
                     defaults={'is_primary': (a == primary_advocate)},
                 )
         return case
-
-
-class ClientForm(forms.ModelForm):
-    class Meta:
-        model = Client
-        exclude = ['user']
-
-
-class CourtForm(forms.ModelForm):
-    class Meta:
-        model = Court
-        exclude = ['user']
 
 
 class AdvocateForm(forms.ModelForm):
@@ -338,21 +337,9 @@ class HearingForm(forms.ModelForm):
         self.fields['case'].queryset = Case.objects.filter(user=user)
 
 
-class HearingPurposeForm(forms.ModelForm):
+class ClientForm(forms.ModelForm):
     class Meta:
-        model = HearingPurpose
-        exclude = ['user']
-
-
-class ExpenseTypeForm(forms.ModelForm):
-    class Meta:
-        model = ExpenseType
-        exclude = ['user']
-
-
-class CaseTypeForm(forms.ModelForm):
-    class Meta:
-        model = CaseType
+        model = Client
         exclude = ['user']
 
 
@@ -370,6 +357,30 @@ class PaymentForm(forms.ModelForm):
 
         self.fields['case'].queryset = Case.objects.filter(user=user)
         self.fields['hearing'].queryset = Hearing.objects.filter(user=user)
+
+
+class HearingPurposeForm(forms.ModelForm):
+    class Meta:
+        model = HearingPurpose
+        exclude = ['user']
+
+
+class CourtForm(forms.ModelForm):
+    class Meta:
+        model = Court
+        exclude = ['user']
+
+
+class CaseTypeForm(forms.ModelForm):
+    class Meta:
+        model = CaseType
+        exclude = ['user']
+
+
+class ExpenseTypeForm(forms.ModelForm):
+    class Meta:
+        model = ExpenseType
+        exclude = ['user']
 
 
 class PoliceStationForm(forms.ModelForm):

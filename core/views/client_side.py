@@ -1,43 +1,22 @@
-from django.conf import settings
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.urls import reverse_lazy
-from django.views.generic import CreateView, DeleteView, ListView, UpdateView
-
 from core.forms import ClientSideForm
 from core.models import ClientSide
+from core.views.base import CreateView, DeleteView, ListView, UpdateView
 
 
-class ClientSideListView(LoginRequiredMixin, ListView):
+class ClientSideListView(ListView):
     model = ClientSide
-    context_object_name = 'client_sides'
-    paginate_by = settings.DEFAULT_PAGINATE_BY
-
-    def get_queryset(self):
-        return self.request.user.client_sides.all()
+    icon = 'person-vcard'
 
 
-class ClientSideCreateView(LoginRequiredMixin, CreateView):
+class ClientSideCreateView(CreateView):
     model = ClientSide
     form_class = ClientSideForm
-    success_url = reverse_lazy('client_side:list')
-
-    def form_valid(self, form):
-        form.instance.user = self.request.user
-        return super().form_valid(form)
 
 
-class ClientSideUpdateView(LoginRequiredMixin, UpdateView):
+class ClientSideUpdateView(UpdateView):
     model = ClientSide
     form_class = ClientSideForm
-    success_url = reverse_lazy('client_side:list')
-
-    def get_queryset(self):
-        return self.request.user.client_sides.all()
 
 
-class ClientSideDeleteView(LoginRequiredMixin, DeleteView):
+class ClientSideDeleteView(DeleteView):
     model = ClientSide
-    success_url = reverse_lazy('client_side:list')
-
-    def get_queryset(self):
-        return self.request.user.client_sides.all()

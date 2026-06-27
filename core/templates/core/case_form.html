@@ -1,7 +1,7 @@
 {% extends 'core/dashboard.html' %}
 
 {% block title %}
-{% if object %}Update{% else %}Create{% endif %} Case | LCMS
+{% if object %}Update{% else %}Create{% endif %} Case
 {% endblock %}
 
 {% block style %}
@@ -67,6 +67,7 @@
 
     <form method="POST">
         {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.GET.next }}">
 
         <div class="card shadow-sm p-4 bg-white">
 
@@ -77,17 +78,26 @@
 
                 <div class="col-md-4">
                     <label class="form-label">Clients*</label>
-                    {{ form.clients}}
+                    <div class="d-flex gap-2 align-items-start">
+                        {{ form.clients}}
+                        <a href="{% url 'client:create' %}?next={{ request.path }}" class="btn btn-sm btn-outline-secondary flex-shrink-0" title="Add new Client">+</a>
+                    </div>
                 </div>
 
                 <div class="col-md-4">
                     <label class="form-label">Court*</label>
-                    {{ form.court }}
+                    <div class="d-flex gap-2 align-items-start">
+                        {{ form.court }}
+                        <a href="{% url 'court:create' %}?next={{ request.path }}" class="btn btn-sm btn-outline-secondary flex-shrink-0" title="Add new Court">+</a>
+                    </div>
                 </div>
 
                 <div class="col-md-4">
                     <label class="form-label">Advocates*</label>
-                    {{ form.advocates }}
+                    <div class="d-flex gap-2 align-items-start">
+                        {{ form.advocates }}
+                        <a href="{% url 'advocate:create' %}?next={{ request.path }}" class="btn btn-sm btn-outline-secondary flex-shrink-0" title="Add new Advocate">+</a>
+                    </div>
                 </div>
 
                 <div class="col-md-4">
@@ -110,6 +120,13 @@
                     {{ form.filing_date }}
                 </div>
 
+                
+                <div class="col-md-4">
+                    <label class="form-label">Next Hearing Date</label>
+                    {{ form.next_hearing_date }}
+                </div>
+
+
                 <div class="col-md-4">
                     <label class="form-label">Under Section</label>
                     {{ form.under_section }}
@@ -122,12 +139,18 @@
 
                 <div class="col-md-6">
                     <label class="form-label">Case Type*</label>
-                    {{ form.case_type }}
+                    <div class="d-flex gap-2 align-items-start">
+                        {{ form.case_type }}
+                        <a href="{% url 'case_type:create' %}?next={{ request.path }}" class="btn btn-sm btn-outline-secondary flex-shrink-0" title="Add new Case Type">+</a>
+                    </div>
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">Client Side*</label>
-                    {{ form.client_side }}
+                    <div class="d-flex gap-2 align-items-start">
+                        {{ form.client_side }}
+                        <a href="{% url 'client_side:create' %}?next={{ request.path }}" class="btn btn-sm btn-outline-secondary flex-shrink-0" title="Add new Client Side">+</a>
+                    </div>
                 </div>
 
             </div>
@@ -141,12 +164,15 @@
 
                 <div class="col-md-6">
                     <label class="form-label">Police Station*</label>
-                    {{ form.police_station }}
+                    <div class="d-flex gap-2 align-items-start">
+                        {{ form.police_station }}
+                        <a href="{% url 'police_station:create' %}?next={{ request.path }}" class="btn btn-sm btn-outline-secondary flex-shrink-0" title="Add new Police Station">+</a>
+                    </div>
                 </div>
 
                 <div class="col-md-6">
                     <label class="form-label">FIR Number</label>
-                    <input type="text" name="fir_number">
+                    {{ form.fir_number }}
                 </div>
 
             </div>
@@ -214,12 +240,12 @@
 
                 <div class="col-md-6" id="fixedDiv">
                     <label class="form-label">Fixed Amount</label>
-                    <input type="number" name="fixed_amount" value="0">
+                    {{ form.fixed_amount }}
                 </div>
 
                 <div class="col-md-6" id="hearingDiv">
                     <label class="form-label">Per Hearing Amount</label>
-                    <input type="number" name="per_hearing_amount" value="0">
+                    {{ form.per_hearing_amount }}
                 </div>
 
             </div>

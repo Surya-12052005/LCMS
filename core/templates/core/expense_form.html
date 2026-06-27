@@ -1,7 +1,7 @@
 {% extends 'core/dashboard.html' %}
 {% load crispy_forms_tags %}
 
-{% block title %}{% if object %}Update{% else %}Create{% endif %} Expense | LCMS{% endblock %}
+{% block title %}{% if object %}Update{% else %}Create{% endif %} Expense{% endblock %}
 
 {% block style %}
 <style>
@@ -66,10 +66,25 @@
 
                     <form method="post" id="expenseForm">
                         {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.GET.next }}">
 
                         <div class="row">
-                            <div class="col-md-6 mb-3">{{ form.case|as_crispy_field }}</div>
-                            <div class="col-md-6 mb-3">{{ form.expense_type|as_crispy_field }}</div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Case <span class="text-danger">*</span></label>
+                                <div class="d-flex gap-2 align-items-start">
+                                    {{ form.case }}
+                                    <a href="{% url 'case:create' %}?next={{ request.path }}" class="btn btn-sm btn-outline-secondary flex-shrink-0" title="Add new Case">+</a>
+                                </div>
+                                {{ form.case.errors }}
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Expense Type <span class="text-danger">*</span></label>
+                                <div class="d-flex gap-2 align-items-start">
+                                    {{ form.expense_type }}
+                                    <a href="{% url 'expense_type:create' %}?next={{ request.path }}" class="btn btn-sm btn-outline-secondary flex-shrink-0" title="Add new Expense Type">+</a>
+                                </div>
+                                {{ form.expense_type.errors }}
+                            </div>
 
                             <!-- Amount with currency prefix -->
                             <div class="col-md-6 mb-3">
@@ -194,7 +209,7 @@
 
     inputCase.addEventListener('change',  () => document.getElementById('sumCase').textContent  = inputCase.options[inputCase.selectedIndex].text  || '-');
     inputType.addEventListener('change',  () => document.getElementById('sumType').textContent  = inputType.options[inputType.selectedIndex].text  || '-');
-    inputAmt.addEventListener('input',    () => document.getElementById('sumAmount').textContent = inputAmt.value ? `$${parseFloat(inputAmt.value).toFixed(2)}` : '$0.00');
+    inputAmt.addEventListener('input',    () => document.getElementById('sumAmount').textContent = inputAmt.value ? `₹${parseFloat(inputAmt.value).toFixed(2)}` : '₹0.00');
     inputDate.addEventListener('change',  () => document.getElementById('sumDate').textContent  = friendlyDate(inputDate.value));
     inputDesc.addEventListener('input',   () => charLabel.textContent = `${inputDesc.value.length} / 300`);
     inputReimb.addEventListener('change', () => document.getElementById('sumReimb').textContent = inputReimb.checked ? 'Yes' : 'No');

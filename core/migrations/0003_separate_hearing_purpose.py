@@ -6,7 +6,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('core', '0002_alter_case_case_type_alter_case_client_side_and_more'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
@@ -15,7 +14,11 @@ class Migration(migrations.Migration):
     operations = [
         migrations.AlterModelOptions(
             name='hearing',
-            options={'ordering': ['-hearing_date', '-created_at'], 'verbose_name': 'Hearing', 'verbose_name_plural': 'Hearings'},
+            options={
+                'ordering': ['-hearing_date', '-created_at'],
+                'verbose_name': 'Hearing',
+                'verbose_name_plural': 'Hearings',
+            },
         ),
         migrations.RemoveField(
             model_name='hearing',
@@ -28,14 +31,32 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='hearing',
             name='notes',
-            field=models.TextField(blank=True, help_text='Proceedings, orders passed, submissions made, etc.'),
+            field=models.TextField(
+                blank=True,
+                help_text='Proceedings, orders passed, submissions made, etc.',
+            ),
         ),
         migrations.CreateModel(
             name='HearingPurpose',
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                (
+                    'id',
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name='ID',
+                    ),
+                ),
                 ('name', models.CharField(max_length=200)),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='hearing_purposes', to=settings.AUTH_USER_MODEL)),
+                (
+                    'user',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name='hearing_purposes',
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
             options={
                 'verbose_name': 'Hearing Purpose',
@@ -46,10 +67,16 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='hearing',
             name='purpose',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='hearings', to='core.hearingpurpose'),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name='hearings',
+                to='core.hearingpurpose',
+            ),
         ),
         migrations.AddConstraint(
             model_name='hearingpurpose',
-            constraint=models.UniqueConstraint(fields=('user', 'name'), name='unique_hearing_purpose_name'),
+            constraint=models.UniqueConstraint(
+                fields=('user', 'name'), name='unique_hearing_purpose_name'
+            ),
         ),
     ]

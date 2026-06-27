@@ -1,7 +1,7 @@
 {% extends "core/dashboard.html" %}
 {% load static %}
 
-{% block title %}Cases | LCMS{% endblock %}
+{% block title %}Cases{% endblock %}
 
 {% block main-content %}
 <div class="container-fluid p-4">
@@ -241,13 +241,14 @@
 {% block script %}
 <script>
 document.querySelectorAll(".delete-btn").forEach(button => {
-    button.addEventListener("click", function () {
-
+    button.addEventListener("click", function (e) {
+        e.stopPropagation();
         const deleteUrl = this.dataset.deleteUrl;
         const objectName = this.dataset.objectName;
-
-        document.getElementById("delete-form").action = deleteUrl;
-        document.getElementById("object-name").textContent = objectName;
+        const form = document.getElementById("delete-form");
+        if(form) { form.action = deleteUrl; }
+        const nameEl = document.getElementById("object-name");
+        if(nameEl) { nameEl.textContent = objectName; }
     });
 });
 </script>

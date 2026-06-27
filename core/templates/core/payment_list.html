@@ -1,7 +1,7 @@
 {% extends "core/dashboard.html" %}
 {% load static %}
 
-{% block title %}Payments | LCMS{% endblock %}
+{% block title %}Payments{% endblock %}
 
 {% block style %}
 <style>
@@ -181,7 +181,16 @@
                   <a href="{% url 'payment:update' payment.pk %}" class="btn btn-sm btn-light">
                     <i class="bi bi-pencil"></i>
                   </a>
-                  {% include "core/components/delete_model.html" %}
+                  <button 
+                    type="button" 
+                    class="btn btn-sm btn-outline-danger delete-btn" 
+                    data-bs-toggle="modal" 
+                    data-bs-target="#deleteModal"
+                    data-delete-url="{% url 'payment:delete' payment.pk %}"
+                    data-object-name="Payment of {{ payment.amount }}"
+                  >
+                    <i class="bi bi-trash"></i>
+                  </button>
                 </td>
               </tr>
               {% empty %}
@@ -281,6 +290,27 @@
       document.getElementById('detail-content').style.display     = 'block';
     });
   });
+</script>
+
+
+{% include 'core/components/delete_model.html' %}
+
+<script>
+document.querySelectorAll(".delete-btn").forEach(button => {
+    button.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const deleteUrl = this.dataset.deleteUrl;
+        const objectName = this.dataset.objectName;
+        const form = document.getElementById("delete-form");
+        if(form) {
+            form.action = deleteUrl;
+        }
+        const nameEl = document.getElementById("object-name");
+        if(nameEl) {
+            nameEl.textContent = objectName;
+        }
+    });
+});
 </script>
 
 {% endblock %}

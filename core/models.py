@@ -66,13 +66,20 @@ class Court(models.Model):
     )
     name = models.CharField(max_length=200)
 
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Court'
         verbose_name_plural = 'Courts'
+        constraints = [
+            models.UniqueConstraint(fields=['user', 'name'], name='unique_court_name')
+        ]
 
     def __str__(self):
-        return f'{self.name}'
+        return self.name
 
 
 # ---------------------------------------------------------------------------
@@ -137,6 +144,10 @@ class CaseType(models.Model):
     )
     name = models.CharField(max_length=200)
 
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Case Type'
@@ -164,6 +175,10 @@ class ClientSide(models.Model):
     )
     name = models.CharField(max_length=200)
 
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Client Side'
@@ -190,6 +205,10 @@ class PoliceStation(models.Model):
         related_name='police_stations',
     )
     name = models.CharField(max_length=200)
+
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         ordering = ['name']
@@ -267,10 +286,7 @@ class Case(models.Model):
     opposing_counsel_name = models.CharField(max_length=200, blank=True)
     opposing_counsel_phone = models.CharField(max_length=15, blank=True)
 
-    next_hearing_date = models.DateField(
-        null=True,
-        blank=True
-    )
+    next_hearing_date = models.DateField(null=True, blank=True)
 
     # ---- billing configuration (flat) ----
     billing_type = models.CharField(
@@ -336,7 +352,7 @@ class Case(models.Model):
             f'Opposing Party: {opp_party} | '
             f'Next Hearing: {hr_date}'
         )
-    
+
     # ---- helper properties ----
     @property
     def total_billed(self):
@@ -353,9 +369,7 @@ class Case(models.Model):
         if not self.next_hearing_date:
             return None
 
-        return self.hearings.filter(
-            hearing_date=self.next_hearing_date
-        ).first()
+        return self.hearings.filter(hearing_date=self.next_hearing_date).first()
 
     @property
     def client_names(self):
@@ -467,6 +481,10 @@ class HearingPurpose(models.Model):
     )
     name = models.CharField(max_length=200)
 
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Hearing Purpose'
@@ -479,7 +497,7 @@ class HearingPurpose(models.Model):
 
     def __str__(self):
         return self.name
-    
+
 
 # ---------------------------------------------------------------------------
 # 8A. HEARING
@@ -509,20 +527,15 @@ class Hearing(models.Model):
     hearing_date = models.DateField()
 
     purpose = models.ForeignKey(
-        HearingPurpose,
-        on_delete=models.CASCADE,
-        related_name='hearings'
+        HearingPurpose, on_delete=models.CASCADE, related_name='hearings'
     )
 
     attendance = models.CharField(
-        max_length=15,
-        choices=ATTENDANCE_CHOICES,
-        default='present'
+        max_length=15, choices=ATTENDANCE_CHOICES, default='present'
     )
 
     notes = models.TextField(
-        blank=True,
-        help_text='Proceedings, orders passed, submissions made, etc.'
+        blank=True, help_text='Proceedings, orders passed, submissions made, etc.'
     )
 
     created_at = models.DateTimeField(auto_now_add=True)
@@ -533,11 +546,8 @@ class Hearing(models.Model):
         verbose_name_plural = 'Hearings'
 
     def __str__(self):
-        return (
-            f'{self.case.case_number} - '
-            f'{self.hearing_date} - '
-            f'{self.purpose.name}'
-        )
+        return f'{self.case.case_number} - {self.hearing_date} - {self.purpose.name}'
+
 
 # ---------------------------------------------------------------------------
 # 9. PAYMENT
@@ -599,6 +609,10 @@ class ExpenseType(models.Model):
         related_name='expense_types',
     )
     name = models.CharField(max_length=200)
+
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         ordering = ['name']
