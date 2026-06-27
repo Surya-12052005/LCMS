@@ -13,8 +13,8 @@
             <small class="text-muted">Manage all your {{ name_plural|lower|default:"items" }}.</small>
         </div>
 
-        <a href="{% url request.resolver_match.app_name|add:':create' %}" class="btn btn-primary btn-sm">
-            <i class="bi bi-plus-lg me-1"></i>Add New
+        <a href="{% url request.resolver_match.app_name|add:':create' %}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-plus-lg me-1"></i>Add
         </a>
     </div>
 
@@ -143,13 +143,16 @@
                                
                                 <td>
                                     <a href="{% url request.resolver_match.app_name|add:':update' object.pk %}"
-                                        class="btn btn-outline-secondary btn-sm">
+                                        class="btn btn-outline-secondary btn-sm"
+                                        title="Edit"
+                                    >
                                         <i class="bi bi-pencil"></i>
                                     </a>
 
                                     <button 
                                         type="button" 
-                                        class="btn btn-danger btn-sm delete-btn" 
+                                        class="btn btn-danger btn-sm delete-btn"
+                                        title="Delete" 
                                         data-bs-toggle="modal" 
                                         data-bs-target="#deleteModal"
                                         data-delete-url="{% url request.resolver_match.app_name|add:':delete' object.pk %}"
