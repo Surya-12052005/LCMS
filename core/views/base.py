@@ -4,7 +4,7 @@ from django.db.models import Count, Q
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
-from core.forms import CourtForm
+# from django.utils.text import camel_case_to_spaces
 
 
 class ListView(LoginRequiredMixin, ListView):
@@ -32,28 +32,48 @@ class ListView(LoginRequiredMixin, ListView):
         return context
 
 
-class BaseCreateView(LoginRequiredMixin, CreateView):
-    form_class = CourtForm
-
+class CreateView(LoginRequiredMixin, CreateView):
     def get_success_url(self):
         next_url = self.request.POST.get('next') or self.request.GET.get('next')
-        return next_url or reverse_lazy('hearing_purpose:list')
+        if next_url:
+            return next_url
+
+        # namespace = camel_case_to_spaces(
+        #     self.model._meta.object_name
+        # ).replace(" ", "_")
+
+        namespace = self.model._meta.verbose_name.lower().replace(' ', '_')
+
+        return reverse_lazy(f'{namespace}:list')
 
     def form_valid(self, form):
         form.instance.user = self.request.user
         return super().form_valid(form)
 
 
-class BaseUpdateView(LoginRequiredMixin, UpdateView):
-    form_class = CourtForm
-    success_url = reverse_lazy('hearing_purpose:list')
+class UpdateView(LoginRequiredMixin, UpdateView):
+    def get_success_url(self):
+        next_url = self.request.POST.get('next') or self.request.GET.get('next')
+        if next_url:
+            return next_url
+
+        namespace = self.model._meta.verbose_name.lower().replace(' ', '_')
+
+        return reverse_lazy(f'{namespace}:list')
 
     def get_queryset(self):
-        return self.request.user.hearing_purposes.all()
+        return self.model.objects.filter(user=self.request.user)
 
 
-class BaseDeleteView(LoginRequiredMixin, DeleteView):
-    success_url = reverse_lazy('hearing_purpose:list')
+class DeleteView(LoginRequiredMixin, DeleteView):
+    def get_success_url(self):
+        next_url = self.request.POST.get('next') or self.request.GET.get('next')
+        if next_url:
+            return next_url
+
+        namespace = self.model._meta.verbose_name.lower().replace(' ', '_')
+
+        return reverse_lazy(f'{namespace}:list')
 
     def get_queryset(self):
-        return self.request.user.hearing_purposes.all()
+        return self.model.objects.filter(user=self.request.user)
