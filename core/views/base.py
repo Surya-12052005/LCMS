@@ -4,8 +4,14 @@ from django.db.models import Count, Q
 from django.urls import reverse_lazy
 from django.views.generic import (
     CreateView as DjangoCreateView,
+)
+from django.views.generic import (
     DeleteView as DjangoDeleteView,
+)
+from django.views.generic import (
     ListView as DjangoListView,
+)
+from django.views.generic import (
     UpdateView as DjangoUpdateView,
 )
 
@@ -15,12 +21,10 @@ class UserOwnedMixin:
     Restrict queryset to objects owned by the logged-in user.
     """
 
-    user_field = "user"
+    user_field = 'user'
 
     def get_queryset(self):
-        return self.model.objects.filter(
-            **{self.user_field: self.request.user}
-        )
+        return self.model.objects.filter(**{self.user_field: self.request.user})
 
 
 class AssignUserMixin:
@@ -28,7 +32,7 @@ class AssignUserMixin:
     Automatically assign the logged-in user when creating an object.
     """
 
-    user_field = "user"
+    user_field = 'user'
 
     def form_valid(self, form):
         setattr(form.instance, self.user_field, self.request.user)
@@ -43,20 +47,17 @@ class SuccessUrlMixin:
     success_namespace = None
 
     def get_success_url(self):
-        next_url = (
-            self.request.POST.get("next")
-            or self.request.GET.get("next")
-        )
+        next_url = self.request.POST.get('next') or self.request.GET.get('next')
 
         if next_url:
             return next_url
 
         namespace = (
             self.success_namespace
-            or self.model._meta.verbose_name.lower().replace(" ", "_")
+            or self.model._meta.verbose_name.lower().replace(' ', '_')
         )
 
-        return reverse_lazy(f"{namespace}:list")
+        return reverse_lazy(f'{namespace}:list')
 
 
 class ModelContextMixin:
@@ -69,9 +70,9 @@ class ModelContextMixin:
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        context["name"] = self.model._meta.verbose_name
-        context["name_plural"] = self.model._meta.verbose_name_plural
-        context["icon"] = self.icon
+        context['name'] = self.model._meta.verbose_name
+        context['name_plural'] = self.model._meta.verbose_name_plural
+        context['icon'] = self.icon
 
         return context
 
@@ -87,10 +88,10 @@ class ListView(
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        context["stats"] = self.get_queryset().aggregate(
-            total=Count("id"),
-            active=Count("id", filter=Q(is_active=True)),
-            inactive=Count("id", filter=Q(is_active=False)),
+        context['stats'] = self.get_queryset().aggregate(
+            total=Count('id'),
+            active=Count('id', filter=Q(is_active=True)),
+            inactive=Count('id', filter=Q(is_active=False)),
         )
 
         return context
