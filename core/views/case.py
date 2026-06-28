@@ -135,6 +135,14 @@ class CaseCreateView(
 ):
     model = Case
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['name'] = self.model._meta.verbose_name
+        context['name_plural'] = self.model._meta.verbose_name_plural
+
+        return context
+
     def form_valid(self, form):
         form.instance.user = self.request.user
         return super().form_valid(form)
@@ -151,6 +159,14 @@ class CaseUpdateView(
 ):
     model = Case
     success_url = reverse_lazy('case:list')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['name'] = self.model._meta.verbose_name
+        context['name_plural'] = self.model._meta.verbose_name_plural
+
+        return context
 
     def get_queryset(self):
         return self.request.user.cases.all()
