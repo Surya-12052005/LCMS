@@ -5,6 +5,8 @@ from django.utils.html import format_html
 from .models import (
     Advocate,
     Case,
+    CaseAdvocate,
+    CaseClient,
     CaseType,
     Client,
     ClientSide,
@@ -167,6 +169,7 @@ class CaseAdmin(admin.ModelAdmin):
         'case_type',
         'status_badge',
         'next_hearing_date',
+        'next_hearing_purpose',
         'total_billed_display',
     )
     list_filter = ('status', 'case_type', 'court')
@@ -195,6 +198,8 @@ class CaseAdmin(admin.ModelAdmin):
                     'fir_number',
                     'notes',
                     'filing_date',
+                    'next_hearing_date',
+                    'next_hearing_purpose',
                     'client_side',
                     'status',
                 )
@@ -355,3 +360,27 @@ class ExpenseAdmin(admin.ModelAdmin):
     search_fields = ('case__case_number',)
     ordering = ('-expense_date',)
     autocomplete_fields = ('case', 'expense_type')
+
+
+@admin.register(CaseClient)
+class CaseClientAdmin(admin.ModelAdmin):
+    list_display = (
+        'case',
+        'client',
+        'is_primary',
+        'created_at',
+    )
+    search_fields = ('case__case_number',)
+    ordering = ('-created_at',)
+
+
+@admin.register(CaseAdvocate)
+class CaseAdvocateAdmin(admin.ModelAdmin):
+    list_display = (
+        'case',
+        'advocate',
+        'is_primary',
+        'created_at',
+    )
+    search_fields = ('case__case_number',)
+    ordering = ('-created_at',)
