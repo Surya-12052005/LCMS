@@ -37,7 +37,9 @@
                     <input type="hidden" name="next" value="{{ request.GET.next }}">
 
                     <div class="card-body pb-0">
+                    {% block form %}
                         {{ form|crispy }}
+                    {% endblock %}
                     </div>
 
                     <div class="card-footer p-2 bg-white">
