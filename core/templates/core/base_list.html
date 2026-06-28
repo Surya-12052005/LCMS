@@ -114,7 +114,11 @@
                         <thead class="table-dark">
                             <tr>
                                 <th>S. No.</th>
+
+                                {% block table-head %}
                                 <th>Name</th>
+                                {% endblock %}
+
                                 <th>Status</th>
                                 <th>Actions</th>
                             </tr>
@@ -133,7 +137,10 @@
                                 style="cursor: pointer;"
                             >
                                 <td>{{ page_obj.start_index|add:forloop.counter0 }}</td>
+                                
+                                {% block table-data %}
                                 <td>{{ object.name }}</td>
+                                {% endblock %}
 
                                 {% if object.is_active %}
                                     <td><span class="badge text-bg-success">Active</span></td>
@@ -142,24 +149,26 @@
                                 {% endif %}
                                
                                 <td>
-                                    <a href="{% url request.resolver_match.app_name|add:':update' object.pk %}"
-                                        class="btn btn-outline-secondary btn-sm"
-                                        title="Update"
-                                    >
-                                        <i class="bi bi-pencil"></i>
-                                    </a>
-
-                                    <button 
-                                        type="button" 
-                                        class="btn btn-danger btn-sm delete-btn"
-                                        title="Delete" 
-                                        data-bs-toggle="modal" 
-                                        data-bs-target="#deleteModal"
-                                        data-delete-url="{% url request.resolver_match.app_name|add:':delete' object.pk %}"
-                                        data-object-name="{{ object.name }}"
-                                    >
-                                        <i class="bi bi-trash"></i>
-                                    </button>
+                                    <div class="d-flex gap-1">
+                                        <a href="{% url request.resolver_match.app_name|add:':update' object.pk %}"
+                                            class="btn btn-outline-secondary btn-sm"
+                                            title="Update"
+                                        >
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+    
+                                        <button 
+                                            type="button" 
+                                            class="btn btn-danger btn-sm delete-btn"
+                                            title="Delete" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#deleteModal"
+                                            data-delete-url="{% url request.resolver_match.app_name|add:':delete' object.pk %}"
+                                            data-object-name="{{ object.name }}"
+                                        >
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                             {% empty %}
