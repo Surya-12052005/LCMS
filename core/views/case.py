@@ -62,19 +62,43 @@ class CaseListView(LoginRequiredMixin, ListView):
         return context
 
     def get_queryset(self):
-        latest_hearing = Hearing.objects.filter(case=OuterRef('pk')).order_by(
-            '-hearing_date'
+        latest_hearing = (
+            Hearing.objects
+            .filter(case=OuterRef("pk"))
+            .order_by("-hearing_date")
         )
 
         queryset = (
-            self.request.user.cases.all()
-            .select_related('court', 'case_type', 'client_side', 'police_station')
-            .prefetch_related('clients', 'advocates')
-            .annotate(
-                last_hearing_date=Subquery(latest_hearing.values('hearing_date')[:1])
+            self.request.user.cases
+            .select_related(
+                "client",
+                "advocate",
+                "court",
+                "case_type",
+                "client_side",
+                "police_station",
+                "next_hearing_purpose",
             )
-            .order_by(F('next_hearing_date').asc(nulls_last=True), '-created_at')
+            .annotate(
+                last_hearing_date=Subquery(
+                    latest_hearing.values("hearing_date")[:1]
+                )
+            )
         )
+
+        # search = self.request.GET.get("q")
+
+        # if search:
+        #     queryset = queryset.filter(
+        #         Q(case_number__icontains=search)
+        #         | Q(cnr_number__icontains=search)
+        #         | Q(file_name__icontains=search)
+        #         | Q(client__name__icontains=search)
+        #         | Q(advocate__name__icontains=search)
+        #         | Q(court__name__icontains=search)
+        #         | Q(case_type__name__icontains=search)
+        #         | Q(notes__icontains=search)
+        #     )
 
         hearing_date = self.request.GET.get('hearing_date')
         status = self.request.GET.get('status')
@@ -89,7 +113,10 @@ class CaseListView(LoginRequiredMixin, ListView):
         if status:
             queryset = queryset.filter(status=status)
 
-        return queryset
+        return queryset.order_by(
+            F("next_hearing_date").asc(nulls_last=True),
+            "-created_at",
+        )
 
 
 class CaseFormMixin:
