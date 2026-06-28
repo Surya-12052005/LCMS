@@ -23,6 +23,9 @@ class Client(models.Model):
     referred_person = models.CharField(
         max_length=200, blank=True, null=True, verbose_name='Referred Person'
     )
+
+    is_active = models.BooleanField(default=True)
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -101,6 +104,9 @@ class Advocate(models.Model):
     )
     email = models.EmailField(blank=True, db_index=True)
     address = models.TextField(blank=True)
+
+    is_active = models.BooleanField(default=True)
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
