@@ -114,7 +114,11 @@
                         <thead class="table-dark">
                             <tr>
                                 <th>S. No.</th>
+
+                                {% block table-head %}
                                 <th>Name</th>
+                                {% endblock %}
+
                                 <th>Status</th>
                                 <th>Actions</th>
                             </tr>
@@ -133,7 +137,10 @@
                                 style="cursor: pointer;"
                             >
                                 <td>{{ page_obj.start_index|add:forloop.counter0 }}</td>
+                                
+                                {% block table-data %}
                                 <td>{{ object.name }}</td>
+                                {% endblock %}
 
                                 {% if object.is_active %}
                                     <td><span class="badge text-bg-success">Active</span></td>
@@ -142,30 +149,33 @@
                                 {% endif %}
                                
                                 <td>
-                                    <a href="{% url request.resolver_match.app_name|add:':update' object.pk %}"
-                                        class="btn btn-outline-secondary btn-sm"
-                                        title="Update"
-                                    >
-                                        <i class="bi bi-pencil"></i>
-                                    </a>
-
-                                    <button 
-                                        type="button" 
-                                        class="btn btn-danger btn-sm delete-btn"
-                                        title="Delete" 
-                                        data-bs-toggle="modal" 
-                                        data-bs-target="#deleteModal"
-                                        data-delete-url="{% url request.resolver_match.app_name|add:':delete' object.pk %}"
-                                        data-object-name="{{ object.name }}"
-                                    >
-                                        <i class="bi bi-trash"></i>
-                                    </button>
+                                    <div class="d-flex gap-1">
+                                        <a href="{% url request.resolver_match.app_name|add:':update' object.pk %}"
+                                            class="btn btn-outline-secondary btn-sm"
+                                            title="Update"
+                                        >
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+    
+                                        <button 
+                                            type="button" 
+                                            class="btn btn-danger btn-sm delete-btn"
+                                            title="Delete" 
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#deleteModal"
+                                            data-delete-url="{% url request.resolver_match.app_name|add:':delete' object.pk %}"
+                                            data-object-name="{{ object.name }}"
+                                        >
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                             {% empty %}
                             <tr>
-                                <td colspan="12" class="text-center text-muted p-2">
-                                    No {{ name_plural|lower|default:"items" }} found
+                                <td colspan="12" class="text-center text-muted p-2 p-5">
+                                    <i class="bi bi-{{ icon|default:'question-lg' }} fs-2"></i>
+                                    <p>No {{ name_plural|lower|default:"items" }} found</p>
                                 </td>
                             </tr>
                             {% endfor %}
@@ -198,7 +208,7 @@
             <div class="card border-0 shadow-sm">
                 <div id="detail-placeholder" class="text-center text-muted p-2 py-5">
                     <i class="bi bi-{{ icon|default:'question-lg' }} fs-2"></i>
-                    <p class="mt-3 mb-0">Select {{ name|lower|default:"item" }} to view its details</p>
+                    <p>Select {{ name|lower|default:"item" }} to view its details</p>
                 </div>
                 
                 <div id="detail-content" class="d-none">
