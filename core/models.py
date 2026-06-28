@@ -225,6 +225,37 @@ class PoliceStation(models.Model):
 
 
 # ---------------------------------------------------------------------------
+# 8. HEARING PURPOSE
+# ---------------------------------------------------------------------------
+
+
+class HearingPurpose(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='hearing_purposes',
+    )
+    name = models.CharField(max_length=200)
+
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['name']
+        verbose_name = 'Hearing Purpose'
+        verbose_name_plural = 'Hearing Purposes'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_hearing_purpose_name'
+            )
+        ]
+
+    def __str__(self):
+        return self.name
+
+
+# ---------------------------------------------------------------------------
 # 7. CASE
 # ---------------------------------------------------------------------------
 
@@ -250,10 +281,10 @@ class Case(models.Model):
 
     # ---- core ----
     clients = models.ManyToManyField(Client, through='CaseClient', related_name='cases')
-    court = models.ForeignKey(Court, on_delete=models.CASCADE, related_name='cases')
     advocates = models.ManyToManyField(
         Advocate, through='CaseAdvocate', related_name='cases'
     )
+    court = models.ForeignKey(Court, on_delete=models.CASCADE, related_name='cases')
     cnr_number = models.CharField(
         max_length=20, blank=True, null=True, verbose_name='CNR number'
     )
@@ -287,6 +318,13 @@ class Case(models.Model):
     opposing_counsel_phone = models.CharField(max_length=15, blank=True)
 
     next_hearing_date = models.DateField(null=True, blank=True)
+
+    next_hearing_purpose = models.ForeignKey(
+        HearingPurpose,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+    )
 
     # ---- billing configuration (flat) ----
     billing_type = models.CharField(
@@ -466,37 +504,6 @@ class CaseAdvocate(models.Model):
 
     def __str__(self):
         return f'{self.case.case_number} — {self.advocate.name}'
-
-
-# ---------------------------------------------------------------------------
-# 8. HEARING PURPOSE
-# ---------------------------------------------------------------------------
-
-
-class HearingPurpose(models.Model):
-    user = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE,
-        related_name='hearing_purposes',
-    )
-    name = models.CharField(max_length=200)
-
-    is_active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    class Meta:
-        ordering = ['name']
-        verbose_name = 'Hearing Purpose'
-        verbose_name_plural = 'Hearing Purposes'
-        constraints = [
-            models.UniqueConstraint(
-                fields=['user', 'name'], name='unique_hearing_purpose_name'
-            )
-        ]
-
-    def __str__(self):
-        return self.name
 
 
 # ---------------------------------------------------------------------------
