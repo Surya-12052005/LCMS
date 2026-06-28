@@ -128,32 +128,11 @@
                   {% endif %}
                 </td> -->
 
-                <td>
-                  {% if case.upcoming_hearing_date %}
-                    {{ case.upcoming_hearing_date|date:"d-m-Y" }}
-                  {% else %}
-                    <span class="text-muted">-</span>
-                  {% endif %}
-                </td>
+                <td>{{ case.last_hearing_date }}</td>
 
-                <td>
-                  {% if case.upcoming_hearing %}
-                    {{ case.upcoming_hearing|date:"d-m-Y" }} <br>
-                    <small class="text-muted">
-                      <!-- Note: upcoming_hearing is just a date, so time will not be available unless annotated -->
-                    </small>
-                  {% else %}
-                    <span class="text-muted">No hearing scheduled</span>
-                  {% endif %}
-                </td>
+                <td>{{ case.next_hearing_date }}</td>
 
-                <td>
-                  {% if case.upcoming_next_purpose %}
-                    {{ case.upcoming_next_purpose }}
-                  {% else %}
-                    <span class="text-muted">-</span>
-                  {% endif %}
-                </td>
+                <td>{{ case.next_hearing_purpose }}</td>
 
                 <td>{{ case.notes }}</td>
 
