@@ -1,11 +1,11 @@
 from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import F, Q
+from django.db.models import F, OuterRef, Q, Subquery
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import CaseForm
-from core.models import Case
+from core.models import Case, Hearing
 from core.utils import get_current_date
 
 
@@ -62,10 +62,17 @@ class CaseListView(LoginRequiredMixin, ListView):
         return context
 
     def get_queryset(self):
+        latest_hearing = Hearing.objects.filter(case=OuterRef('pk')).order_by(
+            '-hearing_date'
+        )
+
         queryset = (
             self.request.user.cases.all()
             .select_related('court', 'case_type', 'client_side', 'police_station')
             .prefetch_related('clients', 'advocates')
+            .annotate(
+                last_hearing_date=Subquery(latest_hearing.values('hearing_date')[:1])
+            )
             .order_by(F('next_hearing_date').asc(nulls_last=True), '-created_at')
         )
 
