@@ -1,7 +1,8 @@
+from crispy_forms.helper import FormHelper
+from crispy_forms.layout import Column, Div, Field, Layout, Row
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
-from django.utils import timezone
 
 from core.models import (
     Advocate,
@@ -100,159 +101,146 @@ class LogInForm(AuthenticationForm):
 
 
 class CaseForm(forms.ModelForm):
-    clients = forms.ModelMultipleChoiceField(
-        queryset=Client.objects.none(), required=True
-    )
-    primary_client = forms.ModelChoiceField(
-        queryset=Client.objects.none(),
-        required=False,
-        help_text=(
-            'Select the primary client (optional). '
-            'If not selected, the first client will be made primary.'
-        ),
-    )
-    advocates = forms.ModelMultipleChoiceField(
-        queryset=Advocate.objects.none(), required=False
-    )
-    primary_advocate = forms.ModelChoiceField(
-        queryset=Advocate.objects.none(),
-        required=False,
-        help_text=(
-            'Select the primary advocate (optional). '
-            'If not selected, the first advocate will be made primary.'
-        ),
-    )
+    # clients = forms.ModelMultipleChoiceField(
+    #     queryset=Client.objects.none(),
+    #     widget=forms.CheckboxSelectMultiple,
+    #     required=True,
+    # )
+
+    # primary_client = forms.ModelChoiceField(
+    #     queryset=Client.objects.none(),
+    #     required=True,
+    # )
+
+    # advocates = forms.ModelMultipleChoiceField(
+    #     queryset=Advocate.objects.none(),
+    #     widget=forms.CheckboxSelectMultiple,
+    #     required=True,
+    # )
+
+    # primary_advocate = forms.ModelChoiceField(
+    #     queryset=Advocate.objects.none(),
+    #     required=True,
+    # )
 
     class Meta:
         model = Case
         exclude = ['user']
 
         widgets = {
+            # 'clients': forms.CheckboxSelectMultiple(),
+            # 'advocates': forms.CheckboxSelectMultiple(),
             'filing_date': forms.DateInput(attrs={'type': 'date'}),
             'next_hearing_date': forms.DateInput(attrs={'type': 'date'}),
         }
 
-    def __init__(self, *args, **kwargs):
-        user = kwargs.pop('user')
+    def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
 
-        # self.fields['client'].label = ''
-        # self.fields['client'].widget.attrs.update(
-        #     {
-        #         # "placeholder": "Username",
-        #         'class': 'form-control',
-        #     }
-        # )
+        # client_qs = Client.objects.filter(user=user).order_by('name')
+        # advocate_qs = Advocate.objects.filter(user=user).order_by('name')
 
-        self.fields['court'].label = ''
-        self.fields['court'].widget.attrs.update(
-            {
-                # "placeholder": "       ",
-                'class': 'form-control',
-            }
-        )
+        # self.fields['clients'].queryset = client_qs
+        # self.fields['primary_client'].queryset = client_qs
 
-        # self.fields['advocate'].label = ''
-        # self.fields['advocate'].widget.attrs.update(
-        #     {
-        #         # "placeholder": "       ",
-        #         'class': 'form-control',
-        #     }
-        # )
+        # self.fields['advocates'].queryset = advocate_qs
+        # self.fields['primary_advocate'].queryset = advocate_qs
 
-        self.fields['case_type'].label = ''
-        self.fields['case_type'].widget.attrs.update(
-            {
-                # "placeholder": "       ",
-                'class': 'form-control',
-            }
-        )
+        self.fields['client'].queryset = Client.objects.filter(user=user)
+        self.fields['advocate'].queryset = Advocate.objects.filter(user=user)
 
-        self.fields['police_station'].label = ''
-        self.fields['police_station'].widget.attrs.update(
-            {
-                # "placeholder": "       ",
-                'class': 'form-control',
-            }
-        )
-
-        self.fields['client_side'].label = ''
-        self.fields['client_side'].widget.attrs.update(
-            {
-                # "placeholder": "       ",
-                'class': 'form-control',
-            }
-        )
-
-        self.fields['clients'].queryset = Client.objects.filter(user=user)
-        self.fields['clients'].widget.attrs.update({'class': 'form-select', 'size': 10})
-        self.fields['primary_client'].queryset = Client.objects.filter(user=user)
-        self.fields['advocates'].queryset = Advocate.objects.filter(user=user)
-        self.fields['advocates'].widget.attrs.update(
-            {'class': 'form-select', 'size': 10}
-        )
-        self.fields['primary_advocate'].queryset = Advocate.objects.filter(user=user)
         self.fields['court'].queryset = Court.objects.filter(user=user)
         self.fields['case_type'].queryset = CaseType.objects.filter(user=user)
         self.fields['client_side'].queryset = ClientSide.objects.filter(user=user)
         self.fields['police_station'].queryset = PoliceStation.objects.filter(user=user)
+        self.fields['next_hearing_purpose'].queryset = HearingPurpose.objects.filter(
+            user=user
+        )
 
-    def clean_filing_date(self):
-        filing_date = self.cleaned_data.get('filing_date')
+        # # Crispy styling
+        # self.helper = FormHelper()
+        # self.helper.form_method = 'post'
 
-        if filing_date and filing_date > timezone.now().date():
-            raise forms.ValidationError('Filing date cannot be in the future.')
+        # self.helper.layout = Layout(
+        #     # Your other case fields here
+        #     Row(
+        #         Column(
+        #             Div(
+        #                 Field('clients'),
+        #                 css_class='border rounded p-3 overflow-auto',
+        #                 css_style='max-height:250px;',
+        #             ),
+        #             Field('primary_client'),
+        #         ),
+        #         Column(
+        #             Div(
+        #                 Field('advocates'),
+        #                 css_class='border rounded p-3 overflow-auto',
+        #                 css_style='max-height:250px;',
+        #             ),
+        #             Field('primary_advocate'),
+        #         ),
+        #     ),
+        # )
 
-        return filing_date
+    # def clean(self):
+    #     cleaned_data = super().clean()
 
-        if self.instance.pk:
-            self.initial['clients'] = self.instance.clients.all()
-            prim_c = self.instance.case_clients.filter(is_primary=True).first()
-            if prim_c:
-                self.initial['primary_client'] = prim_c.client
+    #     clients = cleaned_data.get('clients')
+    #     primary_client = cleaned_data.get('primary_client')
 
-            self.initial['advocates'] = self.instance.advocates.all()
-            prim_a = self.instance.case_advocates.filter(is_primary=True).first()
-            if prim_a:
-                self.initial['primary_advocate'] = prim_a.advocate
+    #     advocates = cleaned_data.get('advocates')
+    #     primary_advocate = cleaned_data.get('primary_advocate')
 
-    def save(self, commit=True):
-        case = super().save(commit=False)
-        if commit:
-            case.save()
+    #     if primary_client and primary_client not in clients:
+    #         self.add_error(
+    #             'primary_client', 'Primary client must be selected in the client list.'
+    #         )
 
-            # Sync Clients
-            selected_clients = list(self.cleaned_data.get('clients', []))
-            primary_client = self.cleaned_data.get('primary_client')
+    #     if primary_advocate and primary_advocate not in advocates:
+    #         self.add_error(
+    #             'primary_advocate',
+    #             'Primary advocate must be selected in the advocate list.',
+    #         )
 
-            if primary_client and primary_client not in selected_clients:
-                selected_clients.append(primary_client)
-            if not primary_client and selected_clients:
-                primary_client = selected_clients[0]
+    #     return cleaned_data
 
-            case.case_clients.exclude(client__in=selected_clients).delete()
-            for c in selected_clients:
-                CaseClient.objects.update_or_create(
-                    case=case, client=c, defaults={'is_primary': (c == primary_client)}
-                )
+    # def _save_relationships(self, case):
+    #     CaseClient.objects.filter(case=case).delete()
+    #     CaseAdvocate.objects.filter(case=case).delete()
 
-            # Sync Advocates
-            selected_advocates = list(self.cleaned_data.get('advocates', []))
-            primary_advocate = self.cleaned_data.get('primary_advocate')
+    #     primary_client = self.cleaned_data['primary_client']
+    #     primary_advocate = self.cleaned_data['primary_advocate']
 
-            if primary_advocate and primary_advocate not in selected_advocates:
-                selected_advocates.append(primary_advocate)
-            if not primary_advocate and selected_advocates:
-                primary_advocate = selected_advocates[0]
+    #     CaseClient.objects.bulk_create(
+    #         [
+    #             CaseClient(
+    #                 case=case,
+    #                 client=client,
+    #                 is_primary=(client == primary_client),
+    #             )
+    #             for client in self.cleaned_data['clients']
+    #         ]
+    #     )
 
-            case.case_advocates.exclude(advocate__in=selected_advocates).delete()
-            for a in selected_advocates:
-                CaseAdvocate.objects.update_or_create(
-                    case=case,
-                    advocate=a,
-                    defaults={'is_primary': (a == primary_advocate)},
-                )
-        return case
+    #     CaseAdvocate.objects.bulk_create(
+    #         [
+    #             CaseAdvocate(
+    #                 case=case,
+    #                 advocate=advocate,
+    #                 is_primary=(advocate == primary_advocate),
+    #             )
+    #             for advocate in self.cleaned_data['advocates']
+    #         ]
+    #     )
+
+    # def save(self, commit=True):
+    #     case = super().save(commit=commit)
+
+    #     if commit:
+    #         self._save_relationships(case)
+
+    #     return case
 
 
 class AdvocateForm(forms.ModelForm):
@@ -306,12 +294,6 @@ class ExpenseForm(forms.ModelForm):
                 attrs={'class': 'form-check-input', 'id': 'id_is_reimbursable'}
             ),
         }
-
-    def __init__(self, *args, **kwargs):
-        user = kwargs.pop('user')
-        super().__init__(*args, **kwargs)
-        self.fields['case'].queryset = Case.objects.filter(user=user)
-        self.fields['expense_type'].queryset = ExpenseType.objects.filter(user=user)
 
     def __init__(self, *args, **kwargs):
         user = kwargs.pop('user')
