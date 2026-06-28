@@ -225,6 +225,37 @@ class PoliceStation(models.Model):
 
 
 # ---------------------------------------------------------------------------
+# 8. HEARING PURPOSE
+# ---------------------------------------------------------------------------
+
+
+class HearingPurpose(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='hearing_purposes',
+    )
+    name = models.CharField(max_length=200)
+
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['name']
+        verbose_name = 'Hearing Purpose'
+        verbose_name_plural = 'Hearing Purposes'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'name'], name='unique_hearing_purpose_name'
+            )
+        ]
+
+    def __str__(self):
+        return self.name
+
+
+# ---------------------------------------------------------------------------
 # 7. CASE
 # ---------------------------------------------------------------------------
 
@@ -249,11 +280,28 @@ class Case(models.Model):
     )
 
     # ---- core ----
-    clients = models.ManyToManyField(Client, through='CaseClient', related_name='cases')
-    court = models.ForeignKey(Court, on_delete=models.CASCADE, related_name='cases')
-    advocates = models.ManyToManyField(
-        Advocate, through='CaseAdvocate', related_name='cases'
+    # clients = models.ManyToManyField(Client, through='CaseClient', related_name='cases')
+    # advocates = models.ManyToManyField(
+    #     Advocate, through='CaseAdvocate', related_name='cases'
+    # )
+
+    client = models.ForeignKey(
+        Client,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="cases",
     )
+
+    advocate = models.ForeignKey(
+        Advocate,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="cases",
+    )
+    
+    court = models.ForeignKey(Court, on_delete=models.CASCADE, related_name='cases')
     cnr_number = models.CharField(
         max_length=20, blank=True, null=True, verbose_name='CNR number'
     )
@@ -268,6 +316,16 @@ class Case(models.Model):
     case_type = models.ForeignKey(CaseType, on_delete=models.CASCADE)
     client_side = models.ForeignKey(ClientSide, on_delete=models.CASCADE)
     filing_date = models.DateField(blank=True, null=True)
+    
+    next_hearing_date = models.DateField(null=True, blank=True)
+
+    next_hearing_purpose = models.ForeignKey(
+        HearingPurpose,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+    )
+
     status = models.CharField(max_length=15, choices=STATUS_CHOICES, default='active')
     under_section = models.CharField(
         max_length=500,
@@ -285,8 +343,6 @@ class Case(models.Model):
     opposing_party_name = models.CharField(max_length=200, blank=True)
     opposing_counsel_name = models.CharField(max_length=200, blank=True)
     opposing_counsel_phone = models.CharField(max_length=15, blank=True)
-
-    next_hearing_date = models.DateField(null=True, blank=True)
 
     # ---- billing configuration (flat) ----
     billing_type = models.CharField(
@@ -312,46 +368,48 @@ class Case(models.Model):
         verbose_name = 'Case'
         verbose_name_plural = 'Cases'
 
-        constraints = [
-            models.UniqueConstraint(
-                fields=['case_number', 'court'],
-                name='unique_case_per_court',
-            ),
-            models.UniqueConstraint(
-                fields=['user', 'cnr_number'],
-                name='unique_cnr_per_user',
-                condition=~models.Q(cnr_number=''),
-            ),
-            models.UniqueConstraint(
-                fields=['user', 'file_name'],
-                name='unique_file_name_per_user',
-                condition=~models.Q(file_name=''),
-            ),
-            models.UniqueConstraint(
-                fields=['user', 'fir_number'],
-                name='unique_fir_per_user',
-                condition=~models.Q(fir_number=''),
-            ),
-        ]
+        # constraints = [
+        #     models.UniqueConstraint(
+        #         fields=['case_number', 'court'],
+        #         name='unique_case_per_court',
+        #     ),
+        #     models.UniqueConstraint(
+        #         fields=['user', 'cnr_number'],
+        #         name='unique_cnr_per_user',
+        #         condition=~models.Q(cnr_number=''),
+        #     ),
+        #     models.UniqueConstraint(
+        #         fields=['user', 'file_name'],
+        #         name='unique_file_name_per_user',
+        #         condition=~models.Q(file_name=''),
+        #     ),
+        #     models.UniqueConstraint(
+        #         fields=['user', 'fir_number'],
+        #         name='unique_fir_per_user',
+        #         condition=~models.Q(fir_number=''),
+        #     ),
+        # ]
 
     def __str__(self):
-        clients = self.clients.all()
-        client_name = clients[0].name if clients else 'N/A'
+        # clients = self.clients.all()
+        # client_name = clients[0].name if clients else 'N/A'
 
-        advocates = self.advocates.all()
-        advocate_name = advocates[0].name if advocates else 'N/A'
+        # advocates = self.advocates.all()
+        # advocate_name = advocates[0].name if advocates else 'N/A'
 
-        opp_party = self.opposing_party_name or 'N/A'
+        # opp_party = self.opposing_party_name or 'N/A'
 
-        hr_date = self.next_hearing_date or 'No hearing scheduled'
+        # hr_date = self.next_hearing_date or 'No hearing scheduled'
 
-        return (
-            f'{self.case_number} - '
-            f'Client: {client_name} | '
-            f'Advocate: {advocate_name} | '
-            f'Opposing Party: {opp_party} | '
-            f'Next Hearing: {hr_date}'
-        )
+        # return (
+        #     f'{self.case_number} - '
+        #     f'Client: {client_name} | '
+        #     f'Advocate: {advocate_name} | '
+        #     f'Opposing Party: {opp_party} | '
+        #     f'Next Hearing: {hr_date}'
+        # )
+
+        return self.case_number
 
     # ---- helper properties ----
     @property
@@ -364,22 +422,22 @@ class Case(models.Model):
         """Sum of all expenses recorded for this case."""
         return self.expenses.aggregate(total=models.Sum('amount'))['total'] or 0
 
-    @property
-    def next_hearing(self):
-        if not self.next_hearing_date:
-            return None
+    # @property
+    # def next_hearing(self):
+    #     if not self.next_hearing_date:
+    #         return None
 
-        return self.hearings.filter(hearing_date=self.next_hearing_date).first()
+    #     return self.hearings.filter(hearing_date=self.next_hearing_date).first()
 
-    @property
-    def client_names(self):
-        """Returns a comma-separated string of all client names."""
-        return ', '.join(client.name for client in self.clients.all()) or '-'
+    # @property
+    # def client_names(self):
+    #     """Returns a comma-separated string of all client names."""
+    #     return ', '.join(client.name for client in self.clients.all()) or '-'
 
-    @property
-    def advocate_names(self):
-        """Returns a comma-separated string of all advocate names."""
-        return ', '.join(advocate.name for advocate in self.advocates.all()) or '-'
+    # @property
+    # def advocate_names(self):
+    #     """Returns a comma-separated string of all advocate names."""
+    #     return ', '.join(advocate.name for advocate in self.advocates.all()) or '-'
 
 
 # ---------------------------------------------------------------------------
@@ -466,37 +524,6 @@ class CaseAdvocate(models.Model):
 
     def __str__(self):
         return f'{self.case.case_number} — {self.advocate.name}'
-
-
-# ---------------------------------------------------------------------------
-# 8. HEARING PURPOSE
-# ---------------------------------------------------------------------------
-
-
-class HearingPurpose(models.Model):
-    user = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE,
-        related_name='hearing_purposes',
-    )
-    name = models.CharField(max_length=200)
-
-    is_active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    class Meta:
-        ordering = ['name']
-        verbose_name = 'Hearing Purpose'
-        verbose_name_plural = 'Hearing Purposes'
-        constraints = [
-            models.UniqueConstraint(
-                fields=['user', 'name'], name='unique_hearing_purpose_name'
-            )
-        ]
-
-    def __str__(self):
-        return self.name
 
 
 # ---------------------------------------------------------------------------

@@ -1,291 +1,122 @@
-{% extends 'core/dashboard.html' %}
+{% extends 'core/base_form.html' %}
+{% load crispy_forms_tags %}
 
-{% block title %}
-{% if object %}Update{% else %}Create{% endif %} Case
-{% endblock %}
+{% block form %}
 
-{% block style %}
-<style>
-    .card {
-        border-radius: 12px;
-        border: none;
-    }
+<div class="row">
 
-    .section-title {
-        font-weight: 600;
-        margin-bottom: 18px;
-        font-size: 15px;
-        color: #444;
-    }
-
-    .form-label {
-        font-weight: 500;
-        margin-bottom: 6px;
-    }
-
-    /* 🔥 MAKE ALL FIELDS SAME */
-    input,
-    select,
-    textarea {
-        width: 100% !important;
-        border-radius: 8px !important;
-        height: 44px;
-        border: 1px solid #ced4da;
-        padding: 8px 10px;
-    }
-
-    select:not([multiple]) {
-        height: 44px;
-    }
-
-    select[multiple] {
-        height: auto;
-    }
-
-    textarea {
-        height: auto;
-        min-height: 100px;
-    }
-
-    .row.g-3>div {
-        display: flex;
-        flex-direction: column;
-    }
-</style>
-{% endblock %}
-
-{% block main-content %}
-<div class="container py-4">
-
-    <!-- HEADER -->
-    <div class="mb-4">
-        <h4 class="mb-1">
-            {% if object %}Update{% else %}Create{% endif %} Case
-        </h4>
-        <small class="text-muted">Enter case details</small>
+    <div class="col-md-4">
+        {{ form.client|as_crispy_field }}
     </div>
 
-    <form method="POST">
-        {% csrf_token %}
-        <input type="hidden" name="next" value="{{ request.GET.next }}">
+    <div class="col-md-4">
+        {{ form.court|as_crispy_field }}
+    </div>
 
-        <div class="card shadow-sm p-4 bg-white">
+    <div class="col-md-4">
+        {{ form.advocate|as_crispy_field }}
+    </div>
 
-            <!-- BASIC -->
-            <div class="section-title">Basic Information</div>
+    <div class="col-md-4">
+        {{ form.cnr_number|as_crispy_field }}
+    </div>
 
-            <div class="row g-3">
+    <div class="col-md-4">
+        {{ form.case_number|as_crispy_field }}
+    </div>
 
-                <div class="col-md-4">
-                    <label class="form-label">Clients*</label>
-                    <div class="d-flex gap-2 align-items-start">
-                        {{ form.clients}}
-                        <a href="{% url 'client:create' %}?next={{ request.path }}" class="btn btn-sm btn-outline-secondary flex-shrink-0" title="Add new Client">+</a>
-                    </div>
-                </div>
+    <div class="col-md-4">
+        {{ form.file_name|as_crispy_field }}
+    </div>
 
-                <div class="col-md-4">
-                    <label class="form-label">Court*</label>
-                    <div class="d-flex gap-2 align-items-start">
-                        {{ form.court }}
-                        <a href="{% url 'court:create' %}?next={{ request.path }}" class="btn btn-sm btn-outline-secondary flex-shrink-0" title="Add new Court">+</a>
-                    </div>
-                </div>
+    <div class="col-md-4">
+        {{ form.filing_date|as_crispy_field }}
+    </div>
+    
+    <div class="col-md-4">
+        {{ form.next_hearing_date|as_crispy_field }}
+    </div>
 
-                <div class="col-md-4">
-                    <label class="form-label">Advocates*</label>
-                    <div class="d-flex gap-2 align-items-start">
-                        {{ form.advocates }}
-                        <a href="{% url 'advocate:create' %}?next={{ request.path }}" class="btn btn-sm btn-outline-secondary flex-shrink-0" title="Add new Advocate">+</a>
-                    </div>
-                </div>
+    <div class="col-md-4">
+        {{ form.next_hearing_purpose|as_crispy_field }}
+    </div>
 
-                <div class="col-md-4">
-                    <label class="form-label">CNR Number</label>
-                    {{ form.cnr_number }}
-                </div>
+    <div class="col-md-4">
+        {{ form.under_section|as_crispy_field }}
+    </div>
 
-                <div class="col-md-4">
-                    <label class="form-label">Case Number</label>
-                    {{ form.case_number }}
-                </div>
+    <div class="col-md-4">
+        {{ form.status|as_crispy_field }}
+    </div>
 
-                <div class="col-md-4">
-                    <label class="form-label">File Name</label>
-                    {{ form.file_name }}
-                </div>
+    <div class="col-md-4">
+        {{ form.case_type|as_crispy_field }}
+    </div>
 
-                <div class="col-md-4">
-                    <label class="form-label">Filing Date</label>
-                    {{ form.filing_date }}
-                </div>
+    <div class="col-md-4">
+        {{ form.client_side|as_crispy_field }}
+    </div>
 
-                
-                <div class="col-md-4">
-                    <label class="form-label">Next Hearing Date</label>
-                    {{ form.next_hearing_date }}
-                </div>
-
-
-                <div class="col-md-4">
-                    <label class="form-label">Under Section</label>
-                    {{ form.under_section }}
-                </div>
-
-                <div class="col-md-4">
-                    <label class="form-label">Status</label>
-                    {{ form.status }}
-                </div>
-
-                <div class="col-md-6">
-                    <label class="form-label">Case Type*</label>
-                    <div class="d-flex gap-2 align-items-start">
-                        {{ form.case_type }}
-                        <a href="{% url 'case_type:create' %}?next={{ request.path }}" class="btn btn-sm btn-outline-secondary flex-shrink-0" title="Add new Case Type">+</a>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <label class="form-label">Client Side*</label>
-                    <div class="d-flex gap-2 align-items-start">
-                        {{ form.client_side }}
-                        <a href="{% url 'client_side:create' %}?next={{ request.path }}" class="btn btn-sm btn-outline-secondary flex-shrink-0" title="Add new Client Side">+</a>
-                    </div>
-                </div>
-
-            </div>
-
-            <hr>
-
-            <!-- POLICE -->
-            <div class="section-title">Police & FIR</div>
-
-            <div class="row g-3">
-
-                <div class="col-md-6">
-                    <label class="form-label">Police Station*</label>
-                    <div class="d-flex gap-2 align-items-start">
-                        {{ form.police_station }}
-                        <a href="{% url 'police_station:create' %}?next={{ request.path }}" class="btn btn-sm btn-outline-secondary flex-shrink-0" title="Add new Police Station">+</a>
-                    </div>
-                </div>
-
-                <div class="col-md-6">
-                    <label class="form-label">FIR Number</label>
-                    {{ form.fir_number }}
-                </div>
-
-            </div>
-
-            <hr>
-
-            <!-- OPPOSING -->
-            <div class="section-title">Opposing Party</div>
-
-            <div class="row g-3">
-
-                <!-- Opposing Party Name -->
-                <div class="col-md-4">
-                    <label class="form-label">
-                        Opposing Party Name
-                    </label>
-                    {{ form.opposing_party_name }}
-                    {% for error in form.opposing_party_name.errors %}
-                    <div class="text-danger small mt-1">
-                        {{ error }}
-                    </div>
-                    {% endfor %}
-                </div>
-
-                <!-- Opposing Counsel Name -->
-                <div class="col-md-4">
-                    <label class="form-label">
-                        Counsel Name
-                    </label>
-                    {{ form.opposing_counsel_name }}
-                    {% for error in form.opposing_counsel_name.errors %}
-                    <div class="text-danger small mt-1">
-                        {{ error }}
-                    </div>
-                    {% endfor %}
-                </div>
-
-                <!-- Opposing Counsel Phone -->
-                <div class="col-md-4">
-                    <label class="form-label">
-                        Counsel Phone
-                    </label>
-                    {{ form.opposing_counsel_phone }}
-                    {% for error in form.opposing_counsel_phone.errors %}
-                    <div class="text-danger small mt-1">
-                        {{ error }}
-                    </div>
-                    {% endfor %}
-                </div>
-
-            </div>
-            <!-- BILLING -->
-            <div class="section-title">Billing</div>
-
-            <div class="mb-3">
-                <label class="me-3">
-                    <input type="radio" name="billing_type" value="fixed" checked onclick="toggleBilling()"> Fixed Fee
-                </label>
-                <label>
-                    <input type="radio" name="billing_type" value="hearing" onclick="toggleBilling()"> Per Hearing
-                </label>
-            </div>
-
-            <div class="row g-3">
-
-                <div class="col-md-6" id="fixedDiv">
-                    <label class="form-label">Fixed Amount</label>
-                    {{ form.fixed_amount }}
-                </div>
-
-                <div class="col-md-6" id="hearingDiv">
-                    <label class="form-label">Per Hearing Amount</label>
-                    {{ form.per_hearing_amount }}
-                </div>
-
-            </div>
-
-            <hr>
-
-            <!-- NOTES -->
-            <div class="mb-3">
-                <label class="form-label">Notes</label>
-                <textarea name="notes" placeholder="Notes..."></textarea>
-            </div>
-
-            <!-- ACTIONS -->
-            <div class="text-end">
-                <a href="{% url 'case:list' %}" class="btn btn-light border me-2">
-                    Cancel
-                </a>
-
-                <button type="submit" class="btn btn-primary px-4">
-                    {% if object %}Update{% else %}Create{% endif %} Case
-                </button>
-            </div>
-
-        </div>
-    </form>
 </div>
-{% endblock %}
 
-{% block script %}
-<script>
-    function toggleBilling() {
-        let type = document.querySelector('input[name="billing_type"]:checked').value;
+<hr>
 
-        document.getElementById("fixedDiv").style.display =
-            (type === "fixed") ? "block" : "none";
+<div class="row">
 
-        document.getElementById("hearingDiv").style.display =
-            (type === "hearing") ? "block" : "none";
-    }
+    <div class="col-md-6">
+        {{ form.police_station|as_crispy_field }}
+    </div>
 
-    toggleBilling();
-</script>
+    <div class="col-md-6">
+        {{ form.fir_number|as_crispy_field }}
+    </div>
+
+</div>
+
+<hr>
+
+<div class="row">
+
+    <div class="col-md-4">
+        {{ form.opposing_party_name|as_crispy_field }}
+    </div>
+
+    <div class="col-md-4">
+        {{ form.opposing_counsel_name|as_crispy_field }}
+    </div>
+
+    <div class="col-md-4">
+        {{ form.opposing_counsel_phone|as_crispy_field }}
+    </div>
+
+</div>
+
+<hr>
+
+<div class="row">
+    <div class="col-md-4">
+        {{ form.billing_type|as_crispy_field }}
+    </div>
+</div>
+
+<div class="row">
+
+    <div class="col-md-6">
+        {{ form.fixed_amount|as_crispy_field }}
+    </div>
+
+    <div class="col-md-6">
+        {{ form.per_hearing_amount|as_crispy_field }}
+    </div>
+
+</div>
+
+<hr>
+
+<div class="row">
+    <div class="col-md-12">
+        {{ form.notes|as_crispy_field }}
+    </div>
+</div>
+
 {% endblock %}

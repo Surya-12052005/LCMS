@@ -1,11 +1,11 @@
 from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import F, Q
+from django.db.models import F, OuterRef, Q, Subquery
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import CaseForm
-from core.models import Case
+from core.models import Case, Hearing
 from core.utils import get_current_date
 
 
@@ -62,12 +62,43 @@ class CaseListView(LoginRequiredMixin, ListView):
         return context
 
     def get_queryset(self):
-        queryset = (
-            self.request.user.cases.all()
-            .select_related('court', 'case_type', 'client_side', 'police_station')
-            .prefetch_related('clients', 'advocates')
-            .order_by(F('next_hearing_date').asc(nulls_last=True), '-created_at')
+        latest_hearing = (
+            Hearing.objects
+            .filter(case=OuterRef("pk"))
+            .order_by("-hearing_date")
         )
+
+        queryset = (
+            self.request.user.cases
+            .select_related(
+                "client",
+                "advocate",
+                "court",
+                "case_type",
+                "client_side",
+                "police_station",
+                "next_hearing_purpose",
+            )
+            .annotate(
+                last_hearing_date=Subquery(
+                    latest_hearing.values("hearing_date")[:1]
+                )
+            )
+        )
+
+        # search = self.request.GET.get("q")
+
+        # if search:
+        #     queryset = queryset.filter(
+        #         Q(case_number__icontains=search)
+        #         | Q(cnr_number__icontains=search)
+        #         | Q(file_name__icontains=search)
+        #         | Q(client__name__icontains=search)
+        #         | Q(advocate__name__icontains=search)
+        #         | Q(court__name__icontains=search)
+        #         | Q(case_type__name__icontains=search)
+        #         | Q(notes__icontains=search)
+        #     )
 
         hearing_date = self.request.GET.get('hearing_date')
         status = self.request.GET.get('status')
@@ -82,7 +113,10 @@ class CaseListView(LoginRequiredMixin, ListView):
         if status:
             queryset = queryset.filter(status=status)
 
-        return queryset
+        return queryset.order_by(
+            F("next_hearing_date").asc(nulls_last=True),
+            "-created_at",
+        )
 
 
 class CaseFormMixin:
@@ -101,6 +135,14 @@ class CaseCreateView(
 ):
     model = Case
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['name'] = self.model._meta.verbose_name
+        context['name_plural'] = self.model._meta.verbose_name_plural
+
+        return context
+
     def form_valid(self, form):
         form.instance.user = self.request.user
         return super().form_valid(form)
@@ -117,6 +159,14 @@ class CaseUpdateView(
 ):
     model = Case
     success_url = reverse_lazy('case:list')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['name'] = self.model._meta.verbose_name
+        context['name_plural'] = self.model._meta.verbose_name_plural
+
+        return context
 
     def get_queryset(self):
         return self.request.user.cases.all()
