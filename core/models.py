@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from django.db import models
+from django.db.models.functions import Lower
 
 # ---------------------------------------------------------------------------
 # 1. CLIENT
@@ -647,13 +648,19 @@ class ExpenseType(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def save(self, *args, **kwargs):
+        self.name = self.name.strip()
+        super().save(*args, **kwargs)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Expense Type'
         verbose_name_plural = 'Expense Types'
         constraints = [
             models.UniqueConstraint(
-                fields=['user', 'name'], name='unique_expense_type_name'
+                Lower('name'),
+                'user',
+                name='unique_expense_type_name',
             )
         ]
 

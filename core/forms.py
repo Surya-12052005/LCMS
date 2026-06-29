@@ -3,6 +3,7 @@ from crispy_forms.layout import Column, Div, Field, Layout, Row
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
 
 from core.models import (
     Advocate,
@@ -331,6 +332,45 @@ class PaymentForm(forms.ModelForm):
         self.fields['hearing'].queryset = Hearing.objects.filter(user=user)
 
 
+#---------------------------------
+# Form Mixin
+#---------------------------------
+
+
+class UserOwnedUniqueNameMixin:
+    """
+    Validates that `name` is unique per user, case-insensitively,
+    and normalizes whitespace.
+    """
+
+    unique_name_field = "name"
+    unique_user_field = "user"
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean_name(self):
+        name = self.cleaned_data[self.unique_name_field].strip()
+
+        queryset = self._meta.model.objects.filter(
+            **{
+                self.unique_user_field: self.user,
+                f"{self.unique_name_field}__iexact": name,
+            }
+        )
+
+        if self.instance.pk:
+            queryset = queryset.exclude(pk=self.instance.pk)
+
+        if queryset.exists():
+            raise forms.ValidationError(
+                f"{self._meta.model._meta.verbose_name} with this name already exists."
+            )
+
+        return name
+
+
 class HearingPurposeForm(forms.ModelForm):
     class Meta:
         model = HearingPurpose
@@ -349,7 +389,7 @@ class CaseTypeForm(forms.ModelForm):
         exclude = ['user']
 
 
-class ExpenseTypeForm(forms.ModelForm):
+class ExpenseTypeForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = ExpenseType
         exclude = ['user']

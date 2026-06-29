@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db import IntegrityError
 from django.db.models import Count, Q
 from django.urls import reverse_lazy
 from django.views.generic import (
@@ -77,6 +78,27 @@ class ModelContextMixin:
         return context
 
 
+class CurrentUserFormMixin:
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["user"] = self.request.user
+        return kwargs
+
+
+class HandleIntegrityErrorMixin:
+    integrity_error_field = "name"
+
+    def form_valid(self, form):
+        try:
+            return super().form_valid(form)
+        except IntegrityError:
+            form.add_error(
+                self.integrity_error_field,
+                f"{self.model._meta.verbose_name} with this name already exists.",
+            )
+            return self.form_invalid(form)
+
+
 class ListView(
     LoginRequiredMixin,
     UserOwnedMixin,
@@ -99,7 +121,9 @@ class ListView(
 
 class CreateView(
     LoginRequiredMixin,
+    CurrentUserFormMixin,
     AssignUserMixin,
+    HandleIntegrityErrorMixin,
     SuccessUrlMixin,
     ModelContextMixin,
     DjangoCreateView,
@@ -110,6 +134,8 @@ class CreateView(
 class UpdateView(
     LoginRequiredMixin,
     UserOwnedMixin,
+    CurrentUserFormMixin,
+    HandleIntegrityErrorMixin,
     SuccessUrlMixin,
     ModelContextMixin,
     DjangoUpdateView,
