@@ -312,7 +312,7 @@ class Case(models.Model):
         max_length=20, blank=True, null=True, verbose_name='CNR number'
     )
     case_number = models.CharField(
-        max_length=20,
+        max_length=30,
     )
     file_name = models.CharField(
         max_length=100,
