@@ -62,28 +62,20 @@ class CaseListView(LoginRequiredMixin, ListView):
         return context
 
     def get_queryset(self):
-        latest_hearing = (
-            Hearing.objects
-            .filter(case=OuterRef("pk"))
-            .order_by("-hearing_date")
+        latest_hearing = Hearing.objects.filter(case=OuterRef('pk')).order_by(
+            '-hearing_date'
         )
 
-        queryset = (
-            self.request.user.cases
-            .select_related(
-                "client",
-                "advocate",
-                "court",
-                "case_type",
-                "client_side",
-                "police_station",
-                "next_hearing_purpose",
-            )
-            .annotate(
-                last_hearing_date=Subquery(
-                    latest_hearing.values("hearing_date")[:1]
-                )
-            )
+        queryset = self.request.user.cases.select_related(
+            'client',
+            'advocate',
+            'court',
+            'case_type',
+            'client_side',
+            'police_station',
+            'next_hearing_purpose',
+        ).annotate(
+            last_hearing_date=Subquery(latest_hearing.values('hearing_date')[:1])
         )
 
         # search = self.request.GET.get("q")
@@ -114,8 +106,8 @@ class CaseListView(LoginRequiredMixin, ListView):
             queryset = queryset.filter(status=status)
 
         return queryset.order_by(
-            F("next_hearing_date").asc(nulls_last=True),
-            "-created_at",
+            F('next_hearing_date').asc(nulls_last=True),
+            '-created_at',
         )
 
 

@@ -81,12 +81,12 @@ class ModelContextMixin:
 class CurrentUserFormMixin:
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
-        kwargs["user"] = self.request.user
+        kwargs['user'] = self.request.user
         return kwargs
 
 
 class HandleIntegrityErrorMixin:
-    integrity_error_field = "name"
+    integrity_error_field = 'name'
 
     def form_valid(self, form):
         try:
@@ -94,7 +94,7 @@ class HandleIntegrityErrorMixin:
         except IntegrityError:
             form.add_error(
                 self.integrity_error_field,
-                f"{self.model._meta.verbose_name} with this name already exists.",
+                f'{self.model._meta.verbose_name} with this name already exists.',
             )
             return self.form_invalid(form)
 

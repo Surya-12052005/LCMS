@@ -297,7 +297,7 @@ class Case(models.Model):
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
-        related_name="cases",
+        related_name='cases',
     )
 
     advocate = models.ForeignKey(
@@ -305,9 +305,9 @@ class Case(models.Model):
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
-        related_name="cases",
+        related_name='cases',
     )
-    
+
     court = models.ForeignKey(Court, on_delete=models.CASCADE, related_name='cases')
     cnr_number = models.CharField(
         max_length=20, blank=True, null=True, verbose_name='CNR number'
@@ -323,7 +323,7 @@ class Case(models.Model):
     case_type = models.ForeignKey(CaseType, on_delete=models.CASCADE)
     client_side = models.ForeignKey(ClientSide, on_delete=models.CASCADE)
     filing_date = models.DateField(blank=True, null=True)
-    
+
     next_hearing_date = models.DateField(null=True, blank=True)
 
     next_hearing_purpose = models.ForeignKey(

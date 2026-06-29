@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('core', '0009_case_next_hearing_purpose'),
     ]
@@ -30,12 +29,24 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='case',
             name='advocate',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='cases', to='core.advocate'),
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name='cases',
+                to='core.advocate',
+            ),
         ),
         migrations.AddField(
             model_name='case',
             name='client',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='cases', to='core.client'),
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name='cases',
+                to='core.client',
+            ),
         ),
         migrations.RemoveField(
             model_name='case',

@@ -6,7 +6,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('core', '0012_alter_case_case_number'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
@@ -19,6 +18,10 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='expensetype',
-            constraint=models.UniqueConstraint(django.db.models.functions.text.Lower('name'), models.F('user'), name='unique_expense_type_name'),
+            constraint=models.UniqueConstraint(
+                django.db.models.functions.text.Lower('name'),
+                models.F('user'),
+                name='unique_expense_type_name',
+            ),
         ),
     ]

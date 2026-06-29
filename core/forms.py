@@ -1,15 +1,10 @@
-from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Column, Div, Field, Layout, Row
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
-from django.core.exceptions import ValidationError
 
 from core.models import (
     Advocate,
     Case,
-    CaseAdvocate,
-    CaseClient,
     CaseType,
     Client,
     ClientSide,
@@ -250,7 +245,6 @@ class AdvocateForm(forms.ModelForm):
         exclude = ['user']
 
 
-
 class ExpenseForm(forms.ModelForm):
     class Meta:
         model = Expense
@@ -332,9 +326,9 @@ class PaymentForm(forms.ModelForm):
         self.fields['hearing'].queryset = Hearing.objects.filter(user=user)
 
 
-#---------------------------------
+# ---------------------------------
 # Form Mixin
-#---------------------------------
+# ---------------------------------
 
 
 class UserOwnedUniqueNameMixin:
@@ -343,8 +337,8 @@ class UserOwnedUniqueNameMixin:
     and normalizes whitespace.
     """
 
-    unique_name_field = "name"
-    unique_user_field = "user"
+    unique_name_field = 'name'
+    unique_user_field = 'user'
 
     def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
@@ -356,7 +350,7 @@ class UserOwnedUniqueNameMixin:
         queryset = self._meta.model.objects.filter(
             **{
                 self.unique_user_field: self.user,
-                f"{self.unique_name_field}__iexact": name,
+                f'{self.unique_name_field}__iexact': name,
             }
         )
 
@@ -365,7 +359,7 @@ class UserOwnedUniqueNameMixin:
 
         if queryset.exists():
             raise forms.ValidationError(
-                f"{self._meta.model._meta.verbose_name} with this name already exists."
+                f'{self._meta.model._meta.verbose_name} with this name already exists.'
             )
 
         return name

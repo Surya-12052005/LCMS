@@ -20,4 +20,3 @@ class AdvocateUpdateView(UpdateView):
 
 class AdvocateDeleteView(DeleteView):
     model = Advocate
-
