@@ -365,19 +365,19 @@ class UserOwnedUniqueNameMixin:
         return name
 
 
-class HearingPurposeForm(forms.ModelForm):
+class HearingPurposeForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = HearingPurpose
         exclude = ['user']
 
 
-class CourtForm(forms.ModelForm):
+class CourtForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = Court
         exclude = ['user']
 
 
-class CaseTypeForm(forms.ModelForm):
+class CaseTypeForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = CaseType
         exclude = ['user']
@@ -389,13 +389,13 @@ class ExpenseTypeForm(UserOwnedUniqueNameMixin, forms.ModelForm):
         exclude = ['user']
 
 
-class PoliceStationForm(forms.ModelForm):
+class PoliceStationForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = PoliceStation
         exclude = ['user']
 
 
-class ClientSideForm(forms.ModelForm):
+class ClientSideForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = ClientSide
         exclude = ['user']

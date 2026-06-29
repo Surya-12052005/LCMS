@@ -74,12 +74,20 @@ class Court(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def save(self, *args, **kwargs):
+        self.name = self.name.strip()
+        super().save(*args, **kwargs)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Court'
         verbose_name_plural = 'Courts'
         constraints = [
-            models.UniqueConstraint(fields=['user', 'name'], name='unique_court_name')
+            models.UniqueConstraint(
+                Lower('name'),
+                'user',
+                name='unique_court_name',
+            )
         ]
 
     def __str__(self):
@@ -155,13 +163,19 @@ class CaseType(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def save(self, *args, **kwargs):
+        self.name = self.name.strip()
+        super().save(*args, **kwargs)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Case Type'
         verbose_name_plural = 'Case Types'
         constraints = [
             models.UniqueConstraint(
-                fields=['user', 'name'], name='unique_case_type_name'
+                Lower('name'),
+                'user',
+                name='unique_case_type_name',
             )
         ]
 
@@ -186,13 +200,19 @@ class ClientSide(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def save(self, *args, **kwargs):
+        self.name = self.name.strip()
+        super().save(*args, **kwargs)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Client Side'
         verbose_name_plural = 'Client Sides'
         constraints = [
             models.UniqueConstraint(
-                fields=['user', 'name'], name='unique_client_side_name'
+                Lower('name'),
+                'user',
+                name='unique_client_side_name',
             )
         ]
 
@@ -217,13 +237,19 @@ class PoliceStation(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def save(self, *args, **kwargs):
+        self.name = self.name.strip()
+        super().save(*args, **kwargs)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Police Station'
         verbose_name_plural = 'Police Stations'
         constraints = [
             models.UniqueConstraint(
-                fields=['user', 'name'], name='unique_police_station_name'
+                Lower('name'),
+                'user',
+                name='unique_police_station_name',
             )
         ]
 
@@ -248,13 +274,19 @@ class HearingPurpose(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def save(self, *args, **kwargs):
+        self.name = self.name.strip()
+        super().save(*args, **kwargs)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Hearing Purpose'
         verbose_name_plural = 'Hearing Purposes'
         constraints = [
             models.UniqueConstraint(
-                fields=['user', 'name'], name='unique_hearing_purpose_name'
+                Lower('name'),
+                'user',
+                name='unique_hearing_purpose_name',
             )
         ]
 
