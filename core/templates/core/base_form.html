@@ -69,9 +69,15 @@
                     <h6 class="fw-bold mb-2">Quick Tips</h6>
 
                     <ul class="small text-muted mb-0">
+                        {% if form.name %}
                         <li class="mb-2">Use clear and concise names</li>
                         <li class="mb-2">Duplicates are not allowed</li>
+                        {% endif %}
+
+                        {% if form.is_active %}
                         <li class="mb-2">You can inactive anytime</li>
+                        {% endif %}
+
                         <li>Fields marked * are required</li>
                     </ul>
                 </div>
