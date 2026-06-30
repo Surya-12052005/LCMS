@@ -1,12 +1,19 @@
 from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.db.models import F, OuterRef, Q, Subquery
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from core.forms import CaseForm
-from core.models import Case, Hearing
+from core.models import Case, Hearing, Payment
 from core.utils import get_current_date
+
+from django.db.models import (
+    Sum, Count, F, Q, Value, DecimalField, IntegerField,
+    OuterRef, Subquery, Case as DbCase, When,
+    ExpressionWrapper
+)
+from django.db.models.functions import Coalesce
+from decimal import Decimal
 
 
 class CaseListView(LoginRequiredMixin, ListView):
@@ -69,6 +76,22 @@ class CaseListView(LoginRequiredMixin, ListView):
             '-hearing_date'
         )
 
+        payment_subquery = (
+            Payment.objects
+            .filter(case=OuterRef("pk"))
+            .values("case")
+            .annotate(total=Sum("amount"))
+            .values("total")
+        )
+
+        hearing_count_subquery = (
+            Hearing.objects
+            .filter(case=OuterRef("pk"))
+            .values("case")
+            .annotate(total=Count("id"))
+            .values("total")
+        )
+
         queryset = self.request.user.cases.select_related(
             'client',
             'advocate',
@@ -78,7 +101,55 @@ class CaseListView(LoginRequiredMixin, ListView):
             'police_station',
             'next_hearing_purpose',
         ).annotate(
-            last_hearing_date=Subquery(latest_hearing.values('hearing_date')[:1])
+            last_hearing_date=Subquery(latest_hearing.values("hearing_date")[:1]),
+
+            total_paid=Coalesce(
+                Subquery(payment_subquery, output_field=DecimalField()),
+                Value(
+                    Decimal("0.00"),
+                    output_field=DecimalField(max_digits=12, decimal_places=2),
+                ),
+            ),
+
+            hearing_count=Coalesce(
+                Subquery(hearing_count_subquery, output_field=IntegerField()),
+                Value(0),
+            ),
+        ).annotate(
+            total_bill=DbCase(
+                When(
+                    billing_type="free",
+                    then=Value(
+                        Decimal("0.00"),
+                        output_field=DecimalField(max_digits=12, decimal_places=2),
+                    ),
+                ),
+                When(
+                    billing_type="fixed",
+                    then=F("fixed_amount"),
+                ),
+                When(
+                    billing_type="hearing",
+                    then=ExpressionWrapper(
+                        F("per_hearing_amount") * F("hearing_count"),
+                        output_field=DecimalField(max_digits=12, decimal_places=2),
+                    ),
+                ),
+                When(
+                    billing_type="mixed",
+                    then=ExpressionWrapper(
+                        F("fixed_amount") + F("per_hearing_amount") * F("hearing_count"),
+                        output_field=DecimalField(max_digits=12, decimal_places=2),
+                    ),
+                ),
+                default=Value(0),
+                output_field=DecimalField(max_digits=12, decimal_places=2),
+            )
+        ).annotate(
+            amount_due=ExpressionWrapper(
+                F("total_bill") - F("total_paid"),
+                output_field=DecimalField(max_digits=12, decimal_places=2),
+            )
         )
 
         # search = self.request.GET.get("q")
