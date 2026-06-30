@@ -310,6 +310,7 @@ class Case(models.Model):
         ('fixed', 'Fixed Fee'),
         ('per_hearing', 'Per Hearing'),
         ('mixed', 'Mixed'),
+        ('free', 'Free'),
     ]
 
     user = models.ForeignKey(
