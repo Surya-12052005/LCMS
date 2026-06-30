@@ -22,9 +22,12 @@ def index(request):
             total=Count('id', distinct=True),
             active=Count('id', filter=Q(status='active'), distinct=True),
             decided=Count('id', filter=Q(status='decided'), distinct=True),
-            awaited=Count(
+            awaited = Count(
                 'id',
-                filter=Q(status='active', next_hearing_date__isnull=True),
+                filter=Q(status='active') & (
+                    Q(next_hearing_date__isnull=True) |
+                    Q(next_hearing_date__lt=today)
+                ),
                 distinct=True,
             ),
             today=Count('id', filter=Q(next_hearing_date=today), distinct=True),
