@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('core', '0015_remove_hearing_attendance_hearing_updated_at'),
     ]
@@ -13,6 +12,15 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='case',
             name='billing_type',
-            field=models.CharField(choices=[('fixed', 'Fixed Fee'), ('per_hearing', 'Per Hearing'), ('mixed', 'Mixed'), ('free', 'Free')], default='fixed', max_length=20),
+            field=models.CharField(
+                choices=[
+                    ('fixed', 'Fixed Fee'),
+                    ('per_hearing', 'Per Hearing'),
+                    ('mixed', 'Mixed'),
+                    ('free', 'Free'),
+                ],
+                default='fixed',
+                max_length=20,
+            ),
         ),
     ]

@@ -6,7 +6,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('core', '0013_remove_expensetype_unique_expense_type_name_and_more'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
@@ -35,22 +34,42 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='casetype',
-            constraint=models.UniqueConstraint(django.db.models.functions.text.Lower('name'), models.F('user'), name='unique_case_type_name'),
+            constraint=models.UniqueConstraint(
+                django.db.models.functions.text.Lower('name'),
+                models.F('user'),
+                name='unique_case_type_name',
+            ),
         ),
         migrations.AddConstraint(
             model_name='clientside',
-            constraint=models.UniqueConstraint(django.db.models.functions.text.Lower('name'), models.F('user'), name='unique_client_side_name'),
+            constraint=models.UniqueConstraint(
+                django.db.models.functions.text.Lower('name'),
+                models.F('user'),
+                name='unique_client_side_name',
+            ),
         ),
         migrations.AddConstraint(
             model_name='court',
-            constraint=models.UniqueConstraint(django.db.models.functions.text.Lower('name'), models.F('user'), name='unique_court_name'),
+            constraint=models.UniqueConstraint(
+                django.db.models.functions.text.Lower('name'),
+                models.F('user'),
+                name='unique_court_name',
+            ),
         ),
         migrations.AddConstraint(
             model_name='hearingpurpose',
-            constraint=models.UniqueConstraint(django.db.models.functions.text.Lower('name'), models.F('user'), name='unique_hearing_purpose_name'),
+            constraint=models.UniqueConstraint(
+                django.db.models.functions.text.Lower('name'),
+                models.F('user'),
+                name='unique_hearing_purpose_name',
+            ),
         ),
         migrations.AddConstraint(
             model_name='policestation',
-            constraint=models.UniqueConstraint(django.db.models.functions.text.Lower('name'), models.F('user'), name='unique_police_station_name'),
+            constraint=models.UniqueConstraint(
+                django.db.models.functions.text.Lower('name'),
+                models.F('user'),
+                name='unique_police_station_name',
+            ),
         ),
     ]

@@ -110,13 +110,13 @@ class ListView(
     def get_stats(self):
         qs = self.get_queryset()
         return qs.aggregate(
-            active=Count("id", filter=Q(is_active=True)),
-            inactive=Count("id", filter=Q(is_active=False)),
+            active=Count('id', filter=Q(is_active=True)),
+            inactive=Count('id', filter=Q(is_active=False)),
         )
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["stats"] = self.get_stats()
+        context['stats'] = self.get_stats()
         return context
 
 
