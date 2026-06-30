@@ -96,6 +96,7 @@
                 <th>Prev. Date</th>
                 <th>Next Date</th>
                 <th>Fixed For</th>
+                <th>Amount Due</th>
                 <th>Notes</th>
                 <th>Action</th>
               </tr>
@@ -133,6 +134,8 @@
                 <td>{{ case.next_hearing_date|default:"-" }}</td>
 
                 <td>{{ case.next_hearing_purpose|default:"-" }}</td>
+                
+                <td>{{ case.amount_due }}</td>
 
                 <td>{{ case.notes|default:"-" }}</td>
 

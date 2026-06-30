@@ -101,11 +101,11 @@
 
 <div class="row">
 
-    <div class="col-md-6">
+    <div class="col-md-6" id="fixed_amount_wrapper">
         {{ form.fixed_amount|as_crispy_field }}
     </div>
 
-    <div class="col-md-6">
+    <div class="col-md-6" id="per_hearing_amount_wrapper">
         {{ form.per_hearing_amount|as_crispy_field }}
     </div>
 
@@ -119,4 +119,43 @@
     </div>
 </div>
 
+{% endblock %}
+
+{% block script %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+const billingType = document.getElementById("id_billing_type");
+
+const fixed = document.getElementById("fixed_amount_wrapper");
+const hearing = document.getElementById("per_hearing_amount_wrapper");
+
+function updateFields() {
+    const value = billingType.value;
+
+    fixed.style.display = "none";
+    hearing.style.display = "none";
+
+    switch (value) {
+        case "fixed":
+            fixed.style.display = "block";
+            break;
+
+        case "per_hearing":
+            hearing.style.display = "block";
+            break;
+
+        case "mixed":
+            fixed.style.display = "block";
+            hearing.style.display = "block";
+            break;
+
+        case "free":
+            break;
+    }
+}
+
+billingType.addEventListener("change", updateFields);
+updateFields();
+});
+</script>
 {% endblock %}

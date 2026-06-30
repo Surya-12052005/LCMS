@@ -11,13 +11,9 @@ class HearingListView(ListView):
         return {}
 
     def get_queryset(self):
-        return (
-            Hearing.objects
-            .filter(user=self.request.user)
-            .select_related(
-                "case",
-                "purpose",
-            )
+        return Hearing.objects.filter(user=self.request.user).select_related(
+            'case',
+            'purpose',
         )
 
 
