@@ -1,5 +1,3 @@
-from crispy_forms.helper import FormHelper
-from crispy_forms.layout import Column, Div, Field, Layout, Row
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
 from django.contrib.auth.models import User
@@ -7,8 +5,6 @@ from django.contrib.auth.models import User
 from core.models import (
     Advocate,
     Case,
-    CaseAdvocate,
-    CaseClient,
     CaseType,
     Client,
     ClientSide,
@@ -243,13 +239,6 @@ class CaseForm(forms.ModelForm):
     #     return case
 
 
-class AdvocateForm(forms.ModelForm):
-    class Meta:
-        model = Advocate
-        exclude = ['user']
-
-
-
 class ExpenseForm(forms.ModelForm):
     class Meta:
         model = Expense
@@ -314,6 +303,20 @@ class ClientForm(forms.ModelForm):
         model = Client
         exclude = ['user']
 
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+
+class AdvocateForm(forms.ModelForm):
+    class Meta:
+        model = Advocate
+        exclude = ['user']
+    
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
 
 class PaymentForm(forms.ModelForm):
     class Meta:
@@ -331,37 +334,76 @@ class PaymentForm(forms.ModelForm):
         self.fields['hearing'].queryset = Hearing.objects.filter(user=user)
 
 
-class HearingPurposeForm(forms.ModelForm):
+# ---------------------------------
+# Form Mixin
+# ---------------------------------
+
+
+class UserOwnedUniqueNameMixin:
+    """
+    Validates that `name` is unique per user, case-insensitively,
+    and normalizes whitespace.
+    """
+
+    unique_name_field = 'name'
+    unique_user_field = 'user'
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean_name(self):
+        name = self.cleaned_data[self.unique_name_field].strip()
+
+        queryset = self._meta.model.objects.filter(
+            **{
+                self.unique_user_field: self.user,
+                f'{self.unique_name_field}__iexact': name,
+            }
+        )
+
+        if self.instance.pk:
+            queryset = queryset.exclude(pk=self.instance.pk)
+
+        if queryset.exists():
+            raise forms.ValidationError(
+                f'{self._meta.model._meta.verbose_name} with this name already exists.'
+            )
+
+        return name
+
+
+class HearingPurposeForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = HearingPurpose
         exclude = ['user']
 
 
-class CourtForm(forms.ModelForm):
+class CourtForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = Court
         exclude = ['user']
 
 
-class CaseTypeForm(forms.ModelForm):
+class CaseTypeForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = CaseType
         exclude = ['user']
 
 
-class ExpenseTypeForm(forms.ModelForm):
+class ExpenseTypeForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = ExpenseType
         exclude = ['user']
 
 
-class PoliceStationForm(forms.ModelForm):
+class PoliceStationForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = PoliceStation
         exclude = ['user']
 
 
-class ClientSideForm(forms.ModelForm):
+class ClientSideForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = ClientSide
         exclude = ['user']

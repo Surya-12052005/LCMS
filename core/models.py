@@ -1,5 +1,6 @@
 from django.contrib.auth.models import User
 from django.db import models
+from django.db.models.functions import Lower
 
 # ---------------------------------------------------------------------------
 # 1. CLIENT
@@ -73,12 +74,20 @@ class Court(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def save(self, *args, **kwargs):
+        self.name = self.name.strip()
+        super().save(*args, **kwargs)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Court'
         verbose_name_plural = 'Courts'
         constraints = [
-            models.UniqueConstraint(fields=['user', 'name'], name='unique_court_name')
+            models.UniqueConstraint(
+                Lower('name'),
+                'user',
+                name='unique_court_name',
+            )
         ]
 
     def __str__(self):
@@ -154,13 +163,19 @@ class CaseType(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def save(self, *args, **kwargs):
+        self.name = self.name.strip()
+        super().save(*args, **kwargs)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Case Type'
         verbose_name_plural = 'Case Types'
         constraints = [
             models.UniqueConstraint(
-                fields=['user', 'name'], name='unique_case_type_name'
+                Lower('name'),
+                'user',
+                name='unique_case_type_name',
             )
         ]
 
@@ -185,13 +200,19 @@ class ClientSide(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def save(self, *args, **kwargs):
+        self.name = self.name.strip()
+        super().save(*args, **kwargs)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Client Side'
         verbose_name_plural = 'Client Sides'
         constraints = [
             models.UniqueConstraint(
-                fields=['user', 'name'], name='unique_client_side_name'
+                Lower('name'),
+                'user',
+                name='unique_client_side_name',
             )
         ]
 
@@ -216,13 +237,19 @@ class PoliceStation(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def save(self, *args, **kwargs):
+        self.name = self.name.strip()
+        super().save(*args, **kwargs)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Police Station'
         verbose_name_plural = 'Police Stations'
         constraints = [
             models.UniqueConstraint(
-                fields=['user', 'name'], name='unique_police_station_name'
+                Lower('name'),
+                'user',
+                name='unique_police_station_name',
             )
         ]
 
@@ -247,13 +274,19 @@ class HearingPurpose(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def save(self, *args, **kwargs):
+        self.name = self.name.strip()
+        super().save(*args, **kwargs)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Hearing Purpose'
         verbose_name_plural = 'Hearing Purposes'
         constraints = [
             models.UniqueConstraint(
-                fields=['user', 'name'], name='unique_hearing_purpose_name'
+                Lower('name'),
+                'user',
+                name='unique_hearing_purpose_name',
             )
         ]
 
@@ -296,7 +329,7 @@ class Case(models.Model):
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
-        related_name="cases",
+        related_name='cases',
     )
 
     advocate = models.ForeignKey(
@@ -304,9 +337,9 @@ class Case(models.Model):
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
-        related_name="cases",
+        related_name='cases',
     )
-    
+
     court = models.ForeignKey(Court, on_delete=models.CASCADE, related_name='cases')
     cnr_number = models.CharField(
         max_length=20, blank=True, null=True, verbose_name='CNR number'
@@ -322,7 +355,7 @@ class Case(models.Model):
     case_type = models.ForeignKey(CaseType, on_delete=models.CASCADE)
     client_side = models.ForeignKey(ClientSide, on_delete=models.CASCADE)
     filing_date = models.DateField(blank=True, null=True)
-    
+
     next_hearing_date = models.DateField(null=True, blank=True)
 
     next_hearing_purpose = models.ForeignKey(
@@ -368,6 +401,27 @@ class Case(models.Model):
     )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    def save(self, *args, **kwargs):
+        create_hearing = False
+
+        if self.pk:
+            old = Case.objects.get(pk=self.pk)
+
+            create_hearing = (
+                old.next_hearing_date != self.next_hearing_date
+                or old.next_hearing_purpose != self.next_hearing_purpose
+            )
+
+        super().save(*args, **kwargs)
+
+        if create_hearing:
+            Hearing.objects.create(
+                case=self,
+                user=self.user,
+                hearing_date=old.next_hearing_date,
+                purpose=old.next_hearing_purpose,
+            )
 
     class Meta:
         ordering = ['-created_at']
@@ -415,7 +469,7 @@ class Case(models.Model):
         #     f'Next Hearing: {hr_date}'
         # )
 
-        return self.case_number
+        return f'{self.case_number} | {self.file_name}'
 
     # ---- helper properties ----
     @property
@@ -538,12 +592,12 @@ class CaseAdvocate(models.Model):
 
 
 class Hearing(models.Model):
-    ATTENDANCE_CHOICES = [
-        ('present', 'Present'),
-        ('absent', 'Absent'),
-        ('adj_court', 'Adjourned by Court'),
-        ('adj_party', 'Adjourned on Request'),
-    ]
+    # ATTENDANCE_CHOICES = [
+    #     ('present', 'Present'),
+    #     ('absent', 'Absent'),
+    #     ('adj_court', 'Adjourned by Court'),
+    #     ('adj_party', 'Adjourned on Request'),
+    # ]
 
     user = models.ForeignKey(
         User,
@@ -563,15 +617,16 @@ class Hearing(models.Model):
         HearingPurpose, on_delete=models.CASCADE, related_name='hearings'
     )
 
-    attendance = models.CharField(
-        max_length=15, choices=ATTENDANCE_CHOICES, default='present'
-    )
+    # attendance = models.CharField(
+    #     max_length=15, choices=ATTENDANCE_CHOICES, default='present'
+    # )
 
     notes = models.TextField(
         blank=True, help_text='Proceedings, orders passed, submissions made, etc.'
     )
 
     created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         ordering = ['-hearing_date', '-created_at']
@@ -647,13 +702,19 @@ class ExpenseType(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def save(self, *args, **kwargs):
+        self.name = self.name.strip()
+        super().save(*args, **kwargs)
+
     class Meta:
         ordering = ['name']
         verbose_name = 'Expense Type'
         verbose_name_plural = 'Expense Types'
         constraints = [
             models.UniqueConstraint(
-                fields=['user', 'name'], name='unique_expense_type_name'
+                Lower('name'),
+                'user',
+                name='unique_expense_type_name',
             )
         ]
 
