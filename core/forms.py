@@ -239,12 +239,6 @@ class CaseForm(forms.ModelForm):
     #     return case
 
 
-class AdvocateForm(forms.ModelForm):
-    class Meta:
-        model = Advocate
-        exclude = ['user']
-
-
 class ExpenseForm(forms.ModelForm):
     class Meta:
         model = Expense
@@ -308,6 +302,20 @@ class ClientForm(forms.ModelForm):
     class Meta:
         model = Client
         exclude = ['user']
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+
+class AdvocateForm(forms.ModelForm):
+    class Meta:
+        model = Advocate
+        exclude = ['user']
+    
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
 
 
 class PaymentForm(forms.ModelForm):

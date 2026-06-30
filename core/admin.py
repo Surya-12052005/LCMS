@@ -281,10 +281,10 @@ class HearingAdmin(admin.ModelAdmin):
         'case',
         'hearing_date',
         'purpose',
-        'attendance',
+        # 'attendance',
         'notes',
     )
-    list_filter = ('purpose', 'attendance', 'hearing_date')
+    list_filter = ('purpose', 'hearing_date')
     search_fields = ('case__case_number', 'case__cnr_number')
     ordering = ('-hearing_date',)
     autocomplete_fields = ('case',)

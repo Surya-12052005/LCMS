@@ -402,6 +402,27 @@ class Case(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def save(self, *args, **kwargs):
+        create_hearing = False
+
+        if self.pk:
+            old = Case.objects.get(pk=self.pk)
+
+            create_hearing = (
+                old.next_hearing_date != self.next_hearing_date
+                or old.next_hearing_purpose != self.next_hearing_purpose
+            )
+
+        super().save(*args, **kwargs)
+
+        if create_hearing:
+            Hearing.objects.create(
+                case=self,
+                user=self.user,
+                hearing_date=old.next_hearing_date,
+                purpose=old.next_hearing_purpose,
+            )
+
     class Meta:
         ordering = ['-created_at']
         verbose_name = 'Case'
@@ -448,7 +469,7 @@ class Case(models.Model):
         #     f'Next Hearing: {hr_date}'
         # )
 
-        return self.case_number
+        return f'{self.case_number} | {self.file_name}'
 
     # ---- helper properties ----
     @property
@@ -571,12 +592,12 @@ class CaseAdvocate(models.Model):
 
 
 class Hearing(models.Model):
-    ATTENDANCE_CHOICES = [
-        ('present', 'Present'),
-        ('absent', 'Absent'),
-        ('adj_court', 'Adjourned by Court'),
-        ('adj_party', 'Adjourned on Request'),
-    ]
+    # ATTENDANCE_CHOICES = [
+    #     ('present', 'Present'),
+    #     ('absent', 'Absent'),
+    #     ('adj_court', 'Adjourned by Court'),
+    #     ('adj_party', 'Adjourned on Request'),
+    # ]
 
     user = models.ForeignKey(
         User,
@@ -596,15 +617,16 @@ class Hearing(models.Model):
         HearingPurpose, on_delete=models.CASCADE, related_name='hearings'
     )
 
-    attendance = models.CharField(
-        max_length=15, choices=ATTENDANCE_CHOICES, default='present'
-    )
+    # attendance = models.CharField(
+    #     max_length=15, choices=ATTENDANCE_CHOICES, default='present'
+    # )
 
     notes = models.TextField(
         blank=True, help_text='Proceedings, orders passed, submissions made, etc.'
     )
 
     created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         ordering = ['-hearing_date', '-created_at']
