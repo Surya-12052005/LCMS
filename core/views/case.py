@@ -27,9 +27,12 @@ class CaseListView(LoginRequiredMixin, ListView):
             total=Count('id', distinct=True),
             active=Count('id', filter=Q(status='active'), distinct=True),
             decided=Count('id', filter=Q(status='decided'), distinct=True),
-            awaited=Count(
+            awaited = Count(
                 'id',
-                filter=Q(status='active', next_hearing_date__isnull=True),
+                filter=Q(status='active') & (
+                    Q(next_hearing_date__isnull=True) |
+                    Q(next_hearing_date__lt=today)
+                ),
                 distinct=True,
             ),
         )
@@ -97,7 +100,12 @@ class CaseListView(LoginRequiredMixin, ListView):
         hearing_date__lte = self.request.GET.get('hearing_date__lte')
 
         if hearing_date__lte:
-            queryset = queryset.filter(next_hearing_date__lte=hearing_date__lte)
+            queryset = queryset.filter(
+                Q(status='active') & (
+                    Q(next_hearing_date__isnull=True) |
+                    Q(next_hearing_date__lt=hearing_date__lte)
+                )
+            )
 
         if hearing_date:
             queryset = queryset.filter(next_hearing_date=hearing_date)
