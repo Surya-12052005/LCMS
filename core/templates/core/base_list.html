@@ -29,13 +29,14 @@
                     </div>
                     <div>
                         <h6 class="mb-0">Total {{ name_plural|default:"Items" }}</h6>
-                        <h4 class="mb-0">{{ stats.total|default:0 }}</h4>
+                        <h4 class="mb-0">{{ paginator.count }}</h4>
                         <small class="text-muted">All total {{ name_plural|default:"items" }}</small>
                     </div>
                 </div>
             </div>
         </div>
 
+        {% if stats.active is not None %}
         <div class="col-md-4">
             <div class="card shadow-sm border-0">
                 <div class="card-body d-flex align-items-center">
@@ -44,13 +45,15 @@
                     </div>
                     <div>
                         <h6 class="mb-0">Active {{ name_plural|default:"Items" }}</h6>
-                        <h4 class="mb-0">{{ stats.active|default:0 }}</h4>
+                        <h4 class="mb-0">{{ stats.active }}</h4>
                         <small class="text-muted" id="active-percentage"></small>
                     </div>
                 </div>
             </div>
         </div>
+        {% endif %}
 
+        {% if stats.inactive is not None %}
         <div class="col-md-4">
             <div class="card shadow-sm border-0">
                 <div class="card-body d-flex align-items-center">
@@ -59,12 +62,13 @@
                     </div>
                     <div>
                         <h6 class="mb-0">Inactive {{ name_plural|default:"Items" }}</h6>
-                        <h4 class="mb-0">{{ stats.inactive|default:0 }}</h4>
+                        <h4 class="mb-0">{{ stats.inactive }}</h4>
                         <small class="text-muted" id="inactive-percentage"></small>
                     </div>
                 </div>
             </div>
         </div>
+        {% endif %}
 
     </div>
 
@@ -119,7 +123,10 @@
                                 <th>Name</th>
                                 {% endblock %}
 
+                                {% block table-head-status %}
                                 <th>Status</th>
+                                {% endblock %}
+
                                 <th>Actions</th>
                             </tr>
                         </thead>
@@ -128,7 +135,11 @@
 
                             {% for object in object_list %}
                             <tr class="data-row" 
-                                data-name="{{ object.name }}"
+                                {% if object.name %}
+                                    data-name="{{ object.name }}"
+                                {% elif object.case %}
+                                    data-name="{{ object.case }}"
+                                {% endif %}
                                 data-status="{{ object.is_active }}"
                                 data-created_at="{{ object.created_at }}"
                                 data-updated_at="{{ object.updated_at }}"
@@ -142,11 +153,14 @@
                                 <td>{{ object.name }}</td>
                                 {% endblock %}
 
+                                {% block table-data-status %}
                                 {% if object.is_active %}
                                     <td><span class="badge text-bg-success">Active</span></td>
                                 {% else %}
                                     <td><span class="badge text-bg-danger">Inactive</span></td>
                                 {% endif %}
+                                {% endblock %}
+
                                
                                 <td>
                                     <div class="d-flex gap-1">
@@ -215,7 +229,7 @@
                     <h6 class="card-header text-bg-dark" id="detail-name"></h6>
                     <div class="card-body">
                         
-                        <div class="mb-3">
+                        <div class="mb-3" id="detail-status-container">
                             <small class="text-muted fw-semibold d-block">Status</small>
                             <span id="detail-status"></span>
                         </div>
@@ -286,12 +300,20 @@ document.querySelectorAll('.data-row').forEach(function(row) {
         // Populate sidebar
         document.getElementById('detail-name').textContent    = row.dataset.name;
         
+        const statusContainer = document.getElementById('detail-status-container');
         const statusElement = document.getElementById('detail-status');
-        const isStatusActive = row.dataset.status === "True";
+        const status = row.dataset.status;
 
-        statusElement.textContent = isStatusActive ? "Active" : "Inactive";
-        statusElement.className = `badge ${isStatusActive ? "bg-success" : "bg-danger"}`;
-        
+        if (!status) {
+            statusContainer.style.display = "none";
+        } else {
+            statusContainer.style.display = "";
+
+            const isStatusActive = status === "True";
+            statusElement.textContent = isStatusActive ? "Active" : "Inactive";
+            statusElement.className = `badge ${isStatusActive ? "bg-success" : "bg-danger"}`;
+        }  
+
         document.getElementById('detail-created_at').textContent    = row.dataset.created_at;
         document.getElementById('detail-updated_at').textContent    = row.dataset.updated_at;
         //   document.getElementById('detail-phone').textContent   = row.dataset.phone;

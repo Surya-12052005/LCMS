@@ -1,1 +1,30 @@
 {% extends 'core/base_form.html' %}
+{% load crispy_forms_tags %}
+
+{% block form %}
+<div class="row">
+    <div class="col-md-4">
+        {{ form.name|as_crispy_field }}
+    </div>
+
+    <div class="col-md-4">
+        {{ form.phone|as_crispy_field }}
+    </div>
+
+    <div class="col-md-4">
+        {{ form.email|as_crispy_field }}
+    </div>
+
+    <div class="col-md-12">
+        {{ form.address|as_crispy_field }}
+    </div>
+
+    <div class="col-md-4">
+        {{ form.referred_person|as_crispy_field }}
+    </div>
+
+    <div class="col-md-12">
+        {{ form.is_active|as_crispy_field }}
+    </div>
+</div>
+{% endblock %}

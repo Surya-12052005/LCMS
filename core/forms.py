@@ -128,6 +128,7 @@ class CaseForm(forms.ModelForm):
             # 'advocates': forms.CheckboxSelectMultiple(),
             'filing_date': forms.DateInput(attrs={'type': 'date'}),
             'next_hearing_date': forms.DateInput(attrs={'type': 'date'}),
+            "notes": forms.Textarea(attrs={"rows": 3}),
         }
 
     def __init__(self, *args, user=None, **kwargs):
@@ -289,6 +290,7 @@ class HearingForm(forms.ModelForm):
 
         widgets = {
             'hearing_date': forms.DateInput(attrs={'type': 'date'}),
+            "notes": forms.Textarea(attrs={"rows": 3}),
         }
 
     def __init__(self, *args, **kwargs):
@@ -302,6 +304,9 @@ class ClientForm(forms.ModelForm):
     class Meta:
         model = Client
         exclude = ['user']
+        widgets = {
+            "address": forms.Textarea(attrs={"rows": 3}),
+        }
 
     def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
@@ -312,6 +317,9 @@ class AdvocateForm(forms.ModelForm):
     class Meta:
         model = Advocate
         exclude = ['user']
+        widgets = {
+            "address": forms.Textarea(attrs={"rows": 3}),
+        }
     
     def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
@@ -324,6 +332,7 @@ class PaymentForm(forms.ModelForm):
         exclude = ['user']
         widgets = {
             'payment_date': forms.DateInput(attrs={'type': 'date'}),
+            "notes": forms.Textarea(attrs={"rows": 3}),
         }
 
     def __init__(self, *args, **kwargs):
