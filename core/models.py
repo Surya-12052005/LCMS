@@ -414,10 +414,7 @@ class Case(models.Model):
         if self.pk:
             old = Case.objects.get(pk=self.pk)
 
-            create_hearing = (
-                old.next_hearing_date != self.next_hearing_date
-                or old.next_hearing_purpose_text != self.next_hearing_purpose_text
-            )
+            create_hearing = old.next_hearing_date != self.next_hearing_date
 
         super().save(*args, **kwargs)
 
