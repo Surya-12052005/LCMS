@@ -366,6 +366,11 @@ class Case(models.Model):
         on_delete=models.SET_NULL,
     )
 
+    next_hearing_purpose_text = models.CharField(
+        max_length=255,
+        blank=True,
+    )
+
     status = models.CharField(max_length=15, choices=STATUS_CHOICES, default='active')
     under_section = models.CharField(
         max_length=500,
@@ -411,7 +416,7 @@ class Case(models.Model):
 
             create_hearing = (
                 old.next_hearing_date != self.next_hearing_date
-                or old.next_hearing_purpose != self.next_hearing_purpose
+                or old.next_hearing_purpose_text != self.next_hearing_purpose_text
             )
 
         super().save(*args, **kwargs)
@@ -421,7 +426,7 @@ class Case(models.Model):
                 case=self,
                 user=self.user,
                 hearing_date=old.next_hearing_date,
-                purpose=old.next_hearing_purpose,
+                purpose_text=old.next_hearing_purpose_text,
             )
 
     class Meta:
@@ -615,7 +620,16 @@ class Hearing(models.Model):
     hearing_date = models.DateField()
 
     purpose = models.ForeignKey(
-        HearingPurpose, on_delete=models.CASCADE, related_name='hearings'
+        HearingPurpose,
+        null=True,
+        blank=True, 
+        on_delete=models.CASCADE, 
+        related_name='hearings'
+    )
+
+    purpose_text = models.CharField(
+        max_length=255,
+        blank=True,
     )
 
     # attendance = models.CharField(
