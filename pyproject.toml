@@ -9,6 +9,7 @@ dependencies = [
     "django-environ>=0.13.0",
     "gunicorn>=26.0.0",
     "psycopg[binary]>=3.3.4",
+    "redis>=8.0.1",
     "whitenoise>=6.12.0",
 ]
 
