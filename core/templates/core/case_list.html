@@ -1,7 +1,72 @@
 {% extends "core/dashboard.html" %}
 {% load static %}
+{% load humanize %}
 
 {% block title %}Cases{% endblock %}
+
+{% block style %}
+<style>
+  @media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 10mm;
+    }
+
+    /* Hide everything */
+    body * {
+        visibility: hidden;
+    }
+
+    /* Show only the table */
+    #print-area,
+    #print-area * {
+        visibility: visible;
+    }
+
+    #print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+
+    /* Remove Bootstrap responsive scrolling */
+    .table-responsive {
+        overflow: visible !important;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: auto;
+        font-size: 11px;
+    }
+
+    th,
+    td {
+        border: 1px solid #000 !important;
+        padding: 4px;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        page-break-inside: avoid;
+    }
+
+    /* Hide Amount Due and Action columns */
+    th:nth-last-child(3),
+    td:nth-last-child(3),
+    th:last-child,
+    td:last-child {
+        display: none;
+    }
+  }
+</style>
+{% endblock %}
 
 {% block main-content %}
 <div class="container-fluid p-4">
@@ -12,9 +77,14 @@
       <h3 class="fw-bold mb-0">Cases</h3>
       <small class="text-muted">Manage all cases and their progress.</small>
     </div>
-    <a href="{% url 'case:create' %}" class="btn btn-primary">
-      + Add New Case
-    </a>
+    <div>
+      <button onclick="window.print()" class="btn btn-sm btn-primary me-1">
+          <i class="bi bi-printer me-1"></i>Print
+      </button>
+      <a href="{% url 'case:create' %}" class="btn btn-sm btn-outline-primary">
+        + Create
+      </a>
+    </div>
   </div>
 
   <!-- Stats -->
@@ -78,7 +148,7 @@
     <div class="col-lg-12">
       <div class="card p-3">
 
-        <div class="table-responsive">
+        <div class="table-responsive" id="print-area">
           <table class="table table-sm table-bordered align-middle">
 
             <thead class="table-light">
@@ -135,7 +205,13 @@
 
                 <td>{{ case.next_hearing_purpose|default:"-" }}</td>
                 
-                <td>{{ case.amount_due }}</td>
+                {% if case.billing_type == 'free' %}
+                    <td>Free</td>
+                {% elif case.amount_due %}
+                    <td class="text-danger fw-bold">{{ case.amount_due|intcomma }}</td>
+                {% else %}
+                    <td>{{ case.amount_due|intcomma }}</td>
+                {% endif %}
 
                 <td>{{ case.notes|default:"-" }}</td>
 
