@@ -1,5 +1,6 @@
 {% extends "core/dashboard.html" %}
 {% load static %}
+{% load humanize %}
 
 {% block title %}Cases{% endblock %}
 
@@ -135,7 +136,13 @@
 
                 <td>{{ case.next_hearing_purpose|default:"-" }}</td>
                 
-                <td>{{ case.amount_due }}</td>
+                {% if case.billing_type == 'free' %}
+                    <td>Free</td>
+                {% elif case.amount_due %}
+                    <td class="text-danger fw-bold">{{ case.amount_due|intcomma }}</td>
+                {% else %}
+                    <td>{{ case.amount_due|intcomma }}</td>
+                {% endif %}
 
                 <td>{{ case.notes|default:"-" }}</td>
 
