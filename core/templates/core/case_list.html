@@ -203,7 +203,7 @@
 
                 <td>{{ case.next_hearing_date|default:"-" }}</td>
 
-                <td>{{ case.next_hearing_purpose|default:"-" }}</td>
+                <td>{{ case.next_hearing_purpose_text|default:"-" }}</td>
                 
                 {% if case.billing_type == 'free' %}
                     <td>Free</td>
