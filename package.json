@@ -1,6 +1,0 @@
-{
-  "dependencies": {
-    "fullcalendar": "^6.1.21",
-    "temporal-polyfill": "^1.0.1"
-  }
-}

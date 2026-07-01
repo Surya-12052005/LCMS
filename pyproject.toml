@@ -7,8 +7,11 @@ dependencies = [
     "django>=6.0.5",
     "django-crispy-forms>=2.6",
     "django-environ>=0.13.0",
+    "django-redis>=7.0.0",
+    "django-select2>=8.4.8",
     "gunicorn>=26.0.0",
     "psycopg[binary]>=3.3.4",
+    "redis>=8.0.1",
     "whitenoise>=6.12.0",
 ]
 
