@@ -173,7 +173,7 @@ CRISPY_TEMPLATE_PACK = 'bootstrap5'
 
 
 # Pagination
-DEFAULT_PAGINATE_BY = 10
+DEFAULT_PAGINATE_BY = 20
 
 
 # Point Django to your custom formats folder
