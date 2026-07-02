@@ -353,8 +353,8 @@ class Case(models.Model):
         blank=True,
         null=True,
     )
-    case_type = models.ForeignKey(CaseType, on_delete=models.CASCADE)
-    client_side = models.ForeignKey(ClientSide, on_delete=models.CASCADE)
+    case_type = models.ForeignKey(CaseType, on_delete=models.CASCADE, related_name='cases')
+    client_side = models.ForeignKey(ClientSide, on_delete=models.CASCADE, related_name='cases')
     filing_date = models.DateField(blank=True, null=True)
 
     next_hearing_date = models.DateField(null=True, blank=True)
@@ -364,6 +364,7 @@ class Case(models.Model):
         null=True,
         blank=True,
         on_delete=models.SET_NULL,
+        related_name='cases'
     )
 
     next_hearing_purpose_text = models.CharField(
@@ -377,7 +378,7 @@ class Case(models.Model):
         blank=True,
     )
     police_station = models.ForeignKey(
-        PoliceStation, on_delete=models.CASCADE, blank=True, null=True
+        PoliceStation, on_delete=models.CASCADE, blank=True, null=True, related_name='cases'
     )
     fir_number = models.CharField(
         max_length=20, blank=True, null=True, verbose_name='FIR number'
