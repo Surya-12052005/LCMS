@@ -1,89 +1,63 @@
+from datetime import timedelta
+
 from django.contrib.auth import login
 from django.contrib.auth.views import LoginView, LogoutView
+from django.db.models import Count, Q
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import CreateView
 
 from core.forms import LogInForm, SignUpForm
+from core.models import CaseType, Court
+from core.utils import get_current_date
 
 
 def index(request):
-    if request.user.is_authenticated:
-        from datetime import timedelta
+    if not request.user.is_authenticated:
+        return render(request, 'core/index.html')
 
-        from django.db.models import Count, Q
+    today = get_current_date()
+    tomorrow = today + timedelta(days=1)
 
-        from core.utils import get_current_date
+    user = request.user
+    cases = user.cases
 
-        today = get_current_date()
-        tomorrow = today + timedelta(days=1)
+    court_wise_counts = (
+        Court.objects.filter(user=user, is_active=True)
+        .annotate(case_count=Count('cases'))
+        .order_by('name')
+    )
 
-        # court_wise_counts = (
-        #     request.user.cases
-        #     .values('court__name')
-        #     .annotate(case_count=Count('id'))
-        #     .order_by('court__name')
-        # )
+    case_type_wise_counts = (
+        CaseType.objects.filter(user=user, is_active=True)
+        .annotate(case_count=Count('cases'))
+        .order_by('name')
+    )
 
-        court_wise_counts = (
-            request.user.courts
-            .filter(is_active=True)
-            .annotate(
-                case_count=Count(
-                    "cases",
-                    filter=Q(cases__user=request.user),
-                )
-            )
-            .order_by("name")
-        )
+    case_stats = cases.aggregate(
+        total=Count('id'),
+        active=Count('id', filter=Q(status='active')),
+        decided=Count('id', filter=Q(status='decided')),
+        awaited=Count(
+            'id',
+            filter=Q(status='active')
+            & (Q(next_hearing_date__isnull=True) | Q(next_hearing_date__lt=today)),
+        ),
+        today=Count('id', filter=Q(next_hearing_date=today)),
+        tomorrow=Count('id', filter=Q(next_hearing_date=tomorrow)),
+    )
 
-        case_type_wise_counts = (
-            request.user.case_types
-            .filter(is_active=True)
-            .annotate(
-                case_count=Count(
-                    "cases",
-                    filter=Q(cases__user=request.user),
-                )
-            )
-            .order_by("name")
-        )
+    context = {
+        **case_stats,
+        'today_count': case_stats['today'],
+        'tomorrow_count': case_stats['tomorrow'],
+        'today_date': today.strftime('%Y-%m-%d'),
+        'tomorrow_date': tomorrow.strftime('%Y-%m-%d'),
+        'court_wise_counts': court_wise_counts,
+        'case_type_wise_counts': case_type_wise_counts,
+    }
 
-        case_stats = request.user.cases.aggregate(
-            total=Count('id', distinct=True),
-            active=Count('id', filter=Q(status='active'), distinct=True),
-            decided=Count('id', filter=Q(status='decided'), distinct=True),
-            awaited=Count(
-                'id',
-                filter=Q(status='active')
-                & (Q(next_hearing_date__isnull=True) | Q(next_hearing_date__lt=today)),
-                distinct=True,
-            ),
-            today=Count('id', filter=Q(next_hearing_date=today), distinct=True),
-            tomorrow=Count('id', filter=Q(next_hearing_date=tomorrow), distinct=True),
-        )
-
-        total_cases = case_stats['total'] or 0
-        active_cases = case_stats['active'] or 0
-        decided_cases = case_stats['decided'] or 0
-        awaited_cases = case_stats['awaited'] or 0
-
-        context = {
-            'total_cases': total_cases,
-            'active_cases': active_cases,
-            'decided_cases': decided_cases,
-            'awaited_cases': awaited_cases,
-            'today_count': case_stats['today'] or 0,
-            'tomorrow_count': case_stats['tomorrow'] or 0,
-            'today_date': today.strftime('%Y-%m-%d'),
-            'tomorrow_date': tomorrow.strftime('%Y-%m-%d'),
-            'court_wise_counts': court_wise_counts,
-            'case_type_wise_counts': case_type_wise_counts,
-        }
-
-        return render(request, 'core/dashboard.html', context)
-
-    return render(request, 'core/index.html')
+    return render(request, 'core/dashboard.html', context)
 
 
 class CustomLoginView(LoginView):
