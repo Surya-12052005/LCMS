@@ -615,7 +615,7 @@ class Hearing(models.Model):
         related_name='hearings',
     )
 
-    hearing_date = models.DateField()
+    hearing_date = models.DateField(blank=True, null=True)
 
     purpose = models.ForeignKey(
         HearingPurpose,
