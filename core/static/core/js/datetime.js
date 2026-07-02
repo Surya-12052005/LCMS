@@ -5,7 +5,7 @@ function updateClock() {
         now.toLocaleDateString();
 
     document.getElementById("clock").innerHTML =
-        now.toLocaleTimeString();
+        now.toLocaleTimeString().toUpperCase();
 }
 
 updateClock();
