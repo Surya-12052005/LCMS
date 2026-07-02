@@ -3,13 +3,24 @@
 
 {% block title %}{{ name_plural|default:"Items" }}{% endblock %}
 
+{% block style %}
+<style>
+    .btn-xs {
+        padding: 8px 8px;
+        font-size: 0.7rem;
+        line-height: 1;
+        border-radius: 0.2rem;
+    }
+</style>
+{% endblock %}
+
 {% block main-content %}
 <div class="container-fluid p-4">
 
     <!-- Page Header -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
-            <h4 class="fw-bold mb-0">{{ name_plural|default:"Items" }}</h4>
+            <h5 class="fw-bold mb-0">{{ name_plural|default:"Items" }}</h5>
             <small class="text-muted">Manage all your {{ name_plural|lower|default:"items" }}.</small>
         </div>
 
@@ -22,15 +33,14 @@
     <div class="row g-3 mb-4">
 
         <div class="col-md-4">
-            <div class="card shadow-sm border-0">
-                <div class="card-body d-flex align-items-center">
-                    <div class="bg-primary text-white rounded p-3 me-3">
+            <div class="card shadow-sm rounded-0 border-0">
+                <div class="card-body d-flex align-items-center p-0">
+                    <div class="bg-primary text-white p-3 me-3">
                         <i class="bi bi-{{ icon|default:'question-lg' }} fs-4"></i>
                     </div>
                     <div>
                         <h6 class="mb-0">Total {{ name_plural|default:"Items" }}</h6>
-                        <h4 class="mb-0">{{ paginator.count }}</h4>
-                        <small class="text-muted">All total {{ name_plural|default:"items" }}</small>
+                        <p class="mb-0">{{ paginator.count }}</p>
                     </div>
                 </div>
             </div>
@@ -38,15 +48,14 @@
 
         {% if stats.active is not None %}
         <div class="col-md-4">
-            <div class="card shadow-sm border-0">
-                <div class="card-body d-flex align-items-center">
-                    <div class="bg-success text-white rounded p-3 me-3">
+            <div class="card shadow-sm rounded-0 border-0">
+                <div class="card-body d-flex align-items-center p-0">
+                    <div class="bg-success text-white p-3 me-3">
                         <i class="bi bi-check-square fs-4"></i>
                     </div>
                     <div>
                         <h6 class="mb-0">Active {{ name_plural|default:"Items" }}</h6>
-                        <h4 class="mb-0">{{ stats.active }}</h4>
-                        <small class="text-muted" id="active-percentage"></small>
+                        <p class="mb-0">{{ stats.active }}</p>
                     </div>
                 </div>
             </div>
@@ -55,15 +64,14 @@
 
         {% if stats.inactive is not None %}
         <div class="col-md-4">
-            <div class="card shadow-sm border-0">
-                <div class="card-body d-flex align-items-center">
-                    <div class="bg-danger text-white rounded p-3 me-3">
+            <div class="card shadow-sm rounded-0 border-0">
+                <div class="card-body d-flex align-items-center p-0">
+                    <div class="bg-danger text-white p-3 me-3">
                         <i class="bi bi-x-square fs-4"></i>
                     </div>
                     <div>
                         <h6 class="mb-0">Inactive {{ name_plural|default:"Items" }}</h6>
-                        <h4 class="mb-0">{{ stats.inactive }}</h4>
-                        <small class="text-muted" id="inactive-percentage"></small>
+                        <p class="mb-0">{{ stats.inactive }}</p>
                     </div>
                 </div>
             </div>
@@ -116,7 +124,7 @@
                     <table class="table table-sm table-bordered table-hover align-middle mb-0">
 
                         <thead class="table-dark">
-                            <tr>
+                            <tr class="small">
                                 <th>S. No.</th>
 
                                 {% block table-head %}
@@ -134,7 +142,7 @@
                         <tbody>
 
                             {% for object in object_list %}
-                            <tr class="data-row" 
+                            <tr class="data-row small" 
                                 {% if object.name %}
                                     data-name="{{ object.name }}"
                                 {% elif object.case %}
@@ -165,17 +173,17 @@
                                 <td>
                                     <div class="d-flex gap-1">
                                         <a href="{% url request.resolver_match.app_name|add:':update' object.pk %}"
-                                            class="btn btn-outline-secondary btn-sm"
+                                            class="btn btn-outline-secondary btn-xs"
                                             title="Update"
                                         >
                                             <i class="bi bi-pencil"></i>
                                         </a>
     
-                                        <button 
-                                            type="button" 
-                                            class="btn btn-danger btn-sm delete-btn"
-                                            title="Delete" 
-                                            data-bs-toggle="modal" 
+                                        <button
+                                            type="button"
+                                            class="btn btn-danger btn-xs delete-btn"
+                                            title="Delete"
+                                            data-bs-toggle="modal"
                                             data-bs-target="#deleteModal"
                                             data-delete-url="{% url request.resolver_match.app_name|add:':delete' object.pk %}"
                                             data-object-name="{{ object.name }}"
@@ -221,12 +229,12 @@
 
             <div class="card border-0 shadow-sm">
                 <div id="detail-placeholder" class="text-center text-muted p-2 py-5">
-                    <i class="bi bi-{{ icon|default:'question-lg' }} fs-2"></i>
-                    <p>Select {{ name|lower|default:"item" }} to view its details</p>
+                    <i class="bi bi-{{ icon|default:'question-lg' }} fs-4"></i>
+                    <p class="small">Select {{ name|lower|default:"item" }} to view its details</p>
                 </div>
                 
-                <div id="detail-content" class="d-none">
-                    <h6 class="card-header text-bg-dark" id="detail-name"></h6>
+                <div id="detail-content" class="d-none small">
+                    <p class="card-header fw-bold text-bg-dark" id="detail-name"></p>
                     <div class="card-body">
                         
                         <div class="mb-3" id="detail-status-container">
@@ -330,7 +338,7 @@ document.querySelectorAll('.data-row').forEach(function(row) {
 });
 </script>
 
-<script>
+<!-- <script>
     // 1. Safe injection of Django integers into JS variables
     // (Using the |default:0 filter prevents JS syntax errors if the data is missing)
     const totalCount = parseInt("{{ stats.total|default:0 }}", 10);
@@ -349,7 +357,7 @@ document.querySelectorAll('.data-row').forEach(function(row) {
     // .toFixed(1) gives you 1 decimal place (e.g., 66.7%). Use .toFixed(0) for whole numbers.
     document.getElementById('active-percentage').innerText = activePercent.toFixed(1) + ' %';
     document.getElementById('inactive-percentage').innerText = inactivePercent.toFixed(1) + ' %';
-</script>
+</script> -->
 
 {% endblock %}
 
