@@ -74,7 +74,7 @@
   <!-- Header -->
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
-      <h3 class="fw-bold mb-0">Cases</h3>
+      <h5 class="fw-bold mb-0">Cases</h5>
       <small class="text-muted">Manage all cases and their progress.</small>
     </div>
     <div>
@@ -90,12 +90,11 @@
   <!-- Stats -->
   <div class="row g-3 mb-4">
     <div class="col-md-3">
-      <div class="card stat-card p-3">
+      <div class="card stat-card p-2">
         <div class="d-flex justify-content-between">
           <div>
             <small>Total Cases</small>
-            <h4>{{ total_cases }}</h4>
-            <small class="text-muted">All cases</small>
+            <p class="mb-0">{{ total_cases }}</p>
           </div>
           <i class="bi bi-folder text-primary"></i>
         </div>
@@ -103,12 +102,11 @@
     </div>
 
     <div class="col-md-3">
-      <div class="card stat-card p-3">
+      <div class="card stat-card p-2">
         <div class="d-flex justify-content-between">
           <div>
             <small>Active Cases</small>
-            <h4>{{ active_cases }}</h4>
-            <small class="text-muted">{{ case_active_percent }}%</small>
+            <p class="mb-0">{{ active_cases }}</p>
           </div>
           <i class="bi bi-check2-square text-success"></i>
         </div>
@@ -116,12 +114,11 @@
     </div>
 
     <div class="col-md-3">
-      <div class="card stat-card p-3">
+      <div class="card stat-card p-2">
         <div class="d-flex justify-content-between">
           <div>
             <small>Decided Cases</small>
-            <h4>{{ decided_cases }}</h4>
-            <small class="text-muted">{{ case_decided_percent }}%</small>
+            <p class="mb-0">{{ decided_cases }}</p>
           </div>
           <i class="bi bi-clock text-warning"></i>
         </div>
@@ -129,12 +126,11 @@
     </div>
 
     <div class="col-md-3">
-      <div class="card stat-card p-3">
+      <div class="card stat-card p-2">
         <div class="d-flex justify-content-between">
           <div>
             <small>Awaited Cases</small>
-            <h4>{{ awaited_cases }}</h4>
-            <small class="text-muted">{{ case_awaited_percent }}%</small>
+            <p class="mb-0">{{ awaited_cases }}</p>
           </div>
           <i class="bi bi-clock text-warning"></i>
         </div>
@@ -146,13 +142,13 @@
 
     <!-- Table -->
     <div class="col-lg-12">
-      <div class="card p-3">
+      <div class="card">
 
-        <div class="table-responsive" id="print-area">
-          <table class="table table-sm table-bordered align-middle">
+        <div class="card-body table-responsive" id="print-area">
+          <table class="table table-sm table-bordered table-hover align-middle mb-0">
 
-            <thead class="table-light">
-              <tr>
+            <thead class="table-dark">
+              <tr class="small">
                 <th>Court</th>
                 <th>Case No.</th>
                 <th>Case Type</th>
@@ -174,7 +170,7 @@
 
             <tbody>
               {% for case in cases %}
-              <tr>
+              <tr class="small">
                 <td>{{ case.court.name|default:"-" }}</td>
                 <td>{{ case.case_number|default:"-" }}</td>
                 <td>{{ case.case_type.name|default:"-" }}</td>
@@ -216,19 +212,21 @@
                 <td>{{ case.notes|default:"-" }}</td>
 
                 <td>
-                  <a href="{% url 'case:update' case.pk %}" class="btn btn-sm btn-outline-success">
-                    <i class="bi bi-pencil"></i>
-                  </a>
-                  <button 
-                    type="button" 
-                    class="btn btn-danger btn-sm delete-btn" 
-                    data-bs-toggle="modal" 
-                    data-bs-target="#deleteModal"
-                    data-delete-url="{% url 'case:delete' case.pk %}"
-                    data-object-name="{{ case.case_number }}"
-                >
-                    <i class="bi bi-trash"></i>
-                </button>
+                  <div class="d-flex gap-1">
+                    <a href="{% url 'case:update' case.pk %}" class="btn btn-sm btn-outline-secondary">
+                      <i class="bi bi-pencil"></i>
+                    </a>
+                    <button 
+                      type="button" 
+                      class="btn btn-danger btn-sm delete-btn" 
+                      data-bs-toggle="modal" 
+                      data-bs-target="#deleteModal"
+                      data-delete-url="{% url 'case:delete' case.pk %}"
+                      data-object-name="{{ case.case_number }}"
+                    >
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
                 </td>
               </tr>
               {% empty %}
@@ -244,7 +242,7 @@
         </div>
 
         <!-- Pagination -->
-        <div class="card-footer bg-white border-0">
+        <div class="card-footer bg-white border-0 pt-0 pb-3">
             <div class="d-flex justify-content-between align-items-center">
                 <small class="text-muted">
                     Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of {{ paginator.count }} entries
@@ -310,4 +308,9 @@ document.querySelectorAll(".delete-btn").forEach(button => {
     });
 });
 </script>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'core/js/dashboard.js' %}"></script>
+<script src="{% static 'core/js/form-submit-button-disabler.js' %}"></script>
 {% endblock %}
