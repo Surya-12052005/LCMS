@@ -32,12 +32,8 @@ class CaseListView(LoginRequiredMixin, ListView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        from datetime import timedelta
-
-        from django.db.models import Count
 
         today = get_current_date()
-        tomorrow = today + timedelta(days=1)
 
         case_stats = self.request.user.cases.aggregate(
             total=Count('id', distinct=True),
@@ -51,19 +47,10 @@ class CaseListView(LoginRequiredMixin, ListView):
             ),
         )
 
-        total_cases = case_stats['total'] or 0
-        active_cases = case_stats['active'] or 0
-        decided_cases = case_stats['decided'] or 0
-        awaited_cases = case_stats['awaited'] or 0
-
-        if total_cases == 0:
-            case_active_percent = 0
-            case_decided_percent = 0
-            case_awaited_percent = 0
-        else:
-            case_active_percent = round((active_cases / total_cases * 100), 1)
-            case_decided_percent = round((decided_cases / total_cases * 100), 1)
-            case_awaited_percent = round((awaited_cases / total_cases * 100), 1)
+        total_cases = case_stats['total']
+        active_cases = case_stats['active']
+        decided_cases = case_stats['decided']
+        awaited_cases = case_stats['awaited']
 
         context.update(
             {
@@ -71,9 +58,6 @@ class CaseListView(LoginRequiredMixin, ListView):
                 'active_cases': active_cases,
                 'decided_cases': decided_cases,
                 'awaited_cases': awaited_cases,
-                'case_active_percent': case_active_percent,
-                'case_decided_percent': case_decided_percent,
-                'case_awaited_percent': case_awaited_percent,
             }
         )
         return context
@@ -177,14 +161,14 @@ class CaseListView(LoginRequiredMixin, ListView):
 
         hearing_date = self.request.GET.get('hearing_date')
         status = self.request.GET.get('status')
-        hearing_date__lte = self.request.GET.get('hearing_date__lte')
+        hearing_date__lt = self.request.GET.get('hearing_date__lt')
 
-        if hearing_date__lte:
+        if hearing_date__lt:
             queryset = queryset.filter(
                 Q(status='active')
                 & (
                     Q(next_hearing_date__isnull=True)
-                    | Q(next_hearing_date__lt=hearing_date__lte)
+                    | Q(next_hearing_date__lt=hearing_date__lt)
                 )
             )
 
