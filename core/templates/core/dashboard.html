@@ -21,25 +21,152 @@ Dashboard
 
         <!-- Main Content -->
         {% block main-content %}
-        <h2>Main Content Area</h2>
-        <!-- today_count, today_date, tomorrow_count, tomorrow_date , total_cases, active_cases are variables supplied by backend-->
-        <h4>
-            <p>TODAY'S CASES : <a href="/cases/?hearing_date={{ today_date }}"> {{today_count}} | {{today_date}} </a>
-            </p>
-        </h4>
-        <br>
-        <h4>
-            <p>TOMORROW'S CASES : <a href="/cases/?hearing_date={{ tomorrow_date }}"> {{tomorrow_count}} |
-                    {{tomorrow_date}}
-                </a></p>
-        </h4>
-        <br>
-        <h4>
-            <p>TOTAL CASES : <a href="/cases"> {{total_cases}} </a></p>
-            <p>ACTIVE CASES : <a href="/cases/?status=active"> {{active_cases}} </a></p>
-            <p>DECIDED CASES : <a href="/cases/?status=decided"> {{decided_cases}} </a></p>
-            <p>AWAITED CASES : <a href="/cases/?status=active&hearing_date__lte={{ today_date }}"> {{awaited_cases}} </a></p>
-        </h4>
+        <div class="container-fluid p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Dashboard</h5>
+                <div>
+                    <small class="fs-6" id="date"></small>
+                    <small class="fs-6" id="clock"></small>
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-3">
+                    <a href="{% url 'case:list' %}" class="text-decoration-none text-reset">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="bg-secondary text-white rounded p-2 me-3">
+                                    <i class="bi bi-folder fs-5"></i>
+                                </div>
+                                <div>
+                                    <p class="fw-bold mb-0">Total Cases</p>
+                                    <p class="mb-0">{{ total_cases }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="{% url 'case:list' %}?hearing_date={{ today_date }}" class="text-decoration-none text-reset">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="bg-secondary text-white rounded p-2 me-3">
+                                    <i class="bi bi-folder fs-5"></i>
+                                </div>
+                                <div>
+                                    <p class="fw-bold mb-0">Today's Cases</p>
+                                    <p class="mb-0">{{ today_count }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="{% url 'case:list' %}?hearing_date={{ tomorrow_date }}" class="text-decoration-none text-reset">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="bg-secondary text-white rounded p-2 me-3">
+                                    <i class="bi bi-folder fs-5"></i>
+                                </div>
+                                <div>
+                                    <p class="fw-bold mb-0">Tomorrow's Cases</p>
+                                    <p class="mb-0">{{ tomorrow_count }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="{% url 'case:list' %}?status=active&hearing_date__lte={{ today_date }}" class="text-decoration-none text-reset">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="bg-secondary text-white rounded p-2 me-3">
+                                    <i class="bi bi-folder fs-5"></i>
+                                </div>
+                                <div>
+                                    <p class="fw-bold mb-0">Awaited Cases</p>
+                                    <p class="mb-0">{{ awaited_cases }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- <div class="col-md-3">
+                    <a href="{% url 'case:list' %}?status=decided" class="text-decoration-none text-reset">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body d-flex align-items-center">
+                                <div class="bg-secondary text-white rounded p-2 me-3">
+                                    <i class="bi bi-folder fs-5"></i>
+                                </div>
+                                <div>
+                                    <p class="fw-bold mb-0">Decided Cases</p>
+                                    <p class="mb-0">{{ decided_cases }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div> -->
+            </div>
+
+            <div class="row justify-content-md-end">
+                <div class="col-sm-3">
+                    <div class="card shadow-sm border">
+                        <h6 class="card-header text-bg-dark small">Cases - Court Wise</h6>
+                        <div class="card-body p-0">
+                            
+                            <div class="overflow-auto" style="max-height: 180px;">
+                                <ul class="list-group list-group-flush">
+                                    {% for court in court_wise_counts %}
+                                        <li class="list-group-item small d-flex justify-content-between">
+                                            <span>{{ court.name }}</span>
+                                            <span>
+                                                {{ court.case_count }}
+                                            </span>
+                                        </li>
+                                    {% empty %}
+                                        <li class="list-group-item small text-center text-muted py-4">
+                                            No courts found
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row justify-content-md-end mt-3">
+                <div class="col-sm-3">
+                    <div class="card shadow-sm border">
+                        <h6 class="card-header text-bg-dark small">Cases - Case Types Wise</h6>
+                        <div class="card-body p-0">
+                            
+                            <div class="overflow-auto" style="max-height: 180px;">
+                                <ul class="list-group list-group-flush">
+                                    {% for case_type in case_type_wise_counts %}
+                                        <li class="list-group-item small d-flex justify-content-between">
+                                            <span>{{ case_type.name }}</span>
+                                            <span>
+                                                {{ case_type.case_count }}
+                                            </span>
+                                        </li>
+                                    {% empty %}
+                                        <li class="list-group-item small text-center text-muted py-4">
+                                            No case types found
+                                        </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         {% endblock %}
     </div>
 </div>
@@ -47,4 +174,5 @@ Dashboard
 
 {% block js %}
 <script src="{% static 'core/js/dashboard.js' %}"></script>
+<script src="{% static 'core/js/datetime.js' %}"></script>
 {% endblock %}
