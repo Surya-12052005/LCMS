@@ -18,6 +18,37 @@ def index(request):
         today = get_current_date()
         tomorrow = today + timedelta(days=1)
 
+        # court_wise_counts = (
+        #     request.user.cases
+        #     .values('court__name')
+        #     .annotate(case_count=Count('id'))
+        #     .order_by('court__name')
+        # )
+
+        court_wise_counts = (
+            request.user.courts
+            .filter(is_active=True)
+            .annotate(
+                case_count=Count(
+                    "cases",
+                    filter=Q(cases__user=request.user),
+                )
+            )
+            .order_by("name")
+        )
+
+        case_type_wise_counts = (
+            request.user.case_types
+            .filter(is_active=True)
+            .annotate(
+                case_count=Count(
+                    "cases",
+                    filter=Q(cases__user=request.user),
+                )
+            )
+            .order_by("name")
+        )
+
         case_stats = request.user.cases.aggregate(
             total=Count('id', distinct=True),
             active=Count('id', filter=Q(status='active'), distinct=True),
@@ -46,7 +77,10 @@ def index(request):
             'tomorrow_count': case_stats['tomorrow'] or 0,
             'today_date': today.strftime('%Y-%m-%d'),
             'tomorrow_date': tomorrow.strftime('%Y-%m-%d'),
+            'court_wise_counts': court_wise_counts,
+            'case_type_wise_counts': case_type_wise_counts,
         }
+
         return render(request, 'core/dashboard.html', context)
 
     return render(request, 'core/index.html')
