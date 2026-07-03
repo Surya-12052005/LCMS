@@ -1,0 +1,11 @@
+<div class="card shadow-sm rounded-end border-0">
+    <div class="card-body d-flex align-items-center p-0">
+        <div class="bg-{{ color|default:'dark' }} text-white rounded-start p-3 me-3">
+            <i class="bi bi-{{ icon|default:'question-lg' }} fs-5"></i>
+        </div>
+        <div>
+            <p class="fw-bold mb-0">{{ title|default:'Title' }}</p>
+            <p class="mb-0">{{ value|default_if_none:'Value' }}</p>
+        </div>
+    </div>
+</div>
