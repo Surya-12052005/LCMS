@@ -75,6 +75,11 @@ class ModelContextMixin:
         context['name_plural'] = self.model._meta.verbose_name_plural
         context['icon'] = self.icon
 
+        context['table'] = {
+            'cols': ['Name', 'Status'],
+            'fields': ['name', 'is_active']
+        }
+
         return context
 
 
