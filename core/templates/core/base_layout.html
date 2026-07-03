@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'core/css/base_layout.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="d-flex" id="wrapper">
+
+    {% include 'core/components/sidebar.html' %}
+
+    <!-- Page Content Box -->
+    <div id="page-content-wrapper" class="w-100 bg-light">
+
+        {% include 'core/components/navbar.html' %}
+
+        <!-- Main Content -->
+        {% block main-content %}
+        {% endblock %}
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<script src="{% static 'core/js/base_layout.js' %}"></script>
+{% endblock %}
