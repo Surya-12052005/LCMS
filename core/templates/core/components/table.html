@@ -1,0 +1,89 @@
+{% load custom_filters %}
+
+<div class="card border-0 shadow-sm">
+
+    <!-- Table -->
+    <div class="card-body table-responsive p-0">
+        <table class="table table-sm small table-bordered {% if object_list %}table-hover{% endif %} align-middle mb-0">
+
+            <thead class="table-dark">
+                <tr>
+                    <th class="text-center" style="width:50px">S. No.</th>
+
+                    {% for col in table.cols %}
+                        <th>{{ col }}</th>
+                    {% endfor %}
+
+                    <th class="text-center" style="width:80px">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for object in object_list %}
+                <tr>
+                    <td class="text-center">{{ page_obj.start_index|add:forloop.counter0 }}</td>
+                    
+                    {% for field in table.fields %}
+                        {% if field != "is_active" %}
+                            <td>{{ object|attr:field }}</td>
+                        {% else %}
+                            {% if object.is_active %}
+                                <td><span class="badge text-bg-success">Active</span></td>
+                            {% else %}
+                                <td><span class="badge text-bg-danger">Inactive</span></td>
+                            {% endif %}
+                        {% endif %}
+                    {% endfor %}
+
+                    <td>
+                        <div class="d-flex justify-content-center gap-1">
+                            <a href="{% url request.resolver_match.app_name|add:':update' object.pk %}"
+                                class="btn btn-outline-secondary btn-xs"
+                                title="Update"
+                            >
+                                <i class="bi bi-pencil"></i>
+                            </a>
+
+                            <button
+                                type="button"
+                                class="btn btn-danger btn-xs delete-btn"
+                                title="Delete"
+                                data-bs-toggle="modal"
+                                data-bs-target="#deleteModal"
+                                data-delete-url="{% url request.resolver_match.app_name|add:':delete' object.pk %}"
+                                data-object-name="{{ object.name }}"
+                            >
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="12" class="text-center text-muted p-2 py-4">
+                        <i class="bi bi-binoculars fs-4"></i>
+                        <p>No {{ name_plural|lower|default:"items" }} found</p>
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+    </div>
+
+    
+    <!-- Pagination -->
+    <div class="card-footer border-0 bg-white px-2">
+        <div class="d-flex justify-content-between align-items-center">
+            <small class="text-muted">
+                Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of total {{ paginator.count }}
+            </small>
+            
+            {% include "core/components/pagination.html" %}
+
+        </div>
+    </div>
+
+</div>
