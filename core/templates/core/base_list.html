@@ -57,124 +57,20 @@
 
     </div>
 
-    <!-- Table + Details Section -->
+    <!-- Toolbar -->
     <div class="row">
-
-        <!-- Left Section -->
         <div class="col-lg-9">
             {% include 'core/components/toolbar.html' %}
         </div>
     </div>
+
+    <!-- Table -->
     <div class="row">
         <div class="col-lg-9">    
-            <div class="card border-0 shadow-sm">
-
-                <!-- Table -->
-                <div class="card-body table-responsive p-0" style="max-height:415px; overflow-y:auto;">
-                    <table class="table table-sm table-bordered table-hover align-middle mb-0">
-
-                        <thead class="table-dark">
-                            <tr class="small">
-                                <th class="text-center" style="width:50px">S. No.</th>
-
-                                {% block table-head %}
-                                <th>Name</th>
-                                {% endblock %}
-
-                                {% block table-head-status %}
-                                <th>Status</th>
-                                {% endblock %}
-
-                                <th class="text-center" style="width:80px">Action</th>
-                            </tr>
-                        </thead>
-
-                        <tbody>
-
-                            {% for object in object_list %}
-                            <tr class="data-row small" 
-                                {% if object.name %}
-                                    data-name="{{ object.name }}"
-                                {% elif object.case %}
-                                    data-name="{{ object.case }}"
-                                {% endif %}
-                                data-status="{{ object.is_active }}"
-                                data-created_at="{{ object.created_at }}"
-                                data-updated_at="{{ object.updated_at }}"
-                                data-edit-url="{% url request.resolver_match.app_name|add:':update' object.pk %}"
-                                data-delete-url="{% url request.resolver_match.app_name|add:':delete' object.pk %}"
-                                style="cursor: pointer;"
-                            >
-                                <td class="text-center">{{ page_obj.start_index|add:forloop.counter0 }}</td>
-                                
-                                {% block table-data %}
-                                <td>{{ object.name }}</td>
-                                {% endblock %}
-
-                                {% block table-data-status %}
-                                {% if object.is_active %}
-                                    <td><span class="badge text-bg-success">Active</span></td>
-                                {% else %}
-                                    <td><span class="badge text-bg-danger">Inactive</span></td>
-                                {% endif %}
-                                {% endblock %}
-
-                               
-                                <td>
-                                    <div class="d-flex justify-content-center gap-1">
-                                        <a href="{% url request.resolver_match.app_name|add:':update' object.pk %}"
-                                            class="btn btn-outline-secondary btn-xs"
-                                            title="Update"
-                                        >
-                                            <i class="bi bi-pencil"></i>
-                                        </a>
-    
-                                        <button
-                                            type="button"
-                                            class="btn btn-danger btn-xs delete-btn"
-                                            title="Delete"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#deleteModal"
-                                            data-delete-url="{% url request.resolver_match.app_name|add:':delete' object.pk %}"
-                                            data-object-name="{{ object.name }}"
-                                        >
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                            {% empty %}
-                            <tr>
-                                <td colspan="12" class="text-center text-muted p-2 py-4">
-                                    <i class="bi bi-binoculars fs-4"></i>
-                                    <p class="small">No {{ name_plural|lower|default:"items" }} found</p>
-                                </td>
-                            </tr>
-                            {% endfor %}
-
-                        </tbody>
-
-                    </table>
-                </div>
-
-                
-                <!-- Pagination -->
-                <div class="card-footer border-0 bg-white px-2">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <small class="text-muted">
-                            Showing {{ page_obj.start_index }} to {{ page_obj.end_index }} of total {{ paginator.count }}
-                        </small>
-                        
-                        {% include "core/components/pagination.html" %}
-
-                    </div>
-                </div>
-
-            </div>
-
+            {% include 'core/components/table.html' %}
         </div>
 
-        <!-- Right Details Panel -->
+        <!-- Right Details Panel
         <div class="col-lg-3 mt-4 mt-lg-0">
 
             <div class="card border-0 shadow-sm">
@@ -207,7 +103,7 @@
 
             </div>
 
-        </div>
+        </div> -->
 
     </div>
 
@@ -233,59 +129,59 @@ document.querySelectorAll(".delete-btn").forEach(button => {
     });
 });
 
-document.querySelectorAll('.data-row').forEach(function(row) {
-    row.addEventListener('click', function(e) {
-        // Don't trigger if clicking the edit/delete buttons
-        if (e.target.closest('a, button')) return;
+// document.querySelectorAll('.data-row').forEach(function(row) {
+//     row.addEventListener('click', function(e) {
+//         // Don't trigger if clicking the edit/delete buttons
+//         if (e.target.closest('a, button')) return;
 
-        const isActive = row.classList.contains('table-active');
+//         const isActive = row.classList.contains('table-active');
 
-        // Remove active class from all rows
-        document.querySelectorAll('.data-row').forEach(r => {
-            r.classList.remove('table-active');
-        });
+//         // Remove active class from all rows
+//         document.querySelectorAll('.data-row').forEach(r => {
+//             r.classList.remove('table-active');
+//         });
 
-        if (isActive) {
-            // Deselected: hide content, show placeholder
-            document.getElementById('detail-content').classList.add('d-none');
-            document.getElementById('detail-placeholder').classList.remove('d-none');
-            return;
-        }
+//         if (isActive) {
+//             // Deselected: hide content, show placeholder
+//             document.getElementById('detail-content').classList.add('d-none');
+//             document.getElementById('detail-placeholder').classList.remove('d-none');
+//             return;
+//         }
 
-        // Add active class to clicked row
-        row.classList.add('table-active');
+//         // Add active class to clicked row
+//         row.classList.add('table-active');
 
-        // Populate sidebar
-        document.getElementById('detail-name').textContent    = row.dataset.name;
+//         // Populate sidebar
+//         document.getElementById('detail-name').textContent    = row.dataset.name;
         
-        const statusContainer = document.getElementById('detail-status-container');
-        const statusElement = document.getElementById('detail-status');
-        const status = row.dataset.status;
+//         const statusContainer = document.getElementById('detail-status-container');
+//         const statusElement = document.getElementById('detail-status');
+//         const status = row.dataset.status;
 
-        if (!status) {
-            statusContainer.style.display = "none";
-        } else {
-            statusContainer.style.display = "";
+//         if (!status) {
+//             statusContainer.style.display = "none";
+//         } else {
+//             statusContainer.style.display = "";
 
-            const isStatusActive = status === "True";
-            statusElement.textContent = isStatusActive ? "Active" : "Inactive";
-            statusElement.className = `badge ${isStatusActive ? "bg-success" : "bg-danger"}`;
-        }  
+//             const isStatusActive = status === "True";
+//             statusElement.textContent = isStatusActive ? "Active" : "Inactive";
+//             statusElement.className = `badge ${isStatusActive ? "bg-success" : "bg-danger"}`;
+//         }  
 
-        document.getElementById('detail-created_at').textContent    = row.dataset.created_at;
-        document.getElementById('detail-updated_at').textContent    = row.dataset.updated_at;
-        //   document.getElementById('detail-phone').textContent   = row.dataset.phone;
-        //   document.getElementById('detail-email').textContent   = row.dataset.email;
-        //   document.getElementById('detail-address').textContent = row.dataset.address;
-        //   document.getElementById('detail-referred').textContent = row.dataset.referred;
-        //   document.getElementById('detail-edit-btn').href       = row.dataset.editUrl;
-        //    document.getElementById('detail-delete-btn').href     = row.dataset.deleteUrl;
+//         document.getElementById('detail-created_at').textContent    = row.dataset.created_at;
+//         document.getElementById('detail-updated_at').textContent    = row.dataset.updated_at;
+//         //   document.getElementById('detail-phone').textContent   = row.dataset.phone;
+//         //   document.getElementById('detail-email').textContent   = row.dataset.email;
+//         //   document.getElementById('detail-address').textContent = row.dataset.address;
+//         //   document.getElementById('detail-referred').textContent = row.dataset.referred;
+//         //   document.getElementById('detail-edit-btn').href       = row.dataset.editUrl;
+//         //    document.getElementById('detail-delete-btn').href     = row.dataset.deleteUrl;
 
-        // Show content, hide placeholder
-        document.getElementById('detail-placeholder').classList.add('d-none');
-        document.getElementById('detail-content').classList.remove('d-none');
-    });
-});
+//         // Show content, hide placeholder
+//         document.getElementById('detail-placeholder').classList.add('d-none');
+//         document.getElementById('detail-content').classList.remove('d-none');
+//     });
+// });
 </script>
 
 <!-- <script>
