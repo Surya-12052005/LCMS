@@ -1,15 +1,1 @@
 {% extends 'core/base_list.html' %}
-
-{% block table-head %}
-<th>Name</th>
-<th>Phone</th>
-<th>Email</th>
-<th>Address</th>
-{% endblock %}
-
-{% block table-data %}
-<td>{{ object.name|default:"-" }}</td>
-<td>{{ object.phone|default:"-" }}</td>
-<td>{{ object.email|default:"-" }}</td>
-<td>{{ object.address|default:"-" }}</td>
-{% endblock %}
