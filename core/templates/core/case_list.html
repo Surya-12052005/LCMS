@@ -89,7 +89,7 @@
 
   <!-- Stats -->
   <div class="row g-3 mb-4">
-    <div class="col-md-3">
+    <div class="col-md">
       <div class="card stat-card p-2">
         <div class="d-flex justify-content-between">
           <div>
@@ -101,7 +101,7 @@
       </div>
     </div>
 
-    <div class="col-md-3">
+    <div class="col-md">
       <div class="card stat-card p-2">
         <div class="d-flex justify-content-between">
           <div>
@@ -112,20 +112,8 @@
         </div>
       </div>
     </div>
-
-    <div class="col-md-3">
-      <div class="card stat-card p-2">
-        <div class="d-flex justify-content-between">
-          <div>
-            <small>Decided Cases</small>
-            <p class="mb-0">{{ decided }}</p>
-          </div>
-          <i class="bi bi-clock text-warning"></i>
-        </div>
-      </div>
-    </div>
-
-    <div class="col-md-3">
+    
+    <div class="col-md">
       <div class="card stat-card p-2">
         <div class="d-flex justify-content-between">
           <div>
@@ -136,7 +124,32 @@
         </div>
       </div>
     </div>
+
+    <div class="col-md">
+      <div class="card stat-card p-2">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Abandoned Cases</small>
+            <p class="mb-0">{{ abandoned }}</p>
+          </div>
+          <i class="bi bi-ban text-secondary"></i>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md">
+      <div class="card stat-card p-2">
+        <div class="d-flex justify-content-between">
+          <div>
+            <small>Decided Cases</small>
+            <p class="mb-0">{{ decided }}</p>
+          </div>
+          <i class="bi bi-archive text-danger"></i>
+        </div>
+      </div>
+    </div>
   </div>
+  
 
   <div class="row">
 

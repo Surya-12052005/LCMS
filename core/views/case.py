@@ -39,6 +39,7 @@ class CaseListView(LoginRequiredMixin, ListView):
             total=Count('id'),
             active=Count('id', filter=Q(status='active')),
             decided=Count('id', filter=Q(status='decided')),
+            abandoned=Count('id', filter=Q(status='abandoned')),
             awaited=Count(
                 'id',
                 filter=Q(status='active') & (
