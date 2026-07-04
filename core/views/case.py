@@ -214,7 +214,6 @@ class CaseUpdateView(
     UpdateView,
 ):
     model = Case
-    success_url = reverse_lazy('case:list')
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -223,6 +222,10 @@ class CaseUpdateView(
         context['name_plural'] = self.model._meta.verbose_name_plural
 
         return context
+    
+    def get_success_url(self):
+        next_url = self.request.POST.get('next') or self.request.GET.get('next')
+        return next_url or reverse_lazy('case:list')
 
     def get_queryset(self):
         return self.request.user.cases.all()

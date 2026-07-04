@@ -21,7 +21,9 @@
             </small>
         </div>
 
-        <a href="{% url request.resolver_match.app_name|add:':list' %}" class="btn btn-outline-primary btn-sm">
+        {% url request.resolver_match.app_name|add:':list' as list_url %}
+        <a href="{{ request.GET.next|default:list_url }}"
+            class="btn btn-sm btn-outline-primary">
             <i class="bi bi-arrow-left me-1"></i>Back
         </a>
     </div>
@@ -50,8 +52,9 @@
                                 {% if object %}Update{% else %}Create{% endif %}
                             </button>
 
-                            <a href="{% url request.resolver_match.app_name|add:':list' %}"
-                            class="btn btn-sm btn-secondary">
+                            {% url request.resolver_match.app_name|add:':list' as list_url %}
+                            <a href="{{ request.GET.next|default:list_url }}"
+                                class="btn btn-sm btn-secondary">
                                 Cancel
                             </a>
                         </div>
