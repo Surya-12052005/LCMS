@@ -36,30 +36,20 @@ class CaseListView(LoginRequiredMixin, ListView):
         today = get_current_date()
 
         case_stats = self.request.user.cases.aggregate(
-            total=Count('id', distinct=True),
-            active=Count('id', filter=Q(status='active'), distinct=True),
-            decided=Count('id', filter=Q(status='decided'), distinct=True),
+            total=Count('id'),
+            active=Count('id', filter=Q(status='active')),
+            decided=Count('id', filter=Q(status='decided')),
             awaited=Count(
                 'id',
-                filter=Q(status='active')
-                & (Q(next_hearing_date__isnull=True) | Q(next_hearing_date__lt=today)),
-                distinct=True,
+                filter=Q(status='active') & (
+                    Q(next_hearing_date__isnull=True) |
+                    Q(next_hearing_date__lt=today)
+                ),
             ),
         )
 
-        total_cases = case_stats['total']
-        active_cases = case_stats['active']
-        decided_cases = case_stats['decided']
-        awaited_cases = case_stats['awaited']
+        context.update(case_stats)
 
-        context.update(
-            {
-                'total_cases': total_cases,
-                'active_cases': active_cases,
-                'decided_cases': decided_cases,
-                'awaited_cases': awaited_cases,
-            }
-        )
         return context
 
     def get_queryset(self):
