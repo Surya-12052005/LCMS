@@ -3,18 +3,23 @@
         <li class="breadcrumb-item">
             <a href="{% url 'index' %}">Home</a>
         </li>
-
-        {% if request.resolver_match.namespace %}
-            <li class="breadcrumb-item">
-                <a href="{% url 'configurations' %}">Configurations</a>
-            </li>
-            <li class="breadcrumb-item active" aria-current="page">
-                {{ name_plural|default:"Items" }}
-            </li>
-        {% else %}
-            <li class="breadcrumb-item active" aria-current="page">
-                Configurations
-            </li>
-        {% endif %}
+        {% with resolver=request.resolver_match %}
+            {% if resolver.namespace in configurations %}
+                <li class="breadcrumb-item">
+                    <a href="{% url 'configurations' %}">Configurations</a>
+                </li>
+                <li class="breadcrumb-item active" aria-current="page">
+                    {{ name_plural|default:"Items" }}
+                </li>
+            {% elif resolver.url_name == 'configurations' %}
+                <li class="breadcrumb-item active" aria-current="page">
+                    Configurations
+                </li>
+            {% else %}
+                <li class="breadcrumb-item active" aria-current="page">
+                    {{ name_plural|default:"Items" }}
+                </li>
+            {% endif %}
+        {% endwith %}
     </ol>
 </nav>
