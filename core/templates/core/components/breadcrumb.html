@@ -1,0 +1,20 @@
+<nav aria-label="breadcrumb" class="small" style="--bs-breadcrumb-divider: '>';">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="{% url 'index' %}">Home</a>
+        </li>
+
+        {% if request.resolver_match.namespace %}
+            <li class="breadcrumb-item">
+                <a href="{% url 'configurations' %}">Configurations</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+                {{ name_plural|default:"Items" }}
+            </li>
+        {% else %}
+            <li class="breadcrumb-item active" aria-current="page">
+                Configurations
+            </li>
+        {% endif %}
+    </ol>
+</nav>
