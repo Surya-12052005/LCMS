@@ -118,7 +118,7 @@
     </div>
     
     <div class="col-md">
-      <a href="{% url 'case:list' %}?status=awaited" class="text-decoration-none text-reset">
+      <a href="{% url 'case:list' %}?status=active&hearing_date__lte={{ today_date }}" class="text-decoration-none text-reset">
         <div class="card stat-card p-2">
           <div class="d-flex justify-content-between">
             <div>

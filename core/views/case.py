@@ -49,7 +49,14 @@ class CaseListView(LoginRequiredMixin, ListView):
             ),
         )
 
-        context.update(case_stats)
+        context = {
+            **case_stats,
+            'today_date': today.strftime('%Y-%m-%d'),
+        }
+
+        query_params = self.request.GET.copy()
+        query_params.pop("page", None)
+        context["query_params"] = query_params.urlencode()
 
         return context
 
