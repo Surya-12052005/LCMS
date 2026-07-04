@@ -4,6 +4,6 @@ const searchBar = document.getElementById("searchBar");
 searchToggle.addEventListener("click", () => {
     const isHidden = searchBar.classList.toggle("d-none");
 
-    searchToggle.classList.toggle("btn-primary", !isHidden);
-    searchToggle.classList.toggle("btn-outline-primary", isHidden);
+    // Active when search bar is visible
+    searchToggle.classList.toggle("active", !isHidden);
 });
