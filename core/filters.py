@@ -1,5 +1,8 @@
-import django_filters
+from django.db.models import Q
 from django import forms
+
+import django_filters
+
 from core.models import (
     HearingPurpose,
     Court,
@@ -7,17 +10,24 @@ from core.models import (
     ExpenseType,
     PoliceStation,
     ClientSide,
+    Client,
+    Advocate,
 )
 
+
+
 class BaseNameStatusFilter(django_filters.FilterSet):
-    name = django_filters.CharFilter(
-        lookup_expr="icontains",
+    # Override in subclasses
+    search_fields = ("name",)
+
+    search = django_filters.CharFilter(
+        method="filter_search",
         label="",
         widget=forms.TextInput(
             attrs={
                 "class": "form-control form-control-sm",
-                "placeholder": "Search name",
-                "style": "width: 250px",
+                "placeholder": "Search",
+                # "style": "width: 250px",
             }
         ),
     )
@@ -39,6 +49,17 @@ class BaseNameStatusFilter(django_filters.FilterSet):
         ),
     )
 
+    def filter_search(self, queryset, name, value):
+        if not value:
+            return queryset
+
+        query = Q()
+
+        for field in self.search_fields:
+            query |= Q(**{f"{field}__icontains": value})
+
+        return queryset.filter(query).distinct()
+
     def filter_status(self, queryset, name, value):
         if value == "active":
             return queryset.filter(**{name: True})
@@ -50,34 +71,59 @@ class BaseNameStatusFilter(django_filters.FilterSet):
 class HearingPurposesFilter(BaseNameStatusFilter):
     class Meta:
         model = HearingPurpose
-        fields = []
+        fields = ["search", "status"]
 
 
 class CourtFilter(BaseNameStatusFilter):
     class Meta:
         model = Court
-        fields = []
+        fields = ["search", "status"]
 
 
 class CaseTypeFilter(BaseNameStatusFilter):
     class Meta:
         model = CaseType
-        fields = []
+        fields = ["search", "status"]
 
 
 class ExpenseTypeFilter(BaseNameStatusFilter):
     class Meta:
         model = ExpenseType
-        fields = []
+        fields = ["search", "status"]
 
 
 class PoliceStationFilter(BaseNameStatusFilter):
     class Meta:
         model = PoliceStation
-        fields = []
+        fields = ["search", "status"]
 
 
 class ClientSideFilter(BaseNameStatusFilter):
     class Meta:
         model = ClientSide
-        fields = []
+        fields = ["search", "status"]
+
+
+class ClientFilter(BaseNameStatusFilter):
+    search_fields = (
+        "name",
+        "phone",
+        "email",
+        "referred_person",
+    )
+        
+    class Meta:
+        model = Client
+        fields = ["search", "status"]
+
+
+class AdvocateFilter(BaseNameStatusFilter):
+    search_fields = (
+        "name",
+        "phone",
+        "email",
+    )
+
+    class Meta:
+        model = Advocate
+        fields = ["search", "status"]

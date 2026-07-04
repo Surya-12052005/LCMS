@@ -1,10 +1,12 @@
 from core.forms import AdvocateForm
+from core.filters import AdvocateFilter
 from core.models import Advocate
 from core.views.base import CreateView, DeleteView, ListView, UpdateView
 
 
 class AdvocateListView(ListView):
     model = Advocate
+    filterset_class = AdvocateFilter
     icon = 'people'
 
 
