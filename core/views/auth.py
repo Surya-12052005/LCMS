@@ -24,13 +24,23 @@ def index(request):
 
     court_wise_counts = (
         Court.objects.filter(user=user, is_active=True)
-        .annotate(case_count=Count('cases'))
+        .annotate(
+            case_count=Count(
+                'cases',
+                filter=Q(cases__status='active')
+            )
+        )
         .order_by('name')
     )
 
     case_type_wise_counts = (
         CaseType.objects.filter(user=user, is_active=True)
-        .annotate(case_count=Count('cases'))
+        .annotate(
+            case_count=Count(
+                'cases',
+                filter=Q(cases__status='active')
+            )
+        )
         .order_by('name')
     )
 
@@ -49,8 +59,6 @@ def index(request):
 
     context = {
         **case_stats,
-        'today_count': case_stats['today'],
-        'tomorrow_count': case_stats['tomorrow'],
         'today_date': today.strftime('%Y-%m-%d'),
         'tomorrow_date': tomorrow.strftime('%Y-%m-%d'),
         'court_wise_counts': court_wise_counts,
