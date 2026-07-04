@@ -115,6 +115,7 @@ class ListView(
     def get_stats(self):
         qs = self.get_queryset()
         return qs.aggregate(
+            total=Count('id'),
             active=Count('id', filter=Q(is_active=True)),
             inactive=Count('id', filter=Q(is_active=False)),
         )

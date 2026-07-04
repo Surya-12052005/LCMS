@@ -32,48 +32,18 @@
     <div class="row g-3 mb-4">
 
         <div class="col-md-3">
-            <div class="card shadow-sm rounded-end border-0">
-                <div class="card-body d-flex align-items-center p-0">
-                    <div class="bg-primary text-white rounded-start p-3 me-3">
-                        <i class="bi bi-{{ icon|default:'question-lg' }} fs-5"></i>
-                    </div>
-                    <div>
-                        <p class="fw-bold mb-0">Total</p>
-                        <p class="mb-0">{{ paginator.count }}</p>
-                    </div>
-                </div>
-            </div>
+            {% include 'core/components/topcard.html' with color='primary' icon=icon title='Total' value=stats.total %}
         </div>
 
         {% if stats.active is not None %}
         <div class="col-md-3">
-            <div class="card shadow-sm rounded-end border-0">
-                <div class="card-body d-flex align-items-center p-0">
-                    <div class="bg-success text-white rounded-start p-3 me-3">
-                        <i class="bi bi-check-square fs-5"></i>
-                    </div>
-                    <div>
-                        <p class="fw-bold mb-0">Active</p>
-                        <p class="mb-0">{{ stats.active }}</p>
-                    </div>
-                </div>
-            </div>
+            {% include 'core/components/topcard.html' with color='success' icon='check-square' title='Active' value=stats.active %}
         </div>
         {% endif %}
 
         {% if stats.inactive is not None %}
         <div class="col-md-3">
-            <div class="card shadow-sm rounded-end border-0">
-                <div class="card-body d-flex align-items-center p-0">
-                    <div class="bg-danger text-white rounded-start p-3 me-3">
-                        <i class="bi bi-x-square fs-5"></i>
-                    </div>
-                    <div>
-                        <p class="fw-bold mb-0">Inactive</p>
-                        <p class="mb-0">{{ stats.inactive }}</p>
-                    </div>
-                </div>
-            </div>
+            {% include 'core/components/topcard.html' with color='danger' icon='x-square' title='Inactive' value=stats.inactive %}
         </div>
         {% endif %}
 
@@ -361,6 +331,6 @@ document.querySelectorAll('.data-row').forEach(function(row) {
 {% endblock %}
 
 {% block js %}
-<script src="{% static 'core/js/dashboard.js' %}"></script>
+<script src="{% static 'core/js/base_layout.js' %}"></script>
 <script src="{% static 'core/js/form-submit-button-disabler.js' %}"></script>
 {% endblock %}
