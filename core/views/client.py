@@ -9,6 +9,30 @@ class ClientListView(ListView):
     filterset_class = ClientFilter
     icon = 'file-person'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['table'] = {
+            'cols': [
+                'Name', 
+                'Phone',
+                'Email',
+                'Address',
+                'Referred By',
+                'Status'
+            ],
+            'fields': [
+                'name',
+                'phone',
+                'email',
+                'address',
+                'referred_person', 
+                'is_active'
+            ]
+        }
+
+        return context
+
 
 class ClientCreateView(CreateView):
     model = Client
