@@ -5,7 +5,7 @@ from core.views.base import CreateView, DeleteView, ListView, UpdateView
 
 class HearingListView(ListView):
     model = Hearing
-    icon = 'calendar-event'
+    icon = 'calendar3-event'
 
     def get_stats(self):
         return {}
