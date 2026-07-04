@@ -38,12 +38,12 @@ Dashboard
 
         <!-- Awaited -->
         <div class="col-md">
-            {% include 'core/components/topcard.html' with link='case:list' query='hearing_date__lt='|add:today_date color='warning' icon='clock' title="Awaited" value=awaited %}
+            {% include 'core/components/topcard.html' with link='case:list' query='status=awaited' color='warning' icon='clock' title="Awaited" value=awaited %}
         </div>
 
         <!-- Abandoned -->
         <div class="col-md">
-            {% include 'core/components/topcard.html' with link='case:list' query='hearing_date__lt='|add:today_date color='secondary' icon='ban' title="Abandoned" value=abandoned %}
+            {% include 'core/components/topcard.html' with link='case:list' query='status=abandoned' color='secondary' icon='ban' title="Abandoned" value=abandoned %}
         </div>
 
         <!-- Decided -->
