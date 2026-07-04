@@ -11,6 +11,12 @@
         line-height: 1;
         border-radius: 0.2rem;
     }
+
+    .table-responsive thead th {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
 </style>
 {% endblock %}
 
@@ -54,42 +60,64 @@
 
         <!-- Left Section -->
         <div class="col-lg-9">
+            <div class="container-fluid bg-white shadow-sm rounded mb-3 p-2">
+                
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <a href="{% url request.resolver_match.app_name|add:':list' %}"
+                        class="btn btn-sm btn-light border {% if not request.GET.status %}active{% endif %}">
+                            <small>All</small>
+                        </a>
 
+                        <a href="{% url request.resolver_match.app_name|add:':list' %}?status=active"
+                        class="btn btn-sm btn-light border {% if request.GET.status == 'active' %}active{% endif %}">
+                            <small>Active</small>
+                        </a>
+
+                        <a href="{% url request.resolver_match.app_name|add:':list' %}?status=inactive"
+                        class="btn btn-sm btn-light border {% if request.GET.status == 'inactive' %}active{% endif %}">
+                            <small>Inactive</small>
+                        </a>
+                    </div>
+                    <div>
+                        <a href="{% url request.resolver_match.app_name|add:':create' %}" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" data-bs-title="Create"><i class="bi bi-plus-lg"></i></a>
+                        <button type="button" class="btn btn-sm {% if request.GET.name %}btn-primary{% else %}btn-outline-primary{% endif %}" id="searchToggle" data-bs-toggle="tooltip" data-bs-title="Search"><i class="bi bi-search"></i></button>
+                        <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" data-bs-title="Sort"><i class="bi bi-sort-alpha-down"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" data-bs-title="Print"><i class="bi bi-printer"></i></a>
+                        <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" data-bs-title="Download CSV"><i class="bi bi-download"></i></a>
+                    </div>
+                </div>
+                <div id="searchBar" class="border-top pt-2 mt-2 {% if not request.GET.name %}d-none{% endif %}">
+                    <form method="get" class="row g-2 align-items-center">
+
+                        <div class="col d-flex gap-2">
+                            {{ filter.form.name }}
+                            <!-- {{ filter.form.status }} -->
+                        </div>
+
+                        <div class="col-auto">
+                            <button type="submit" data-submitting-text="Searching..." class="btn btn-sm btn-outline-primary">
+                                Search
+                            </button>
+
+                            {% if request.GET.name %}
+                            <a href="{% url request.resolver_match.app_name|add:':list' %}" class="btn btn-sm btn-outline-danger">Clear</a>
+                            {% endif %}
+
+                            <!-- <button type="button"
+                                    class="btn btn-sm border"
+                                    id="closeSearch">
+                                <i class="bi bi-x-lg"></i>
+                            </button> -->
+                        </div>
+
+                    </form>
+                </div>
+            </div>
             <div class="card border-0 shadow-sm">
 
-                <!-- Filters
-                <div class="card-header bg-white border-0 py-3">
-
-                    <div class="row g-2">
-
-                        <div class="col-md-4">
-                            <input type="text" class="form-control" placeholder="Search hearing purposes...">
-                        </div>
-
-                        <div class="col-md-2">
-                            <select class="form-select">
-                                <option>All Status</option>
-                                <option>Active</option>
-                                <option>Inactive</option>
-                            </select>
-                        </div>
-
-                        <div class="col-md-4">
-                            <input type="text" class="form-control" value="01 May 2025 - 31 May 2025">
-                        </div>
-
-                        <div class="col-md-2 text-end">
-                            <button class="btn btn-outline-secondary w-100">
-                                Export
-                            </button>
-                        </div>
-
-                    </div>
-
-                </div> -->
-
                 <!-- Table -->
-                <div class="card-body table-responsive p-0">
+                <div class="card-body table-responsive p-0" style="max-height:400px; overflow-y:auto;">
                     <table class="table table-sm table-bordered table-hover align-middle mb-0">
 
                         <thead class="table-dark">
@@ -327,6 +355,18 @@ document.querySelectorAll('.data-row').forEach(function(row) {
     document.getElementById('active-percentage').innerText = activePercent.toFixed(1) + ' %';
     document.getElementById('inactive-percentage').innerText = inactivePercent.toFixed(1) + ' %';
 </script> -->
+
+<script>
+const searchToggle = document.getElementById("searchToggle");
+const searchBar = document.getElementById("searchBar");
+
+searchToggle.addEventListener("click", () => {
+    const isHidden = searchBar.classList.toggle("d-none");
+
+    searchToggle.classList.toggle("btn-primary", !isHidden);
+    searchToggle.classList.toggle("btn-outline-primary", isHidden);
+});
+</script>
 
 {% endblock %}
 
