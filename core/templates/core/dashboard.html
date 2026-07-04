@@ -18,37 +18,37 @@ Dashboard
     <div class="row g-3 mb-4">
         <!-- Total Case -->
         <div class="col-md">
-            {% include 'core/components/topcard.html' with link='case:list' color='dark' icon='folder' title='Total Cases' value=total %}
+            {% include 'core/components/topcard.html' with link='case:list' color='dark' icon='briefcase' title='Total Cases' value=total %}
         </div>
 
         <!-- Active -->
         <div class="col-md">
-            {% include 'core/components/topcard.html' with link='case:list' query='status=active' color='success' icon='folder' title="Active" value=active %}
+            {% include 'core/components/topcard.html' with link='case:list' query='status=active' color='success' icon='check-square' title="Active" value=active %}
         </div>
 
         <!-- Today's -->
         <div class="col-md">
-            {% include 'core/components/topcard.html' with link='case:list' query='hearing_date='|add:today_date color='primary' icon='folder' title="Today's" value=today %}
+            {% include 'core/components/topcard.html' with link='case:list' query='hearing_date='|add:today_date color='primary' icon='calendar3-event' title="Today's" value=today %}
         </div>
 
         <!-- Tomorrow's -->
         <div class="col-md">
-            {% include 'core/components/topcard.html' with link='case:list' query='hearing_date='|add:tomorrow_date color='info' icon='folder' title="Tomorrow's" value=tomorrow %}
+            {% include 'core/components/topcard.html' with link='case:list' query='hearing_date='|add:tomorrow_date color='info' icon='calendar3-event' title="Tomorrow's" value=tomorrow %}
         </div>
 
         <!-- Awaited -->
         <div class="col-md">
-            {% include 'core/components/topcard.html' with link='case:list' query='hearing_date__lt='|add:today_date color='warning' icon='folder' title="Awaited" value=awaited %}
+            {% include 'core/components/topcard.html' with link='case:list' query='hearing_date__lt='|add:today_date color='warning' icon='clock' title="Awaited" value=awaited %}
         </div>
 
         <!-- Abandoned -->
         <div class="col-md">
-            {% include 'core/components/topcard.html' with link='case:list' query='hearing_date__lt='|add:today_date color='secondary' icon='folder' title="Abandoned" value=abandoned %}
+            {% include 'core/components/topcard.html' with link='case:list' query='hearing_date__lt='|add:today_date color='secondary' icon='ban' title="Abandoned" value=abandoned %}
         </div>
 
         <!-- Decided -->
         <div class="col-md">
-            {% include 'core/components/topcard.html' with link='case:list' query='status=decided' color='danger' icon='folder' title="Decided" value=decided %}
+            {% include 'core/components/topcard.html' with link='case:list' query='status=decided' color='danger' icon='archive' title="Decided" value=decided %}
         </div>
 
 
