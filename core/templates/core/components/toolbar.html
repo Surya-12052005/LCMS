@@ -7,15 +7,19 @@
                 <small>All</small>
             </a>
 
+            {% if stats.active is not None %}
             <a href="{% url request.resolver_match.app_name|add:':list' %}?status=active"
             class="btn btn-sm btn-light border {% if request.GET.status == 'active' %}active{% endif %}">
                 <small>Active</small>
             </a>
+            {% endif %}
 
+            {% if stats.inactive is not None %}
             <a href="{% url request.resolver_match.app_name|add:':list' %}?status=inactive"
             class="btn btn-sm btn-light border {% if request.GET.status == 'inactive' %}active{% endif %}">
                 <small>Inactive</small>
             </a>
+            {% endif %}
         </div>
         <div>
             <a href="{% url request.resolver_match.app_name|add:':create' %}" class="btn btn-sm btn-light border" data-bs-toggle="tooltip" data-bs-title="Create"><i class="bi bi-plus-lg"></i></a>
