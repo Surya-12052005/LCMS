@@ -9,6 +9,28 @@ class AdvocateListView(ListView):
     filterset_class = AdvocateFilter
     icon = 'people'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['table'] = {
+            'cols': [
+                'Name', 
+                'Phone',
+                'Email',
+                'Address',
+                'Status'
+            ],
+            'fields': [
+                'name',
+                'phone',
+                'email',
+                'address',
+                'is_active'
+            ]
+        }
+
+        return context
+
 
 class AdvocateCreateView(CreateView):
     model = Advocate
