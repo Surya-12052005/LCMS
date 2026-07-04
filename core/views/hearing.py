@@ -10,6 +10,26 @@ class HearingListView(ListView):
     def get_stats(self):
         return {}
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context['table'] = {
+            'cols': [
+                'Case', 
+                'Hearing Date',
+                'Purpose',
+                'Notes',
+            ],
+            'fields': [
+                'case',
+                'hearing_date',
+                'purpose_text',
+                'notes',
+            ]
+        }
+
+        return context
+
     def get_queryset(self):
         return Hearing.objects.filter(user=self.request.user).select_related(
             'case',
