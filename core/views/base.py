@@ -131,6 +131,10 @@ class ListView(
         if self.filterset_class:
             context["filter"] = self.filterset
 
+        query_params = self.request.GET.copy()
+        query_params.pop("page", None)
+        context["query_params"] = query_params.urlencode()
+
         return context
     
     def get_queryset(self):
