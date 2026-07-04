@@ -112,8 +112,11 @@ class ListView(
 ):
     paginate_by = settings.DEFAULT_PAGINATE_BY
 
+    filterset_class = None
+
     def get_stats(self):
-        qs = self.get_queryset()
+        qs = super().get_queryset()
+        
         return qs.aggregate(
             total=Count('id'),
             active=Count('id', filter=Q(is_active=True)),
@@ -122,8 +125,26 @@ class ListView(
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
+
         context['stats'] = self.get_stats()
+
+        if self.filterset_class:
+            context["filter"] = self.filterset
+
         return context
+    
+    def get_queryset(self):
+        queryset = super().get_queryset()
+
+        if self.filterset_class:
+            self.filterset = self.filterset_class(
+                data=self.request.GET or None,
+                queryset=queryset,
+                request=self.request,
+            )
+            return self.filterset.qs
+
+        return queryset
 
 
 class CreateView(

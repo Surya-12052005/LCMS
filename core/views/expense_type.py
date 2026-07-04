@@ -1,10 +1,12 @@
 from core.forms import ExpenseTypeForm
+from core.filters import ExpenseTypeFilter
 from core.models import ExpenseType
 from core.views.base import CreateView, DeleteView, ListView, UpdateView
 
 
 class ExpenseTypeListView(ListView):
     model = ExpenseType
+    filterset_class = ExpenseTypeFilter
     icon = 'tag'
 
 
