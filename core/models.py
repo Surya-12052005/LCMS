@@ -647,7 +647,7 @@ class Hearing(models.Model):
         verbose_name_plural = 'Hearings'
 
     def __str__(self):
-        return f'{self.case.case_number} - {self.hearing_date} - {self.purpose.name}'
+        return f'{self.case.case_number} - {self.hearing_date} - {self.purpose_text}'
 
 
 # ---------------------------------------------------------------------------
