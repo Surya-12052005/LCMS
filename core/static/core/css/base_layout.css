@@ -62,6 +62,15 @@
     max-width: 70px;
 }
 
+/* Completely hidden */
+#sidebar.hidden {
+    width: 0;
+    min-width: 0;
+    overflow: hidden;
+    padding: 0;
+    border: none;
+}
+
 /* Hide text labels and logo */
 #sidebar.collapsed .logo-text,
 #sidebar.collapsed .list-group-item span {

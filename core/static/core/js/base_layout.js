@@ -1,30 +1,111 @@
-const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
-const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
-
 document.addEventListener("DOMContentLoaded", function () {
-    const sidebarToggle = document.getElementById("sidebarToggle");
+
+    // Bootstrap tooltips
+    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+        new bootstrap.Tooltip(el);
+    });
+
     const sidebar = document.getElementById("sidebar");
+    const toggle = document.getElementById("sidebarToggle");
 
-    if (sidebarToggle && sidebar) {
-        const toggleIcon = sidebarToggle.querySelector("i");
+    if (!sidebar || !toggle) return;
 
-        if (sidebar.classList.contains("collapsed")) {
-            toggleIcon.classList.remove("bi-arrow-bar-left");
-            toggleIcon.classList.add("bi-arrow-bar-right");
+    const icon = toggle.querySelector("i");
+
+    // -------------------------
+    // Restore saved state
+    // -------------------------
+
+    const state = localStorage.getItem("sidebarStatus") || "expanded";
+
+    sidebar.classList.remove("collapsed", "hidden");
+
+    switch (state) {
+        case "collapsed":
+            sidebar.classList.add("collapsed");
+            break;
+
+        case "hidden":
+            sidebar.classList.add("hidden");
+            break;
+    }
+
+    updateIcon();
+
+    // -------------------------
+    // Toggle click
+    // -------------------------
+
+    toggle.addEventListener("click", function () {
+
+        if (!sidebar.classList.contains("collapsed") &&
+            !sidebar.classList.contains("hidden")) {
+
+            // Expanded -> Collapsed
+            sidebar.classList.add("collapsed");
+            localStorage.setItem("sidebarStatus", "collapsed");
+
+        }
+        else if (sidebar.classList.contains("collapsed")) {
+
+            // Determine where we came from
+            const previous = localStorage.getItem("sidebarPrevious") || "expanded";
+
+            if (previous === "hidden") {
+                // Collapsed -> Expanded
+                sidebar.classList.remove("collapsed");
+                localStorage.setItem("sidebarStatus", "expanded");
+                localStorage.setItem("sidebarPrevious", "expanded");
+            } else {
+                // Collapsed -> Hidden
+                sidebar.classList.remove("collapsed");
+                sidebar.classList.add("hidden");
+                localStorage.setItem("sidebarStatus", "hidden");
+                localStorage.setItem("sidebarPrevious", "hidden");
+            }
+
+        }
+        else {
+
+            // Hidden -> Collapsed
+            sidebar.classList.remove("hidden");
+            sidebar.classList.add("collapsed");
+            localStorage.setItem("sidebarStatus", "collapsed");
+            localStorage.setItem("sidebarPrevious", "hidden");
+
         }
 
-        sidebarToggle.addEventListener("click", function () {
-            sidebar.classList.toggle("collapsed");
+        updateIcon();
 
-            if (sidebar.classList.contains("collapsed")) {
-                toggleIcon.classList.remove("bi-arrow-bar-left");
-                toggleIcon.classList.add("bi-arrow-bar-right");
-                localStorage.setItem("sidebarStatus", "collapsed");
-            } else {
-                toggleIcon.classList.remove("bi-arrow-bar-right");
-                toggleIcon.classList.add("bi-arrow-bar-left");
-                localStorage.setItem("sidebarStatus", "expanded");
-            }
-        });
+    });
+
+    // -------------------------
+    // Update button icon
+    // -------------------------
+
+    function updateIcon() {
+
+        icon.className = "fs-5 bi";
+
+        if (sidebar.classList.contains("hidden")) {
+
+            // Sidebar hidden
+            icon.classList.add("bi-arrow-right-circle");
+
+        }
+        else if (sidebar.classList.contains("collapsed")) {
+
+            // Icons only
+            icon.classList.add("bi-layout-sidebar-inset");
+
+        }
+        else {
+
+            // Fully expanded
+            icon.classList.add("bi-layout-sidebar");
+
+        }
+
     }
+
 });
