@@ -1,6 +1,7 @@
 from core.forms import ClientForm
 from core.filters import ClientFilter
 from core.models import Client
+from django.db.models import Count
 from core.views.base import CreateView, DeleteView, ListView, UpdateView
 
 
@@ -19,6 +20,7 @@ class ClientListView(ListView):
                 'Email',
                 'Address',
                 'Referred By',
+                'Case Count',
                 'Status'
             ],
             'fields': [
@@ -26,12 +28,17 @@ class ClientListView(ListView):
                 'phone',
                 'email',
                 'address',
-                'referred_person', 
+                'referred_person',
+                'case_count', 
                 'is_active'
             ]
         }
 
         return context
+    
+    def get_queryset(self):
+        qs = super().get_queryset()
+        return qs.annotate(case_count=Count("cases"))
 
 
 class ClientCreateView(CreateView):
