@@ -158,6 +158,8 @@ class CaseListView(LoginRequiredMixin, ListView):
         hearing_date = self.request.GET.get('hearing_date')
         status = self.request.GET.get('status')
         hearing_date__lt = self.request.GET.get('hearing_date__lt')
+        client_id = self.request.GET.get('client_id')
+        advocate_id = self.request.GET.get('advocate_id')
 
         if hearing_date__lt:
             queryset = queryset.filter(
@@ -173,6 +175,12 @@ class CaseListView(LoginRequiredMixin, ListView):
 
         if status:
             queryset = queryset.filter(status=status)
+
+        if client_id:
+            queryset = queryset.filter(client_id=client_id)
+
+        if advocate_id:
+            queryset = queryset.filter(advocate_id=advocate_id)
 
         return queryset.order_by(
             F('next_hearing_date').asc(nulls_last=True),

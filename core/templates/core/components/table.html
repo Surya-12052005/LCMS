@@ -11,7 +11,11 @@
                     <th class="text-center" style="width:50px">S. No.</th>
 
                     {% for col in table.cols %}
-                        <th>{{ col }}</th>
+                        {% if col == 'Case Count' %}
+                            <th class="text-center">{{ col }}</th>
+                        {% else %}
+                            <th>{{ col }}</th>
+                        {% endif %}
                     {% endfor %}
 
                     <th class="text-center" style="width:80px">Action</th>
@@ -25,14 +29,22 @@
                     <td class="text-center">{{ page_obj.start_index|add:forloop.counter0 }}</td>
                     
                     {% for field in table.fields %}
-                        {% if field != "is_active" %}
-                            <td>{{ object|attr:field }}</td>
-                        {% else %}
+                        {% if field == "case_count" %}
+                            <td class="text-center">
+                                <a href="{% url 'case:list' %}?{% if request.resolver_match.app_name == 'client' %}client_id{% else %}advocate_id{% endif %}={{ object.pk }}"
+                                    class="text-decoration-none"
+                                >
+                                    {{ object.case_count }}
+                                </a>
+                            </td>
+                        {% elif field == "is_active" %}
                             {% if object.is_active %}
                                 <td><span class="badge text-bg-success">Active</span></td>
                             {% else %}
                                 <td><span class="badge text-bg-danger">Inactive</span></td>
                             {% endif %}
+                        {% else %}
+                            <td>{{ object|attr:field }}</td>
                         {% endif %}
                     {% endfor %}
 
