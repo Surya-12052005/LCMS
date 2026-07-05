@@ -16,25 +16,26 @@ Including another URLconf
 """
 
 from django.conf import settings
-from django.contrib import admin
 from django.urls import include, path
 
-# ---------------------------------------------------------------------------
-# Admin branding
-# ---------------------------------------------------------------------------
-admin.site.site_header = 'Legal Case Management System'
-admin.site.site_title = 'LCMS'
-admin.site.index_title = 'Dashboard'
 
 urlpatterns = [
     path('', include('core.urls')),
-    path('admin/', admin.site.urls),
     path("select2/", include("django_select2.urls")),
 ]
 
 if settings.DEBUG:
+    from django.contrib import admin
     from debug_toolbar.toolbar import debug_toolbar_urls
 
-    urlpatterns = [
-        *urlpatterns,
-    ] + debug_toolbar_urls()
+    # ---------------------------------------------------------------------------
+    # Admin branding
+    # ---------------------------------------------------------------------------
+    admin.site.site_header = 'Legal Case Management System'
+    admin.site.site_title = 'LCMS'
+    admin.site.index_title = 'Dashboard'
+
+    urlpatterns += [
+        path("admin/", admin.site.urls),
+        *debug_toolbar_urls(),
+    ]
