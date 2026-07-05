@@ -3,6 +3,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import IntegrityError
 from django.db.models import Count, Q
 from django.urls import reverse_lazy
+from django.shortcuts import redirect
 from django.views.generic import (
     CreateView as DjangoCreateView,
 )
@@ -181,4 +182,6 @@ class DeleteView(
     SuccessUrlMixin,
     DjangoDeleteView,
 ):
-    pass
+    
+    def get(self, request, *args, **kwargs):
+        return redirect(self.get_success_url())
