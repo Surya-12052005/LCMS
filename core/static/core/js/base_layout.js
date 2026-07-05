@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", () => {
 
     // Bootstrap tooltips
     document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
@@ -10,102 +10,56 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!sidebar || !toggle) return;
 
-    const icon = toggle.querySelector("i");
+    // State machine
+    const STATES = ["expanded", "collapsed", "hidden"];
 
-    // -------------------------
-    // Restore saved state
-    // -------------------------
+    let state = localStorage.getItem("sidebarState") || "expanded";
 
-    const state = localStorage.getItem("sidebarStatus") || "expanded";
+    // Direction:
+    // 1 = Expanded -> Hidden
+    // -1 = Hidden -> Expanded
+    let direction = Number(localStorage.getItem("sidebarDirection")) || 1;
 
-    sidebar.classList.remove("collapsed", "hidden");
+    applyState(state);
 
-    switch (state) {
-        case "collapsed":
-            sidebar.classList.add("collapsed");
-            break;
+    toggle.addEventListener("click", () => {
 
-        case "hidden":
-            sidebar.classList.add("hidden");
-            break;
-    }
+        let index = STATES.indexOf(state);
 
-    updateIcon();
+        index += direction;
 
-    // -------------------------
-    // Toggle click
-    // -------------------------
-
-    toggle.addEventListener("click", function () {
-
-        if (!sidebar.classList.contains("collapsed") &&
-            !sidebar.classList.contains("hidden")) {
-
-            // Expanded -> Collapsed
-            sidebar.classList.add("collapsed");
-            localStorage.setItem("sidebarStatus", "collapsed");
-
-        }
-        else if (sidebar.classList.contains("collapsed")) {
-
-            // Determine where we came from
-            const previous = localStorage.getItem("sidebarPrevious") || "expanded";
-
-            if (previous === "hidden") {
-                // Collapsed -> Expanded
-                sidebar.classList.remove("collapsed");
-                localStorage.setItem("sidebarStatus", "expanded");
-                localStorage.setItem("sidebarPrevious", "expanded");
-            } else {
-                // Collapsed -> Hidden
-                sidebar.classList.remove("collapsed");
-                sidebar.classList.add("hidden");
-                localStorage.setItem("sidebarStatus", "hidden");
-                localStorage.setItem("sidebarPrevious", "hidden");
-            }
-
-        }
-        else {
-
-            // Hidden -> Collapsed
-            sidebar.classList.remove("hidden");
-            sidebar.classList.add("collapsed");
-            localStorage.setItem("sidebarStatus", "collapsed");
-            localStorage.setItem("sidebarPrevious", "hidden");
-
+        if (index >= STATES.length) {
+            index = STATES.length - 2; // collapsed
+            direction = -1;
         }
 
-        updateIcon();
+        if (index < 0) {
+            index = 1; // collapsed
+            direction = 1;
+        }
+
+        state = STATES[index];
+
+        localStorage.setItem("sidebarState", state);
+        localStorage.setItem("sidebarDirection", direction);
+
+        applyState(state);
 
     });
 
-    // -------------------------
-    // Update button icon
-    // -------------------------
+    function applyState(state) {
 
-    function updateIcon() {
+        sidebar.classList.remove("collapsed", "hidden");
 
-        icon.className = "fs-5 bi";
+        switch (state) {
 
-        if (sidebar.classList.contains("hidden")) {
+            case "collapsed":
+                sidebar.classList.add("collapsed");
+                break;
 
-            // Sidebar hidden
-            icon.classList.add("bi-arrow-right-circle");
-
+            case "hidden":
+                sidebar.classList.add("hidden");
+                break;
         }
-        else if (sidebar.classList.contains("collapsed")) {
-
-            // Icons only
-            icon.classList.add("bi-layout-sidebar-inset");
-
-        }
-        else {
-
-            // Fully expanded
-            icon.classList.add("bi-layout-sidebar");
-
-        }
-
     }
-
 });
