@@ -31,7 +31,7 @@
                     {% for field in table.fields %}
                         {% if field == "case_count" %}
                             <td class="text-center">
-                                <a href="{% url 'case:list' %}?{% if request.resolver_match.app_name == 'client' %}client_id{% else %}advocate_id{% endif %}={{ object.pk }}"
+                                <a href="{% url 'case:list' %}?{{ name|lower|cut:' '|add:'_id' }}={{ object.pk }}"
                                     class="text-decoration-none"
                                 >
                                     {{ object.case_count }}

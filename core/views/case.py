@@ -161,6 +161,12 @@ class CaseListView(LoginRequiredMixin, ListView):
         client_id = self.request.GET.get('client_id')
         advocate_id = self.request.GET.get('advocate_id')
 
+        court_id = self.request.GET.get('court_id')
+        casetype_id = self.request.GET.get('casetype_id')
+        policestation_id = self.request.GET.get('policestation_id')
+        clientside_id = self.request.GET.get('clientside_id')
+
+
         if hearing_date__lt:
             queryset = queryset.filter(
                 Q(status='active')
@@ -181,6 +187,18 @@ class CaseListView(LoginRequiredMixin, ListView):
 
         if advocate_id:
             queryset = queryset.filter(advocate_id=advocate_id)
+
+        if court_id:
+            queryset = queryset.filter(court_id=court_id)
+
+        if casetype_id:
+            queryset = queryset.filter(case_type_id=casetype_id)
+
+        if policestation_id:
+            queryset = queryset.filter(police_station_id=policestation_id)
+
+        if clientside_id:
+            queryset = queryset.filter(client_side_id=clientside_id)
 
         return queryset.order_by(
             F('next_hearing_date').asc(nulls_last=True),
