@@ -1,13 +1,27 @@
-document.querySelectorAll("form").forEach(form => {
-    form.addEventListener("submit", function () {
-        const submitBtn = this.querySelector('button[type="submit"]');
+function initializeSubmitButtons(container = document) {
+    container.querySelectorAll("form").forEach(form => {
 
-        if (!submitBtn) return;
+        if (form.dataset.submitInitialized) {
+            return;
+        }
 
-        const submittingText =
-            submitBtn.dataset.submittingText || "Submitting...";
+        form.dataset.submitInitialized = "true";
 
-        submitBtn.disabled = true;
-        submitBtn.textContent = submittingText;
+        form.addEventListener("submit", function () {
+
+            const submitBtn = this.querySelector('button[type="submit"]');
+
+            if (!submitBtn) return;
+
+            submitBtn.disabled = true;
+            submitBtn.textContent =
+                submitBtn.dataset.submittingText || "Submitting...";
+
+        });
+
     });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    initializeSubmitButtons();
 });
