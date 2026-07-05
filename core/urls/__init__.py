@@ -6,7 +6,10 @@ urlpatterns = [
     path('', auth.index, name='index'),
     path('login/', auth.CustomLoginView.as_view(), name='login'),
     path('logout/', auth.CustomLogoutView.as_view(), name='logout'),
-    path('signup/', auth.SignUpView.as_view(), name='signup'),
+
+    # Signup is intentionally disabled.
+    # path('signup/', auth.SignUpView.as_view(), name='signup'),
+    
     path('cases/', include('core.urls.case')),
     path('clients/', include('core.urls.client')),
     path('advocates/', include('core.urls.advocate')),
