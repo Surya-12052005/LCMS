@@ -3,12 +3,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const modalElement = document.getElementById("formModal");
     const modal = new bootstrap.Modal(modalElement);
 
+    let activeButton = null;
+    
     // Open modal and load form
     document.querySelectorAll("[data-url]").forEach(button => {
 
         button.addEventListener("click", function (e) {
 
             e.preventDefault();
+
+            if (activeButton) return;
+
+            activeButton = e.currentTarget;
+            activeButton.disabled = true;
 
             document.getElementById("formModalLabel").textContent = this.dataset.name;
 
@@ -19,16 +26,28 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.getElementById("modal-body").innerHTML = html;
 
                     initializeSubmitButtons(document.getElementById("modal-body"));
-
+                    
                     bindForm();
 
                     modal.show();
 
                 })
-                .catch(error => console.error(error));
+                .catch(error => {
+                    console.error(error);
+
+                    activeButton.disabled = false;
+                    activeButton = null;
+                });
 
         });
 
+    });
+
+    modalElement.addEventListener("hidden.bs.modal", function () {
+        if (activeButton) {
+            activeButton.disabled = false;
+            activeButton = null;
+        }
     });
 
     function bindForm() {
