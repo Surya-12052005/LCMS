@@ -304,6 +304,9 @@ class ClientForm(forms.ModelForm):
     class Meta:
         model = Client
         exclude = ['user']
+        labels = {
+            "is_active": "Active",
+        }
         widgets = {
             'address': forms.Textarea(attrs={'rows': 3}),
         }
@@ -317,6 +320,9 @@ class AdvocateForm(forms.ModelForm):
     class Meta:
         model = Advocate
         exclude = ['user']
+        labels = {
+            "is_active": "Active",
+        }
         widgets = {
             'address': forms.Textarea(attrs={'rows': 3}),
         }
@@ -386,33 +392,51 @@ class HearingPurposeForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = HearingPurpose
         exclude = ['user']
+        labels = {
+            "is_active": "Active",
+        }
 
 
 class CourtForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = Court
         exclude = ['user']
+        labels = {
+            "is_active": "Active",
+        }
 
 
 class CaseTypeForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = CaseType
         exclude = ['user']
+        labels = {
+            "is_active": "Active",
+        }
 
 
 class ExpenseTypeForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = ExpenseType
         exclude = ['user']
+        labels = {
+            "is_active": "Active",
+        }
 
 
 class PoliceStationForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = PoliceStation
         exclude = ['user']
+        labels = {
+            "is_active": "Active",
+        }
 
 
 class ClientSideForm(UserOwnedUniqueNameMixin, forms.ModelForm):
     class Meta:
         model = ClientSide
         exclude = ['user']
+        labels = {
+            "is_active": "Active",
+        }

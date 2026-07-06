@@ -50,12 +50,13 @@
 
                     <td>
                         <div class="d-flex justify-content-center gap-1">
-                            <a href="{% url request.resolver_match.app_name|add:':update' object.pk %}"
-                                class="btn btn-outline-secondary btn-xs"
+                            <button data-url="{% url request.resolver_match.app_name|add:':update' object.pk %}"
+                                class="btn btn-light border btn-xs"
+                                data-name="Update {{ name }}"
                                 title="Update"
                             >
                                 <i class="bi bi-pencil"></i>
-                            </a>
+                            </button>
 
                             <button
                                 type="button"

@@ -1,0 +1,18 @@
+{% load crispy_forms_tags %}
+
+<form id="itemForm" method="post" action="{{ request.path }}">
+    <div class="modal-body pb-0" id="modal-body">
+        {% csrf_token %}
+        
+        {{ form.name|as_crispy_field }}
+
+        <div class="form-switch ps-3">
+            {{ form.is_active|as_crispy_field }}
+        </div>
+    </div>
+
+    <div class="modal-footer p-2">
+        <button type="submit" class="btn btn-sm btn-primary" data-submitting-text="{% if object %}Updating...{% else %}Creating...{% endif %}">{% if object %}Update{% else %}Create{% endif %}</button>
+        <button type="button" class="btn btn-sm btn-light border" data-bs-dismiss="modal">Cancel</button>
+    </div>
+</form>

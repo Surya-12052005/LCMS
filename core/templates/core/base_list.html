@@ -109,105 +109,14 @@
 
 </div>
 
+{% include 'core/components/form_model.html' %}
 {% include 'core/components/delete_model.html' %}
-{% endblock %}
-
-{% block script %}
-<script>
-document.querySelectorAll(".delete-btn").forEach(button => {
-    button.addEventListener("click", function (e) {
-        e.stopPropagation();
-        const deleteUrl = this.dataset.deleteUrl;
-        const objectName = this.dataset.objectName;
-        const form = document.getElementById("delete-form");
-        
-        if(form) { form.action = deleteUrl; }
-        
-        const nameEl = document.getElementById("object-name");
-        
-        if(nameEl) { nameEl.textContent = objectName; }
-    });
-});
-
-// document.querySelectorAll('.data-row').forEach(function(row) {
-//     row.addEventListener('click', function(e) {
-//         // Don't trigger if clicking the edit/delete buttons
-//         if (e.target.closest('a, button')) return;
-
-//         const isActive = row.classList.contains('table-active');
-
-//         // Remove active class from all rows
-//         document.querySelectorAll('.data-row').forEach(r => {
-//             r.classList.remove('table-active');
-//         });
-
-//         if (isActive) {
-//             // Deselected: hide content, show placeholder
-//             document.getElementById('detail-content').classList.add('d-none');
-//             document.getElementById('detail-placeholder').classList.remove('d-none');
-//             return;
-//         }
-
-//         // Add active class to clicked row
-//         row.classList.add('table-active');
-
-//         // Populate sidebar
-//         document.getElementById('detail-name').textContent    = row.dataset.name;
-        
-//         const statusContainer = document.getElementById('detail-status-container');
-//         const statusElement = document.getElementById('detail-status');
-//         const status = row.dataset.status;
-
-//         if (!status) {
-//             statusContainer.style.display = "none";
-//         } else {
-//             statusContainer.style.display = "";
-
-//             const isStatusActive = status === "True";
-//             statusElement.textContent = isStatusActive ? "Active" : "Inactive";
-//             statusElement.className = `badge ${isStatusActive ? "bg-success" : "bg-danger"}`;
-//         }  
-
-//         document.getElementById('detail-created_at').textContent    = row.dataset.created_at;
-//         document.getElementById('detail-updated_at').textContent    = row.dataset.updated_at;
-//         //   document.getElementById('detail-phone').textContent   = row.dataset.phone;
-//         //   document.getElementById('detail-email').textContent   = row.dataset.email;
-//         //   document.getElementById('detail-address').textContent = row.dataset.address;
-//         //   document.getElementById('detail-referred').textContent = row.dataset.referred;
-//         //   document.getElementById('detail-edit-btn').href       = row.dataset.editUrl;
-//         //    document.getElementById('detail-delete-btn').href     = row.dataset.deleteUrl;
-
-//         // Show content, hide placeholder
-//         document.getElementById('detail-placeholder').classList.add('d-none');
-//         document.getElementById('detail-content').classList.remove('d-none');
-//     });
-// });
-</script>
-
-<!-- <script>
-    // 1. Safe injection of Django integers into JS variables
-    // (Using the |default:0 filter prevents JS syntax errors if the data is missing)
-    const totalCount = parseInt("{{ stats.total|default:0 }}", 10);
-    const activeCount = parseInt("{{ stats.active|default:0 }}", 10);
-
-    // 2. Calculate the percentage safely, handling the division-by-zero edge case
-    let activePercent = 0;
-    let inactivePercent = 0;
-
-    if (totalCount > 0) {
-        activePercent = (activeCount / totalCount) * 100;
-        inactivePercent = 100 - activePercent;
-    }
-
-    // 3. Inject the formatted result back into the DOM
-    // .toFixed(1) gives you 1 decimal place (e.g., 66.7%). Use .toFixed(0) for whole numbers.
-    document.getElementById('active-percentage').innerText = activePercent.toFixed(1) + ' %';
-    document.getElementById('inactive-percentage').innerText = inactivePercent.toFixed(1) + ' %';
-</script> -->
 {% endblock %}
 
 {% block js %}
 <script src="{% static 'core/js/base_layout.js' %}"></script>
 <script src="{% static 'core/js/toolbar.js' %}"></script>
+<script src="{% static 'core/js/form_modal.js' %}"></script>
+<script src="{% static 'core/js/delete_modal.js' %}"></script>
 <script src="{% static 'core/js/form-submit-button-disabler.js' %}"></script>
 {% endblock %}

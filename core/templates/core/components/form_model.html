@@ -1,0 +1,13 @@
+<div class="modal fade" id="formModal" tabindex="-1" 
+     aria-labelledby="formModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title" id="formModalLabel">{% if form.instance.pk %}Update{% else %}Create{% endif %} {{ name }}</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="transform: scale(0.75);"></button>
+            </div>
+            <div id="modal-body"></div>
+            </div>
+        </div>
+    </div>
+</div>

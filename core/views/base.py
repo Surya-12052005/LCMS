@@ -17,6 +17,9 @@ from django.views.generic import (
     UpdateView as DjangoUpdateView,
 )
 
+from django.http import JsonResponse
+from django.template.loader import render_to_string
+
 
 class UserOwnedMixin:
     """
@@ -161,7 +164,19 @@ class CreateView(
     ModelContextMixin,
     DjangoCreateView,
 ):
-    pass
+    template_name = "core/partials/base_form.html"
+    
+    def form_valid(self, form):
+        super().form_valid(form)
+        return JsonResponse({"success": True})
+
+    def form_invalid(self, form):
+        html = render_to_string(
+            self.template_name,
+            {"form": form},
+            request=self.request,
+        )
+        return JsonResponse({"success": False, "html": html})
 
 
 class UpdateView(
@@ -173,7 +188,19 @@ class UpdateView(
     ModelContextMixin,
     DjangoUpdateView,
 ):
-    pass
+    template_name = "core/partials/base_form.html"
+    
+    def form_valid(self, form):
+        super().form_valid(form)
+        return JsonResponse({"success": True})
+
+    def form_invalid(self, form):
+        html = render_to_string(
+            self.template_name,
+            {"form": form},
+            request=self.request,
+        )
+        return JsonResponse({"success": False, "html": html})
 
 
 class DeleteView(
