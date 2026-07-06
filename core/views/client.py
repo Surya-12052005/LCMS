@@ -45,10 +45,14 @@ class ClientCreateView(CreateView):
     model = Client
     form_class = ClientForm
 
+    template_name = "core/partials/form.html"
+
 
 class ClientUpdateView(UpdateView):
     model = Client
     form_class = ClientForm
+
+    template_name = "core/partials/form.html"
 
 
 class ClientDeleteView(DeleteView):

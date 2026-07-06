@@ -1,14 +1,25 @@
 {% load crispy_forms_tags %}
 
+<style>
+    .asteriskField {
+        color: crimson;
+    }
+</style>
+
 <form id="itemForm" method="post" action="{{ request.path }}">
     <div class="modal-body pb-0" id="modal-body">
         {% csrf_token %}
         
+        {% block form %}
         {{ form.name|as_crispy_field }}
+
+        {% block form-fields %}
+        {% endblock %}
 
         <div class="form-switch ps-3">
             {{ form.is_active|as_crispy_field }}
         </div>
+        {% endblock %}
     </div>
 
     <div class="modal-footer p-2">

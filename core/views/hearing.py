@@ -41,10 +41,14 @@ class HearingCreateView(CreateView):
     model = Hearing
     form_class = HearingForm
 
+    template_name = "core/partials/hearing_form.html"
+
 
 class HearingUpdateView(UpdateView):
     model = Hearing
     form_class = HearingForm
+
+    template_name = "core/partials/hearing_form.html"
 
 
 class HearingDeleteView(DeleteView):

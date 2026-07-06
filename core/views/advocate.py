@@ -43,10 +43,14 @@ class AdvocateCreateView(CreateView):
     model = Advocate
     form_class = AdvocateForm
 
+    template_name = "core/partials/form.html"
+
 
 class AdvocateUpdateView(UpdateView):
     model = Advocate
     form_class = AdvocateForm
+
+    template_name = "core/partials/form.html"
 
 
 class AdvocateDeleteView(DeleteView):

@@ -1,0 +1,24 @@
+{% extends 'core/partials/base_form.html' %}
+{% load crispy_forms_tags %}
+
+{% block form-fields %}
+
+<div class="row g-2">
+    <div class="col-5">
+        {{ form.phone|as_crispy_field }}
+    </div>
+    <div class="col-7">
+        {{ form.email|as_crispy_field }}
+    </div>
+</div>
+{{ form.address|as_crispy_field }}
+
+{% if form.referred_person %}
+<div class="row">
+    <div class="col-5">
+        {{ form.referred_person|as_crispy_field }}
+    </div>
+</div>
+{% endif %}
+
+{% endblock %}
