@@ -19,8 +19,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
             document.getElementById("formModalLabel").textContent = this.dataset.name;
 
+            document.getElementById("modal-body").innerHTML = `
+                <div class="text-center p-5">
+                    <div class="spinner-border" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            `;
+
+            modal.show();
+
             fetch(this.dataset.url)
-                .then(response => response.text())
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    return response.text();
+                })
                 .then(html => {
 
                     document.getElementById("modal-body").innerHTML = html;
@@ -29,14 +44,21 @@ document.addEventListener("DOMContentLoaded", function () {
                     
                     bindForm();
 
-                    modal.show();
 
                 })
                 .catch(error => {
                     console.error(error);
 
-                    activeButton.disabled = false;
-                    activeButton = null;
+                    document.getElementById("modal-body").innerHTML = `
+                        <div class="text-center p-5">
+                            <p class="text-danger">Failed to load the form.</p>
+                        </div>
+                    `;
+
+                    if (activeButton) {
+                        activeButton.disabled = false;
+                        activeButton = null;
+                    }
                 });
 
         });
