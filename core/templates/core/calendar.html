@@ -123,7 +123,14 @@
                 <!-- Calendar Grid -->
                 <div class="border bg-white shadow-sm overflow-hidden p-2">
                     <div id="cal-wrapper">
-                        <div id="calendar"></div>
+                        <div id="calendar-spinner" class="text-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <p class="mt-2 mb-0">Loading calendar...</p>
+                        </div>
+
+                        <div id="calendar" class="d-none"></div>
                     </div>
                 </div>
 
@@ -202,8 +209,10 @@
   document.addEventListener('DOMContentLoaded', function () {
     const calendarEl = document.getElementById('calendar');
     const heading    = document.getElementById('calMonthHeading');
+    const spinner = document.getElementById("calendar-spinner");
 
     let selectedDayEl = null; 
+    let firstLoad = true;
 
     const calendar = new FullCalendar.Calendar(calendarEl, {
       initialView: 'dayGridMonth',
@@ -233,9 +242,23 @@
             year: 'numeric'
         });
         document.getElementById('selected-date-label').textContent = formatted;
-    },
+      },
 
       events: "{% url 'calendar-events' %}",
+
+      loading: function(isLoading) {
+        if (firstLoad) {
+          if (isLoading) {
+              spinner.classList.remove("d-none");
+              calendarEl.classList.add("d-none");
+          } else {
+              spinner.classList.add("d-none");
+              calendarEl.classList.remove("d-none");
+              firstLoad = false;
+          }
+        }
+      },
+
     });
 
     calendar.render();
