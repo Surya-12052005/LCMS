@@ -6,63 +6,94 @@
 
 {% block style %}
 <style>
+  /* --- SCREEN STYLES (Normal Browsing) --- */
+  .print-only-header {
+    display: none; /* Hides it completely from the website view */
+  }
+
+  /* --- PRINT ONLY STYLES --- */
   @media print {
-
+    /* 1. Force Landscape orientation and tighten print margins */
     @page {
-        size: A4 landscape;
-        margin: 10mm;
+      size: portrait;
+      margin: 0.5cm;
     }
 
-    /* Hide everything */
-    body * {
-        visibility: hidden;
+    /* 2. COMPLETELY kill unwanted layout pieces (so they take up zero space) */
+    #sidebar, 
+    .navbar,
+    #header, 
+    #stats,
+    .btn {
+      display: none !important;
     }
 
-    /* Show only the table */
-    #print-area,
-    #print-area * {
-        visibility: visible;
+    /* 3. Flatten your layout structural wrappers into standard blocks */
+    #wrapper, 
+    #page-content-wrapper {
+      display: block !important;
+      width: 100% !important;
+      overflow: visible !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: transparent !important;
     }
 
-    #print-area {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
+    /* 4. Force the custom header to show up perfectly on paper */
+    .print-only-header {
+      display: block !important;
+      visibility: visible !important;
     }
 
-    /* Remove Bootstrap responsive scrolling */
+    /* 5. Remove Bootstrap responsive scrolling constraint */
     .table-responsive {
-        overflow: visible !important;
+      overflow: visible !important;
+      display: block !important;
     }
 
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        table-layout: auto;
-        font-size: 11px;
+    /* 6. Clean up the table structure and compress styling */
+    #printable-table {
+      width: 100% !important;
+      border-collapse: collapse !important;
+      margin-top: 0 !important;
+      font-size: 11px !important;
+      table-layout: auto !important;
     }
 
-    th,
-    td {
-        border: 1px solid #000 !important;
-        padding: 4px;
+    #printable-table th, 
+    #printable-table td {
+      word-wrap: break-word !important;
+      white-space: normal !important;
+      padding: 4px !important;
+      border: 1px solid #ddd !important; /* Ensures grid lines show up clearly on paper */
     }
 
-    thead {
-        display: table-header-group;
-    }
-
-    tr {
-        page-break-inside: avoid;
-    }
-
-    /* Hide Amount Due and Action columns */
+    /* 7. Drop the 3rd (Amount Due) and 2nd (Notes) columns from the right edge */
     th:nth-last-child(3),
     td:nth-last-child(3),
-    th:last-child,
-    td:last-child {
-        display: none;
+    th:nth-last-child(2),
+    td:nth-last-child(2) {
+      display: none !important;
+    }
+
+    /* 8. COMPLETELY hide the card footer */
+    .card-footer {
+        display: none !important;
+    }
+
+    /* 9. Strip styling from the card containers so they become invisible wrappers */
+    .card {
+      border: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .card-body {
+      padding: 0 !important;
+      margin: 0 !important;
+      background: transparent !important;
     }
   }
 </style>
@@ -72,7 +103,7 @@
 <div class="container-fluid p-4">
 
   <!-- Header -->
-  <div class="d-flex justify-content-between align-items-center mb-4">
+  <div class="d-flex justify-content-between align-items-center mb-4" id="header">
     <div>
       <h5 class="fw-bold mb-0">Cases</h5>
       <small class="text-muted">Manage all cases and their progress.</small>
@@ -87,8 +118,10 @@
     </div>
   </div>
 
+
+
   <!-- Stats -->
-  <div class="row g-3 mb-4">
+  <div class="row g-3 mb-4" id="stats">
     <div class="col-md">
       <a href="{% url 'case:list' %}" class="text-decoration-none text-reset">
         <div class="card stat-card p-2">
@@ -167,9 +200,10 @@
     <div class="col-lg-12">
       <div class="card">
 
-        <div class="card-body table-responsive" id="print-area">
-          <table class="table table-sm table-bordered table-hover align-middle mb-0">
-
+        <div class="card-body table-responsive">
+          <h6 class="print-only-header">{{ request.META.QUERY_STRING }}</h6>
+          <table class="table table-sm table-bordered table-hover align-middle mb-0" id="printable-table">
+              
             <thead class="table-dark">
               <tr class="small">
                 <th>Court</th>
