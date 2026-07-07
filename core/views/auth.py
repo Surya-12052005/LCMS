@@ -6,10 +6,15 @@ from django.db.models import Count, Q
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views.generic import CreateView
+from django.urls import reverse
 
 from core.forms import LogInForm, SignUpForm
-from core.models import CaseType, Court
+from core.models import Case, CaseType, Court
 from core.utils import get_current_date
+
+from django.http import JsonResponse
+from django.utils.dateparse import parse_datetime
+from django.contrib.auth.decorators import login_required
 
 
 def index(request):
@@ -93,6 +98,43 @@ class SignUpView(CreateView):
         if request.user.is_authenticated:
             return redirect('index')
         return super().dispatch(request, *args, **kwargs)
+
+
+@login_required
+def calendar_events(request):
+    start = request.GET.get("start")
+    end = request.GET.get("end")
+
+    if start:
+        start = parse_datetime(start) or parse_datetime(start + "T00:00:00")
+    if end:
+        end = parse_datetime(end) or parse_datetime(end + "T00:00:00")
+
+    cases = (
+        Case.objects
+        .filter(
+            user=request.user,
+            next_hearing_date__isnull=False,
+        )
+        .values("id", "case_number", "file_name", "next_hearing_date")
+    )
+
+    if start and end:
+        cases = cases.filter(
+            next_hearing_date__gte=start.date(),
+            next_hearing_date__lt=end.date()
+        )
+
+    events = [
+        {
+            "title": f'{case["case_number"]} | {case["file_name"]}',
+            "start": case["next_hearing_date"].isoformat(),
+            "url": reverse("case:update", kwargs={"pk": case["id"]}),
+        }
+        for case in cases
+    ]
+
+    return JsonResponse(events, safe=False)
 
 
 def calendar(request):

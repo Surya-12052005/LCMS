@@ -23,5 +23,6 @@ urlpatterns = [
     path('client-sides/', include('core.urls.client_side')),
     path('payments/', include('core.urls.payment')),
     path('calendar/', auth.calendar, name='calendar'),
+    path("calendar/events/", auth.calendar_events, name="calendar-events"),
     path('configurations/', auth.configuration, name='configurations'),
 ]

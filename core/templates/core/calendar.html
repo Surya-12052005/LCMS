@@ -77,6 +77,15 @@
   .fc .fc-daygrid-day {
     transition: background-color 0.15s ease;
   }
+
+  .fc-daygrid-event {
+    white-space: normal !important;
+  }
+
+  .fc-daygrid-event .fc-event-title {
+    white-space: normal !important;
+  }
+
   .fc .fc-daygrid-day:hover {
     background-color: rgba(13, 110, 253, 0.08) !important;
     cursor: pointer;
@@ -141,42 +150,40 @@
                     
                     <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
                         <small class="text-secondary fw-medium"><i class="fa-solid fa-circle fa-2xs text-primary me-2"></i> New Case</small>
-                        <span class="text-dark fw-bold small">23</span>
+                        <span class="text-dark fw-bold small">-</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
                         <small class="text-secondary fw-medium"><i class="fa-solid fa-circle fa-2xs text-success me-2"></i> Hearing Scheduled</small>
-                        <span class="text-dark fw-bold small">18</span>
+                        <span class="text-dark fw-bold small">-</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
                         <small class="text-secondary fw-medium"><i class="fa-solid fa-circle fa-2xs text-info me-2"></i> Payment Received</small>
-                        <span class="text-dark fw-bold small">15</span>
+                        <span class="text-dark fw-bold small">-</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
                         <small class="text-secondary fw-medium"><i class="fa-solid fa-circle fa-2xs text-warning me-2"></i> Order Passed</small>
-                        <span class="text-dark fw-bold small">10</span>
+                        <span class="text-dark fw-bold small">-</span>
                     </div>
                     <div class="d-flex justify-content-between align-items-center py-2 pt-2">
                         <small class="text-secondary fw-medium"><i class="fa-solid fa-circle fa-2xs text-secondary me-2"></i> Other Updates</small>
-                        <span class="text-dark fw-bold small">12</span>
+                        <span class="text-dark fw-bold small">-</span>
                     </div>
                 </div>
 
                 <!-- Selected Date Details -->
-                <div class="bg-white border rounded-4 p-3 shadow-sm flex-grow-1 d-flex flex-column overflow-hidden">
+                <!-- <div class="bg-white border rounded-4 p-3 shadow-sm flex-grow-1 d-flex flex-column overflow-hidden">
                     <h6 class="fw-bold mb-2">Selected Date</h6>
                     <div class="text-secondary small mb-3">
                       <i class="fa-regular fa-calendar me-1"></i>
                       <span id="selected-date-label">Click a date to view cases</span>
                     </div>
 
-                    <!-- Scrollable Cases Area -->
                     <div class="overflow-auto flex-grow-1 pe-3" id="selected-cases-list">
                       <p class="text-muted text-center small mt-3">No cases on this date</p>
                     </div>
 
-                    <!-- Fixed Bottom Button -->
                     <button class="btn btn-outline-primary btn-sm w-100 mt-3 flex-shrink-0 fw-bold">View all cases</button>
-                </div>
+                </div> -->
             </div>
         </div>          
     </div>
@@ -228,9 +235,7 @@
         document.getElementById('selected-date-label').textContent = formatted;
     },
 
-      events: [
-        // placeholder — wire up to backend events here
-      ]
+      events: "{% url 'calendar-events' %}",
     });
 
     calendar.render();
