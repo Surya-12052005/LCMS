@@ -216,6 +216,8 @@
 
     const calendar = new FullCalendar.Calendar(calendarEl, {
       initialView: 'dayGridMonth',
+      showNonCurrentDates: false,
+      fixedWeekCount: false,
       weekends: true,
       height: '100%',
       headerToolbar: false,   // we drive navigation ourselves
