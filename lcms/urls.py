@@ -18,15 +18,14 @@ Including another URLconf
 from django.conf import settings
 from django.urls import include, path
 
-
 urlpatterns = [
     path('', include('core.urls')),
-    path("select2/", include("django_select2.urls")),
+    path('select2/', include('django_select2.urls')),
 ]
 
 if settings.DEBUG:
-    from django.contrib import admin
     from debug_toolbar.toolbar import debug_toolbar_urls
+    from django.contrib import admin
 
     # ---------------------------------------------------------------------------
     # Admin branding
@@ -36,6 +35,6 @@ if settings.DEBUG:
     admin.site.index_title = 'Dashboard'
 
     urlpatterns += [
-        path("admin/", admin.site.urls),
+        path('admin/', admin.site.urls),
         *debug_toolbar_urls(),
     ]

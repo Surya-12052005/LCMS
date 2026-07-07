@@ -199,30 +199,30 @@ if DEBUG:
     ]
 
     CACHES = {
-        "default": {
-            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
-            "LOCATION": "unique-snowflake",
+        'default': {
+            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+            'LOCATION': 'unique-snowflake',
         },
-        "select2": {
-            "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
-            "LOCATION": "select2-cache",
+        'select2': {
+            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+            'LOCATION': 'select2-cache',
         },
     }
 
 else:
     CACHES = {
-        "default": {
-            "BACKEND": "django.core.cache.backends.redis.RedisCache",
-            "LOCATION": env("REDISCLOUD_URL"),
+        'default': {
+            'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+            'LOCATION': env('REDISCLOUD_URL'),
         },
-        "select2": {
-            "BACKEND": "django_redis.cache.RedisCache",
-            "LOCATION": env("REDISCLOUD_URL"),
-            "OPTIONS": {
-                "CLIENT_CLASS": "django_redis.client.DefaultClient",
+        'select2': {
+            'BACKEND': 'django_redis.cache.RedisCache',
+            'LOCATION': env('REDISCLOUD_URL'),
+            'OPTIONS': {
+                'CLIENT_CLASS': 'django_redis.client.DefaultClient',
             },
-        }
+        },
     }
-    
 
-SELECT2_CACHE_BACKEND = "select2"
+
+SELECT2_CACHE_BACKEND = 'select2'

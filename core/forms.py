@@ -305,7 +305,7 @@ class ClientForm(forms.ModelForm):
         model = Client
         exclude = ['user']
         labels = {
-            "is_active": "Active",
+            'is_active': 'Active',
         }
         widgets = {
             'address': forms.Textarea(attrs={'rows': 3}),
@@ -321,7 +321,7 @@ class AdvocateForm(forms.ModelForm):
         model = Advocate
         exclude = ['user']
         labels = {
-            "is_active": "Active",
+            'is_active': 'Active',
         }
         widgets = {
             'address': forms.Textarea(attrs={'rows': 3}),
@@ -393,7 +393,7 @@ class HearingPurposeForm(UserOwnedUniqueNameMixin, forms.ModelForm):
         model = HearingPurpose
         exclude = ['user']
         labels = {
-            "is_active": "Active",
+            'is_active': 'Active',
         }
 
 
@@ -402,7 +402,7 @@ class CourtForm(UserOwnedUniqueNameMixin, forms.ModelForm):
         model = Court
         exclude = ['user']
         labels = {
-            "is_active": "Active",
+            'is_active': 'Active',
         }
 
 
@@ -411,7 +411,7 @@ class CaseTypeForm(UserOwnedUniqueNameMixin, forms.ModelForm):
         model = CaseType
         exclude = ['user']
         labels = {
-            "is_active": "Active",
+            'is_active': 'Active',
         }
 
 
@@ -420,7 +420,7 @@ class ExpenseTypeForm(UserOwnedUniqueNameMixin, forms.ModelForm):
         model = ExpenseType
         exclude = ['user']
         labels = {
-            "is_active": "Active",
+            'is_active': 'Active',
         }
 
 
@@ -429,7 +429,7 @@ class PoliceStationForm(UserOwnedUniqueNameMixin, forms.ModelForm):
         model = PoliceStation
         exclude = ['user']
         labels = {
-            "is_active": "Active",
+            'is_active': 'Active',
         }
 
 
@@ -438,5 +438,5 @@ class ClientSideForm(UserOwnedUniqueNameMixin, forms.ModelForm):
         model = ClientSide
         exclude = ['user']
         labels = {
-            "is_active": "Active",
+            'is_active': 'Active',
         }

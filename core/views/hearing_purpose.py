@@ -1,5 +1,5 @@
-from core.forms import HearingPurposeForm
 from core.filters import HearingPurposesFilter
+from core.forms import HearingPurposeForm
 from core.models import HearingPurpose
 from core.views.base import CreateView, DeleteView, ListView, UpdateView
 

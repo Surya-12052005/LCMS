@@ -42,19 +42,17 @@ class CaseListView(LoginRequiredMixin, ListView):
             abandoned=Count('id', filter=Q(status='abandoned')),
             awaited=Count(
                 'id',
-                filter=Q(status='active') & (
-                    Q(next_hearing_date__isnull=True) |
-                    Q(next_hearing_date__lt=today)
-                ),
+                filter=Q(status='active')
+                & (Q(next_hearing_date__isnull=True) | Q(next_hearing_date__lt=today)),
             ),
         )
 
         context.update(case_stats)
-        context["today_date"] = today.strftime("%Y-%m-%d")
+        context['today_date'] = today.strftime('%Y-%m-%d')
 
         query_params = self.request.GET.copy()
-        query_params.pop("page", None)
-        context["query_params"] = query_params.urlencode()
+        query_params.pop('page', None)
+        context['query_params'] = query_params.urlencode()
 
         return context
 
@@ -166,7 +164,6 @@ class CaseListView(LoginRequiredMixin, ListView):
         policestation_id = self.request.GET.get('policestation_id')
         clientside_id = self.request.GET.get('clientside_id')
 
-
         if hearing_date__lt:
             queryset = queryset.filter(
                 Q(status='active')
@@ -253,7 +250,7 @@ class CaseUpdateView(
         context['name_plural'] = self.model._meta.verbose_name_plural
 
         return context
-    
+
     def get_success_url(self):
         next_url = self.request.POST.get('next') or self.request.GET.get('next')
         return next_url or reverse_lazy('case:list')

@@ -1,7 +1,8 @@
-from core.forms import CourtForm
-from core.filters import CourtFilter
-from core.models import Court
 from django.db.models import Count
+
+from core.filters import CourtFilter
+from core.forms import CourtForm
+from core.models import Court
 from core.views.base import CreateView, DeleteView, ListView, UpdateView
 
 
@@ -14,23 +15,15 @@ class CourtListView(ListView):
         context = super().get_context_data(**kwargs)
 
         context['table'] = {
-            'cols': [
-                'Name', 
-                'Case Count',
-                'Status'
-            ],
-            'fields': [
-                'name',
-                'case_count', 
-                'is_active'
-            ]
+            'cols': ['Name', 'Case Count', 'Status'],
+            'fields': ['name', 'case_count', 'is_active'],
         }
 
         return context
 
     def get_queryset(self):
         qs = super().get_queryset()
-        return qs.annotate(case_count=Count("cases"))
+        return qs.annotate(case_count=Count('cases'))
 
 
 class CourtCreateView(CreateView):

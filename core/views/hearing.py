@@ -15,7 +15,7 @@ class HearingListView(ListView):
 
         context['table'] = {
             'cols': [
-                'Case', 
+                'Case',
                 'Hearing Date',
                 'Purpose',
                 'Notes',
@@ -25,7 +25,7 @@ class HearingListView(ListView):
                 'hearing_date',
                 'purpose_text',
                 'notes',
-            ]
+            ],
         }
 
         return context
@@ -41,14 +41,14 @@ class HearingCreateView(CreateView):
     model = Hearing
     form_class = HearingForm
 
-    template_name = "core/partials/hearing_form.html"
+    template_name = 'core/partials/hearing_form.html'
 
 
 class HearingUpdateView(UpdateView):
     model = Hearing
     form_class = HearingForm
 
-    template_name = "core/partials/hearing_form.html"
+    template_name = 'core/partials/hearing_form.html'
 
 
 class HearingDeleteView(DeleteView):

@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('core', '0020_alter_case_case_type_alter_case_client_side_and_more'),
     ]

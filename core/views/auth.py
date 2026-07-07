@@ -1,20 +1,18 @@
 from datetime import timedelta
 
 from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView
 from django.db.models import Count, Q
+from django.http import JsonResponse
 from django.shortcuts import redirect, render
-from django.urls import reverse_lazy
+from django.urls import reverse, reverse_lazy
+from django.utils.dateparse import parse_datetime
 from django.views.generic import CreateView
-from django.urls import reverse
 
 from core.forms import LogInForm, SignUpForm
 from core.models import Case, CaseType, Court
 from core.utils import get_current_date
-
-from django.http import JsonResponse
-from django.utils.dateparse import parse_datetime
-from django.contrib.auth.decorators import login_required
 
 
 def index(request):
@@ -29,23 +27,13 @@ def index(request):
 
     court_wise_counts = (
         Court.objects.filter(user=user, is_active=True)
-        .annotate(
-            case_count=Count(
-                'cases',
-                filter=Q(cases__status='active')
-            )
-        )
+        .annotate(case_count=Count('cases', filter=Q(cases__status='active')))
         .order_by('name')
     )
 
     case_type_wise_counts = (
         CaseType.objects.filter(user=user, is_active=True)
-        .annotate(
-            case_count=Count(
-                'cases',
-                filter=Q(cases__status='active')
-            )
-        )
+        .annotate(case_count=Count('cases', filter=Q(cases__status='active')))
         .order_by('name')
     )
 
@@ -102,34 +90,29 @@ class SignUpView(CreateView):
 
 @login_required
 def calendar_events(request):
-    start = request.GET.get("start")
-    end = request.GET.get("end")
+    start = request.GET.get('start')
+    end = request.GET.get('end')
 
     if start:
-        start = parse_datetime(start) or parse_datetime(start + "T00:00:00")
+        start = parse_datetime(start) or parse_datetime(start + 'T00:00:00')
     if end:
-        end = parse_datetime(end) or parse_datetime(end + "T00:00:00")
+        end = parse_datetime(end) or parse_datetime(end + 'T00:00:00')
 
-    cases = (
-        Case.objects
-        .filter(
-            user=request.user,
-            next_hearing_date__isnull=False,
-        )
-        .values("id", "case_number", "file_name", "next_hearing_date")
-    )
+    cases = Case.objects.filter(
+        user=request.user,
+        next_hearing_date__isnull=False,
+    ).values('id', 'case_number', 'file_name', 'next_hearing_date')
 
     if start and end:
         cases = cases.filter(
-            next_hearing_date__gte=start.date(),
-            next_hearing_date__lt=end.date()
+            next_hearing_date__gte=start.date(), next_hearing_date__lt=end.date()
         )
 
     events = [
         {
-            "title": f'{case["case_number"]} | {case["file_name"]}',
-            "start": case["next_hearing_date"].isoformat(),
-            "url": reverse("case:update", kwargs={"pk": case["id"]}),
+            'title': f'{case["case_number"]} | {case["file_name"]}',
+            'start': case['next_hearing_date'].isoformat(),
+            'url': reverse('case:update', kwargs={'pk': case['id']}),
         }
         for case in cases
     ]

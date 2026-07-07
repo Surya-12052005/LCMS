@@ -2,8 +2,10 @@ from django.conf import settings
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import IntegrityError
 from django.db.models import Count, Q
-from django.urls import reverse_lazy
+from django.http import JsonResponse
 from django.shortcuts import redirect
+from django.template.loader import render_to_string
+from django.urls import reverse_lazy
 from django.views.generic import (
     CreateView as DjangoCreateView,
 )
@@ -16,9 +18,6 @@ from django.views.generic import (
 from django.views.generic import (
     UpdateView as DjangoUpdateView,
 )
-
-from django.http import JsonResponse
-from django.template.loader import render_to_string
 
 
 class UserOwnedMixin:
@@ -79,10 +78,7 @@ class ModelContextMixin:
         context['name_plural'] = self.model._meta.verbose_name_plural
         context['icon'] = self.icon
 
-        context['table'] = {
-            'cols': ['Name', 'Status'],
-            'fields': ['name', 'is_active']
-        }
+        context['table'] = {'cols': ['Name', 'Status'], 'fields': ['name', 'is_active']}
 
         return context
 
@@ -120,7 +116,7 @@ class ListView(
 
     def get_stats(self):
         qs = super().get_queryset()
-        
+
         return qs.aggregate(
             total=Count('id'),
             active=Count('id', filter=Q(is_active=True)),
@@ -133,14 +129,14 @@ class ListView(
         context['stats'] = self.get_stats()
 
         if self.filterset_class:
-            context["filter"] = self.filterset
+            context['filter'] = self.filterset
 
         query_params = self.request.GET.copy()
-        query_params.pop("page", None)
-        context["query_params"] = query_params.urlencode()
+        query_params.pop('page', None)
+        context['query_params'] = query_params.urlencode()
 
         return context
-    
+
     def get_queryset(self):
         queryset = super().get_queryset()
 
@@ -164,19 +160,19 @@ class CreateView(
     ModelContextMixin,
     DjangoCreateView,
 ):
-    template_name = "core/partials/base_form.html"
-    
+    template_name = 'core/partials/base_form.html'
+
     def form_valid(self, form):
         super().form_valid(form)
-        return JsonResponse({"success": True})
+        return JsonResponse({'success': True})
 
     def form_invalid(self, form):
         html = render_to_string(
             self.template_name,
-            {"form": form},
+            {'form': form},
             request=self.request,
         )
-        return JsonResponse({"success": False, "html": html})
+        return JsonResponse({'success': False, 'html': html})
 
 
 class UpdateView(
@@ -188,19 +184,19 @@ class UpdateView(
     ModelContextMixin,
     DjangoUpdateView,
 ):
-    template_name = "core/partials/base_form.html"
-    
+    template_name = 'core/partials/base_form.html'
+
     def form_valid(self, form):
         super().form_valid(form)
-        return JsonResponse({"success": True})
+        return JsonResponse({'success': True})
 
     def form_invalid(self, form):
         html = render_to_string(
             self.template_name,
-            {"form": form},
+            {'form': form},
             request=self.request,
         )
-        return JsonResponse({"success": False, "html": html})
+        return JsonResponse({'success': False, 'html': html})
 
 
 class DeleteView(
@@ -209,6 +205,5 @@ class DeleteView(
     SuccessUrlMixin,
     DjangoDeleteView,
 ):
-    
     def get(self, request, *args, **kwargs):
         return redirect(self.get_success_url())

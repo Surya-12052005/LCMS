@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('core', '0019_alter_hearing_purpose'),
     ]
@@ -14,21 +13,41 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='case',
             name='case_type',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='cases', to='core.casetype'),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name='cases',
+                to='core.casetype',
+            ),
         ),
         migrations.AlterField(
             model_name='case',
             name='client_side',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='cases', to='core.clientside'),
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name='cases',
+                to='core.clientside',
+            ),
         ),
         migrations.AlterField(
             model_name='case',
             name='next_hearing_purpose',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='cases', to='core.hearingpurpose'),
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name='cases',
+                to='core.hearingpurpose',
+            ),
         ),
         migrations.AlterField(
             model_name='case',
             name='police_station',
-            field=models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.CASCADE, related_name='cases', to='core.policestation'),
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name='cases',
+                to='core.policestation',
+            ),
         ),
     ]

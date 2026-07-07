@@ -1,7 +1,8 @@
-from core.forms import ClientForm
-from core.filters import ClientFilter
-from core.models import Client
 from django.db.models import Count
+
+from core.filters import ClientFilter
+from core.forms import ClientForm
+from core.models import Client
 from core.views.base import CreateView, DeleteView, ListView, UpdateView
 
 
@@ -15,13 +16,13 @@ class ClientListView(ListView):
 
         context['table'] = {
             'cols': [
-                'Name', 
+                'Name',
                 'Phone',
                 'Email',
                 'Address',
                 'Referred By',
                 'Case Count',
-                'Status'
+                'Status',
             ],
             'fields': [
                 'name',
@@ -29,30 +30,30 @@ class ClientListView(ListView):
                 'email',
                 'address',
                 'referred_person',
-                'case_count', 
-                'is_active'
-            ]
+                'case_count',
+                'is_active',
+            ],
         }
 
         return context
-    
+
     def get_queryset(self):
         qs = super().get_queryset()
-        return qs.annotate(case_count=Count("cases"))
+        return qs.annotate(case_count=Count('cases'))
 
 
 class ClientCreateView(CreateView):
     model = Client
     form_class = ClientForm
 
-    template_name = "core/partials/form.html"
+    template_name = 'core/partials/form.html'
 
 
 class ClientUpdateView(UpdateView):
     model = Client
     form_class = ClientForm
 
-    template_name = "core/partials/form.html"
+    template_name = 'core/partials/form.html'
 
 
 class ClientDeleteView(DeleteView):

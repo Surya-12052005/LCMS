@@ -6,10 +6,8 @@ urlpatterns = [
     path('', auth.index, name='index'),
     path('login/', auth.CustomLoginView.as_view(), name='login'),
     path('logout/', auth.CustomLogoutView.as_view(), name='logout'),
-
     # Signup is intentionally disabled.
     # path('signup/', auth.SignUpView.as_view(), name='signup'),
-    
     path('cases/', include('core.urls.case')),
     path('clients/', include('core.urls.client')),
     path('advocates/', include('core.urls.advocate')),
@@ -23,6 +21,6 @@ urlpatterns = [
     path('client-sides/', include('core.urls.client_side')),
     path('payments/', include('core.urls.payment')),
     path('calendar/', auth.calendar, name='calendar'),
-    path("calendar/events/", auth.calendar_events, name="calendar-events"),
+    path('calendar/events/', auth.calendar_events, name='calendar-events'),
     path('configurations/', auth.configuration, name='configurations'),
 ]
