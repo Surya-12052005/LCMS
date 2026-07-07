@@ -98,23 +98,28 @@ def calendar_events(request):
     if end:
         end = parse_datetime(end) or parse_datetime(end + 'T00:00:00')
 
-    cases = Case.objects.filter(
-        user=request.user,
-        next_hearing_date__isnull=False,
-    ).values('id', 'case_number', 'file_name', 'next_hearing_date')
+    case_counts = (
+        Case.objects.filter(
+            user=request.user,
+            next_hearing_date__isnull=False,
+        )
+        .values("next_hearing_date")
+        .annotate(case_count=Count("id"))
+        .order_by("next_hearing_date")
+    )
 
     if start and end:
-        cases = cases.filter(
+        case_counts = case_counts.filter(
             next_hearing_date__gte=start.date(), next_hearing_date__lt=end.date()
         )
 
     events = [
         {
-            'title': f'{case["case_number"]} | {case["file_name"]}',
-            'start': case['next_hearing_date'].isoformat(),
-            'url': reverse('case:update', kwargs={'pk': case['id']}),
+            "title": f'{item["case_count"]} Cases',
+            "start": item["next_hearing_date"].isoformat(),
+            "url": f"{reverse('case:list')}?hearing_date={item['next_hearing_date'].isoformat()}",
         }
-        for case in cases
+        for item in case_counts
     ]
 
     return JsonResponse(events, safe=False)
