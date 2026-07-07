@@ -212,7 +212,6 @@
     const spinner = document.getElementById("calendar-spinner");
 
     let selectedDayEl = null; 
-    let firstLoad = true;
 
     const calendar = new FullCalendar.Calendar(calendarEl, {
       initialView: 'dayGridMonth',
@@ -249,15 +248,13 @@
       events: "{% url 'calendar-events' %}",
 
       loading: function(isLoading) {
-        if (firstLoad) {
-          if (isLoading) {
-              spinner.classList.remove("d-none");
-              calendarEl.classList.add("d-none");
-          } else {
-              spinner.classList.add("d-none");
-              calendarEl.classList.remove("d-none");
-              firstLoad = false;
-          }
+        if (isLoading) {
+            spinner.classList.remove("d-none");
+            calendarEl.classList.add("d-none");
+        } else {
+            spinner.classList.add("d-none");
+            calendarEl.classList.remove("d-none");
+            firstLoad = false;
         }
       },
 
