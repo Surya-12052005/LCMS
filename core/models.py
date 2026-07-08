@@ -1,11 +1,17 @@
 from django.contrib.auth.models import User
 from django.db import models
 from django.db.models.functions import Lower
+from django.core.validators import RegexValidator
 
 # For custom user model
 # from django.contrib.auth import get_user_model
 
 # User = get_user_model()
+
+phone_validator = RegexValidator(
+    regex=r'^\d{10}$',
+    message='Phone number must contain only digits.'
+)
 
 # ---------------------------------------------------------------------------
 # Configurations Model
@@ -106,6 +112,7 @@ class Client(models.Model):
         max_length=10,
         blank=True,
         db_index=True,
+        validators=[phone_validator]
     )
     email = models.EmailField(blank=True, db_index=True)
     address = models.TextField(blank=True)
@@ -163,6 +170,7 @@ class Advocate(models.Model):
         max_length=10,
         blank=True,
         db_index=True,
+        validators=[phone_validator]
     )
     email = models.EmailField(blank=True, db_index=True)
     address = models.TextField(blank=True)
@@ -301,7 +309,7 @@ class Case(models.Model):
     # ---- opposing side (flat) ----
     opposing_party_name = models.CharField(max_length=200, blank=True)
     opposing_counsel_name = models.CharField(max_length=200, blank=True)
-    opposing_counsel_phone = models.CharField(max_length=15, blank=True)
+    opposing_counsel_phone = models.CharField(max_length=10, blank=True, validators=[phone_validator])
 
     # ---- billing configuration (flat) ----
     billing_type = models.CharField(

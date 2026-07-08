@@ -239,6 +239,14 @@ class CaseForm(forms.ModelForm):
 
     #     return case
 
+    def clean_opposing_counsel_phone(self):
+        opposing_counsel_phone = (self.cleaned_data.get("opposing_counsel_phone") or "").strip()
+
+        if opposing_counsel_phone and not opposing_counsel_phone.isdigit():
+            raise forms.ValidationError("Phone number must contain only digits.")
+
+        return opposing_counsel_phone
+
 
 class ExpenseForm(forms.ModelForm):
     class Meta:
@@ -309,11 +317,22 @@ class UserOwnedUniqueContactMixin:
         super().__init__(*args, **kwargs)
         self.user = user
 
+    def clean_phone(self):
+        phone = (self.cleaned_data.get("phone") or "").strip()
+
+        if phone and not phone.isdigit():
+            raise forms.ValidationError("Phone number must contain only digits.")
+
+        return phone
+
     def clean(self):
         cleaned_data = super().clean()
 
         phone = (cleaned_data.get(self.unique_phone_field) or '').strip()
         email = (cleaned_data.get(self.unique_email_field) or '').strip().lower()
+
+        cleaned_data[self.unique_phone_field] = phone
+        cleaned_data[self.unique_email_field] = email
 
         model = self._meta.model
 
@@ -363,6 +382,10 @@ class ClientForm(UserOwnedUniqueContactMixin, forms.ModelForm):
         }
         widgets = {
             'address': forms.Textarea(attrs={'rows': 3}),
+            'phone': forms.TextInput(attrs={
+                'inputmode': 'numeric',
+                'pattern': '[0-9]*',
+            }),
         }
 
 
@@ -375,6 +398,10 @@ class AdvocateForm(UserOwnedUniqueContactMixin, forms.ModelForm):
         }
         widgets = {
             'address': forms.Textarea(attrs={'rows': 3}),
+            'phone': forms.TextInput(attrs={
+                'inputmode': 'numeric',
+                'pattern': '[0-9]*',
+            }),
         }
 
 

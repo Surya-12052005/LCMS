@@ -117,4 +117,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
+    // Restrict phone field to only acccept numbers
+    document.addEventListener("input", function (e) {
+        if (e.target.name === "phone") {
+            e.target.value = e.target.value.replace(/\D/g, "");
+        }
+    });
+
 });

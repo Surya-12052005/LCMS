@@ -22,7 +22,6 @@
             {% endif %}
         </div>
         <div>
-            <!-- <a href="{% url request.resolver_match.app_name|add:':create' %}" class="btn btn-sm btn-light border" data-bs-toggle="tooltip" data-bs-title="Create"><i class="bi bi-plus-lg"></i></a> -->
             <button data-url="{% url request.resolver_match.app_name|add:':create' %}" class="btn btn-sm btn-light border" data-name="Create {{ name }}" data-bs-toggle="tooltip" data-bs-title="Create"><i class="bi bi-plus-lg"></i></button>
             <button type="button" class="btn btn-sm btn-light border {% if request.GET.search %}active{% endif %}" id="searchToggle" data-bs-toggle="tooltip" data-bs-title="Search"><i class="bi bi-search"></i></button>
             <a href="#" class="btn btn-sm btn-light border" data-bs-toggle="tooltip" data-bs-title="Sort"><i class="bi bi-sort-alpha-down"></i></a>
@@ -35,7 +34,6 @@
 
             <div class="col d-flex gap-2">
                 {{ filter.form.search }}
-                <!-- {{ filter.form.status }} -->
             </div>
 
             <div class="col-auto">
@@ -47,11 +45,6 @@
                 <a href="{% url request.resolver_match.app_name|add:':list' %}" class="btn btn-sm btn-danger">Clear</a>
                 {% endif %}
 
-                <!-- <button type="button"
-                        class="btn btn-sm border"
-                        id="closeSearch">
-                    <i class="bi bi-x-lg"></i>
-                </button> -->
             </div>
 
         </form>
