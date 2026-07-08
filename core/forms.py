@@ -301,9 +301,9 @@ class HearingForm(forms.ModelForm):
 
 
 class UserOwnedUniqueContactMixin:
-    unique_phone_field = "phone"
-    unique_email_field = "email"
-    unique_user_field = "user"
+    unique_phone_field = 'phone'
+    unique_email_field = 'email'
+    unique_user_field = 'user'
 
     def __init__(self, *args, user, **kwargs):
         super().__init__(*args, **kwargs)
@@ -312,8 +312,8 @@ class UserOwnedUniqueContactMixin:
     def clean(self):
         cleaned_data = super().clean()
 
-        phone = (cleaned_data.get(self.unique_phone_field) or "").strip()
-        email = (cleaned_data.get(self.unique_email_field) or "").strip().lower()
+        phone = (cleaned_data.get(self.unique_phone_field) or '').strip()
+        email = (cleaned_data.get(self.unique_email_field) or '').strip().lower()
 
         model = self._meta.model
 

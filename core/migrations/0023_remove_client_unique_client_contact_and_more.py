@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('core', '0022_remove_advocate_unique_advocate_contact_and_more'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
@@ -35,11 +34,19 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='client',
-            constraint=models.UniqueConstraint(condition=models.Q(('phone', ''), _negated=True), fields=('user', 'phone'), name='unique_client_phone'),
+            constraint=models.UniqueConstraint(
+                condition=models.Q(('phone', ''), _negated=True),
+                fields=('user', 'phone'),
+                name='unique_client_phone',
+            ),
         ),
         migrations.AddConstraint(
             model_name='client',
-            constraint=models.UniqueConstraint(condition=models.Q(('email', ''), _negated=True), fields=('user', 'email'), name='unique_client_email'),
+            constraint=models.UniqueConstraint(
+                condition=models.Q(('email', ''), _negated=True),
+                fields=('user', 'email'),
+                name='unique_client_email',
+            ),
         ),
         migrations.RemoveField(
             model_name='client',

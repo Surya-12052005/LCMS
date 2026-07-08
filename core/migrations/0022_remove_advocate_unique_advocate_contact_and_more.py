@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ('core', '0021_alter_hearing_hearing_date'),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
@@ -30,10 +29,18 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='advocate',
-            constraint=models.UniqueConstraint(condition=models.Q(('phone', ''), _negated=True), fields=('user', 'phone'), name='unique_advocate_phone'),
+            constraint=models.UniqueConstraint(
+                condition=models.Q(('phone', ''), _negated=True),
+                fields=('user', 'phone'),
+                name='unique_advocate_phone',
+            ),
         ),
         migrations.AddConstraint(
             model_name='advocate',
-            constraint=models.UniqueConstraint(condition=models.Q(('email', ''), _negated=True), fields=('user', 'email'), name='unique_advocate_email'),
+            constraint=models.UniqueConstraint(
+                condition=models.Q(('email', ''), _negated=True),
+                fields=('user', 'email'),
+                name='unique_advocate_email',
+            ),
         ),
     ]

@@ -91,7 +91,7 @@ class CurrentUserFormMixin:
 
 
 class HandleIntegrityErrorMixin:
-    integrity_error_fields = ("name",)
+    integrity_error_fields = ('name',)
 
     def form_valid(self, form):
         try:
@@ -100,7 +100,7 @@ class HandleIntegrityErrorMixin:
             for field in self.integrity_error_fields:
                 form.add_error(
                     field,
-                    f"This {field.replace('_', ' ')} is already in use.",
+                    f'This {field.replace("_", " ")} is already in use.',
                 )
             return self.form_invalid(form)
 

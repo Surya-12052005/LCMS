@@ -22,7 +22,9 @@ class Client(models.Model):
     email = models.EmailField(blank=True, db_index=True)
     address = models.TextField(blank=True)
     referred_by = models.CharField(
-        max_length=200, blank=True, null=True,
+        max_length=200,
+        blank=True,
+        null=True,
     )
 
     is_active = models.BooleanField(default=True)
@@ -37,14 +39,14 @@ class Client(models.Model):
 
         constraints = [
             models.UniqueConstraint(
-                fields=["user", "phone"],
-                condition=~models.Q(phone=""),
-                name="unique_client_phone",
+                fields=['user', 'phone'],
+                condition=~models.Q(phone=''),
+                name='unique_client_phone',
             ),
             models.UniqueConstraint(
-                fields=["user", "email"],
-                condition=~models.Q(email=""),
-                name="unique_client_email",
+                fields=['user', 'email'],
+                condition=~models.Q(email=''),
+                name='unique_client_email',
             ),
         ]
 
@@ -53,7 +55,7 @@ class Client(models.Model):
 
     def save(self, *args, **kwargs):
         self.name = self.name.strip()
-        self.email = (self.email or "").strip().lower()
+        self.email = (self.email or '').strip().lower()
         super().save(*args, **kwargs)
 
 
@@ -126,14 +128,14 @@ class Advocate(models.Model):
 
         constraints = [
             models.UniqueConstraint(
-                fields=["user", "phone"],
-                condition=~models.Q(phone=""),
-                name="unique_advocate_phone",
+                fields=['user', 'phone'],
+                condition=~models.Q(phone=''),
+                name='unique_advocate_phone',
             ),
             models.UniqueConstraint(
-                fields=["user", "email"],
-                condition=~models.Q(email=""),
-                name="unique_advocate_email",
+                fields=['user', 'email'],
+                condition=~models.Q(email=''),
+                name='unique_advocate_email',
             ),
         ]
 
@@ -142,7 +144,7 @@ class Advocate(models.Model):
 
     def save(self, *args, **kwargs):
         self.name = self.name.strip()
-        self.email = (self.email or "").strip().lower()
+        self.email = (self.email or '').strip().lower()
         super().save(*args, **kwargs)
 
 

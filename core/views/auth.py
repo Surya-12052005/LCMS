@@ -103,9 +103,9 @@ def calendar_events(request):
             user=request.user,
             next_hearing_date__isnull=False,
         )
-        .values("next_hearing_date")
-        .annotate(case_count=Count("id"))
-        .order_by("next_hearing_date")
+        .values('next_hearing_date')
+        .annotate(case_count=Count('id'))
+        .order_by('next_hearing_date')
     )
 
     if start and end:
@@ -115,9 +115,9 @@ def calendar_events(request):
 
     events = [
         {
-            "title": f'{item["case_count"]} Cases',
-            "start": item["next_hearing_date"].isoformat(),
-            "url": f"{reverse('case:list')}?hearing_date={item['next_hearing_date'].isoformat()}",
+            'title': f'{item["case_count"]} Cases',
+            'start': item['next_hearing_date'].isoformat(),
+            'url': f'{reverse("case:list")}?hearing_date={item["next_hearing_date"].isoformat()}',
         }
         for item in case_counts
     ]
