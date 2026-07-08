@@ -107,7 +107,7 @@ class ClientFilter(BaseNameStatusFilter):
         'name',
         'phone',
         'email',
-        'referred_person',
+        'referred_by',
     )
 
     class Meta:

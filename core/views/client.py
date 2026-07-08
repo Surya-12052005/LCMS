@@ -29,7 +29,7 @@ class ClientListView(ListView):
                 'phone',
                 'email',
                 'address',
-                'referred_person',
+                'referred_by',
                 'case_count',
                 'is_active',
             ],

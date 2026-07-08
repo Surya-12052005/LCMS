@@ -300,7 +300,61 @@ class HearingForm(forms.ModelForm):
         self.fields['case'].queryset = Case.objects.filter(user=user)
 
 
-class ClientForm(forms.ModelForm):
+class UserOwnedUniqueContactMixin:
+    unique_phone_field = "phone"
+    unique_email_field = "email"
+    unique_user_field = "user"
+
+    def __init__(self, *args, user, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        phone = (cleaned_data.get(self.unique_phone_field) or "").strip()
+        email = (cleaned_data.get(self.unique_email_field) or "").strip().lower()
+
+        model = self._meta.model
+
+        if phone:
+            qs = model.objects.filter(
+                **{
+                    self.unique_user_field: self.user,
+                    self.unique_phone_field: phone,
+                }
+            )
+
+            if self.instance.pk:
+                qs = qs.exclude(pk=self.instance.pk)
+
+            if qs.exists():
+                self.add_error(
+                    self.unique_phone_field,
+                    f'{model._meta.verbose_name} with this phone number already exists.',
+                )
+
+        if email:
+            qs = model.objects.filter(
+                **{
+                    self.unique_user_field: self.user,
+                    self.unique_email_field: email,
+                }
+            )
+
+            if self.instance.pk:
+                qs = qs.exclude(pk=self.instance.pk)
+
+            if qs.exists():
+                self.add_error(
+                    self.unique_email_field,
+                    f'{model._meta.verbose_name} with this email already exists.',
+                )
+
+        return cleaned_data
+
+
+class ClientForm(UserOwnedUniqueContactMixin, forms.ModelForm):
     class Meta:
         model = Client
         exclude = ['user']
@@ -311,12 +365,8 @@ class ClientForm(forms.ModelForm):
             'address': forms.Textarea(attrs={'rows': 3}),
         }
 
-    def __init__(self, *args, user=None, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.user = user
 
-
-class AdvocateForm(forms.ModelForm):
+class AdvocateForm(UserOwnedUniqueContactMixin, forms.ModelForm):
     class Meta:
         model = Advocate
         exclude = ['user']
@@ -326,10 +376,6 @@ class AdvocateForm(forms.ModelForm):
         widgets = {
             'address': forms.Textarea(attrs={'rows': 3}),
         }
-
-    def __init__(self, *args, user=None, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.user = user
 
 
 class PaymentForm(forms.ModelForm):
@@ -363,7 +409,7 @@ class UserOwnedUniqueNameMixin:
     unique_name_field = 'name'
     unique_user_field = 'user'
 
-    def __init__(self, *args, user=None, **kwargs):
+    def __init__(self, *args, user, **kwargs):
         super().__init__(*args, **kwargs)
         self.user = user
 

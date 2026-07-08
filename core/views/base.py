@@ -91,16 +91,17 @@ class CurrentUserFormMixin:
 
 
 class HandleIntegrityErrorMixin:
-    integrity_error_field = 'name'
+    integrity_error_fields = ("name",)
 
     def form_valid(self, form):
         try:
             return super().form_valid(form)
         except IntegrityError:
-            form.add_error(
-                self.integrity_error_field,
-                f'{self.model._meta.verbose_name} with this name already exists.',
-            )
+            for field in self.integrity_error_fields:
+                form.add_error(
+                    field,
+                    f"This {field.replace('_', ' ')} is already in use.",
+                )
             return self.form_invalid(form)
 
 

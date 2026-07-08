@@ -45,7 +45,7 @@ class ClientAdmin(admin.ModelAdmin):
         'phone',
         'email',
         'address',
-        'referred_person',
+        'referred_by',
         'case_count',
         'created_at',
     )

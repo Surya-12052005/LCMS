@@ -13,10 +13,10 @@
 </div>
 {{ form.address|as_crispy_field }}
 
-{% if form.referred_person %}
+{% if form.referred_by %}
 <div class="row">
     <div class="col-5">
-        {{ form.referred_person|as_crispy_field }}
+        {{ form.referred_by|as_crispy_field }}
     </div>
 </div>
 {% endif %}

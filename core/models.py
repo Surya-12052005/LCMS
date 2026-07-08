@@ -21,8 +21,8 @@ class Client(models.Model):
     )
     email = models.EmailField(blank=True, db_index=True)
     address = models.TextField(blank=True)
-    referred_person = models.CharField(
-        max_length=200, blank=True, null=True, verbose_name='Referred Person'
+    referred_by = models.CharField(
+        max_length=200, blank=True, null=True,
     )
 
     is_active = models.BooleanField(default=True)
@@ -35,25 +35,25 @@ class Client(models.Model):
         verbose_name = 'Client'
         verbose_name_plural = 'Clients'
 
-        indexes = [
-            models.Index(fields=['name']),
-            models.Index(fields=['phone']),
-            models.Index(fields=['email']),
-        ]
-
         constraints = [
             models.UniqueConstraint(
-                fields=['user', 'phone', 'email'],
-                name='unique_client_contact',
-                condition=~models.Q(phone='') & ~models.Q(email=''),
-            )
+                fields=["user", "phone"],
+                condition=~models.Q(phone=""),
+                name="unique_client_phone",
+            ),
+            models.UniqueConstraint(
+                fields=["user", "email"],
+                condition=~models.Q(email=""),
+                name="unique_client_email",
+            ),
         ]
 
     def __str__(self):
         return self.name
 
     def save(self, *args, **kwargs):
-        self.email = self.email.strip().lower()
+        self.name = self.name.strip()
+        self.email = (self.email or "").strip().lower()
         super().save(*args, **kwargs)
 
 
@@ -124,25 +124,25 @@ class Advocate(models.Model):
         verbose_name = 'Advocate'
         verbose_name_plural = 'Advocates'
 
-        indexes = [
-            models.Index(fields=['name']),
-            models.Index(fields=['phone']),
-            models.Index(fields=['email']),
-        ]
-
         constraints = [
             models.UniqueConstraint(
-                fields=['user', 'phone', 'email'],
-                name='unique_advocate_contact',
-                condition=~models.Q(phone='') & ~models.Q(email=''),
-            )
+                fields=["user", "phone"],
+                condition=~models.Q(phone=""),
+                name="unique_advocate_phone",
+            ),
+            models.UniqueConstraint(
+                fields=["user", "email"],
+                condition=~models.Q(email=""),
+                name="unique_advocate_email",
+            ),
         ]
 
     def __str__(self):
         return self.name
 
     def save(self, *args, **kwargs):
-        self.email = self.email.strip().lower()
+        self.name = self.name.strip()
+        self.email = (self.email or "").strip().lower()
         super().save(*args, **kwargs)
 
 

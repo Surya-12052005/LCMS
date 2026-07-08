@@ -270,7 +270,7 @@ class Command(BaseCommand):
                     phone=indian_mobile(),
                     email=fake.unique.email(),
                     address=fake.address(),
-                    referred_person=random.choice(
+                    referred_by=random.choice(
                         [
                             '',
                             '',
