@@ -2,8 +2,96 @@ from django.contrib.auth.models import User
 from django.db import models
 from django.db.models.functions import Lower
 
+# For custom user model
+# from django.contrib.auth import get_user_model
+
+# User = get_user_model()
+
 # ---------------------------------------------------------------------------
-# 1. CLIENT
+# Configurations Model
+# ---------------------------------------------------------------------------
+
+
+class BaseLookupModel(models.Model):
+    """
+    Abstract base class providing shared fields, unique constraints,
+    and data-sanitization logic for lookup models.
+    """
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='%(class)s',  # Dynamic related_name to avoid conflicts
+    )
+    name = models.CharField(max_length=200)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        abstract = True
+        ordering = ['name']
+        # Dynamic unique constraint per subclass model
+        constraints = [
+            models.UniqueConstraint(
+                Lower('name'),
+                'user',
+                name='unique_%(class)s_name',
+            )
+        ]
+
+    def __str__(self):
+        return self.name
+
+    def save(self, *args, **kwargs):
+        if self.name:
+            self.name = self.name.strip()
+        super().save(*args, **kwargs)
+
+
+# ---------------------------------------------------------------------------
+# CONCRETE MODELS
+# ---------------------------------------------------------------------------
+
+
+class HearingPurpose(BaseLookupModel):
+    class Meta(BaseLookupModel.Meta):
+        verbose_name = 'Hearing Purpose'
+        verbose_name_plural = 'Hearing Purposes'
+
+
+class Court(BaseLookupModel):
+    class Meta(BaseLookupModel.Meta):
+        verbose_name = 'Court'
+        verbose_name_plural = 'Courts'
+
+
+class CaseType(BaseLookupModel):
+    class Meta(BaseLookupModel.Meta):
+        verbose_name = 'Case Type'
+        verbose_name_plural = 'Case Types'
+
+
+class ExpenseType(BaseLookupModel):
+    class Meta(BaseLookupModel.Meta):
+        verbose_name = 'Expense Type'
+        verbose_name_plural = 'Expense Types'
+
+
+class PoliceStation(BaseLookupModel):
+    class Meta(BaseLookupModel.Meta):
+        verbose_name = 'Police Station'
+        verbose_name_plural = 'Police Stations'
+
+
+class ClientSide(BaseLookupModel):
+    class Meta(BaseLookupModel.Meta):
+        verbose_name = 'Client Side'
+        verbose_name_plural = 'Client Sides'
+
+
+# ---------------------------------------------------------------------------
+# CLIENT
 # ---------------------------------------------------------------------------
 
 
@@ -60,44 +148,7 @@ class Client(models.Model):
 
 
 # ---------------------------------------------------------------------------
-# 2. COURT
-# ---------------------------------------------------------------------------
-
-
-class Court(models.Model):
-    user = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE,
-        related_name='courts',
-    )
-    name = models.CharField(max_length=200)
-
-    is_active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    def save(self, *args, **kwargs):
-        self.name = self.name.strip()
-        super().save(*args, **kwargs)
-
-    class Meta:
-        ordering = ['name']
-        verbose_name = 'Court'
-        verbose_name_plural = 'Courts'
-        constraints = [
-            models.UniqueConstraint(
-                Lower('name'),
-                'user',
-                name='unique_court_name',
-            )
-        ]
-
-    def __str__(self):
-        return self.name
-
-
-# ---------------------------------------------------------------------------
-# 3. ADVOCATE
+# ADVOCATE
 # ---------------------------------------------------------------------------
 
 
@@ -149,155 +200,7 @@ class Advocate(models.Model):
 
 
 # ---------------------------------------------------------------------------
-# 4. CASE TYPE
-# ---------------------------------------------------------------------------
-
-
-class CaseType(models.Model):
-    user = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE,
-        related_name='case_types',
-    )
-    name = models.CharField(max_length=200)
-
-    is_active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    def save(self, *args, **kwargs):
-        self.name = self.name.strip()
-        super().save(*args, **kwargs)
-
-    class Meta:
-        ordering = ['name']
-        verbose_name = 'Case Type'
-        verbose_name_plural = 'Case Types'
-        constraints = [
-            models.UniqueConstraint(
-                Lower('name'),
-                'user',
-                name='unique_case_type_name',
-            )
-        ]
-
-    def __str__(self):
-        return self.name
-
-
-# ---------------------------------------------------------------------------
-# 5. CLIENT SIDE
-# ---------------------------------------------------------------------------
-
-
-class ClientSide(models.Model):
-    user = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE,
-        related_name='client_sides',
-    )
-    name = models.CharField(max_length=200)
-
-    is_active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    def save(self, *args, **kwargs):
-        self.name = self.name.strip()
-        super().save(*args, **kwargs)
-
-    class Meta:
-        ordering = ['name']
-        verbose_name = 'Client Side'
-        verbose_name_plural = 'Client Sides'
-        constraints = [
-            models.UniqueConstraint(
-                Lower('name'),
-                'user',
-                name='unique_client_side_name',
-            )
-        ]
-
-    def __str__(self):
-        return self.name
-
-
-# ---------------------------------------------------------------------------
-# 6. POLICE STATION
-# ---------------------------------------------------------------------------
-
-
-class PoliceStation(models.Model):
-    user = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE,
-        related_name='police_stations',
-    )
-    name = models.CharField(max_length=200)
-
-    is_active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    def save(self, *args, **kwargs):
-        self.name = self.name.strip()
-        super().save(*args, **kwargs)
-
-    class Meta:
-        ordering = ['name']
-        verbose_name = 'Police Station'
-        verbose_name_plural = 'Police Stations'
-        constraints = [
-            models.UniqueConstraint(
-                Lower('name'),
-                'user',
-                name='unique_police_station_name',
-            )
-        ]
-
-    def __str__(self):
-        return self.name
-
-
-# ---------------------------------------------------------------------------
-# 8. HEARING PURPOSE
-# ---------------------------------------------------------------------------
-
-
-class HearingPurpose(models.Model):
-    user = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE,
-        related_name='hearing_purposes',
-    )
-    name = models.CharField(max_length=200)
-
-    is_active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    def save(self, *args, **kwargs):
-        self.name = self.name.strip()
-        super().save(*args, **kwargs)
-
-    class Meta:
-        ordering = ['name']
-        verbose_name = 'Hearing Purpose'
-        verbose_name_plural = 'Hearing Purposes'
-        constraints = [
-            models.UniqueConstraint(
-                Lower('name'),
-                'user',
-                name='unique_hearing_purpose_name',
-            )
-        ]
-
-    def __str__(self):
-        return self.name
-
-
-# ---------------------------------------------------------------------------
-# 7. CASE
+# CASE
 # ---------------------------------------------------------------------------
 
 
@@ -515,7 +418,7 @@ class Case(models.Model):
 
 
 # ---------------------------------------------------------------------------
-# 7B. CASE CLIENT (through-table for Case <-> Client many-to-many)
+# CASE CLIENT (through-table for Case <-> Client many-to-many)
 # ---------------------------------------------------------------------------
 
 
@@ -558,7 +461,7 @@ class CaseClient(models.Model):
 
 
 # ---------------------------------------------------------------------------
-# 7C. CASE ADVOCATE (through-table for Case <-> Advocate many-to-many)
+# CASE ADVOCATE (through-table for Case <-> Advocate many-to-many)
 # ---------------------------------------------------------------------------
 
 
@@ -601,7 +504,7 @@ class CaseAdvocate(models.Model):
 
 
 # ---------------------------------------------------------------------------
-# 8A. HEARING
+# HEARING
 # ---------------------------------------------------------------------------
 
 
@@ -661,7 +564,7 @@ class Hearing(models.Model):
 
 
 # ---------------------------------------------------------------------------
-# 9. PAYMENT
+# PAYMENT
 # ---------------------------------------------------------------------------
 
 
@@ -709,44 +612,7 @@ class Payment(models.Model):
 
 
 # ---------------------------------------------------------------------------
-# 10. EXPENSE TYPE
-# ---------------------------------------------------------------------------
-
-
-class ExpenseType(models.Model):
-    user = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE,
-        related_name='expense_types',
-    )
-    name = models.CharField(max_length=200)
-
-    is_active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    def save(self, *args, **kwargs):
-        self.name = self.name.strip()
-        super().save(*args, **kwargs)
-
-    class Meta:
-        ordering = ['name']
-        verbose_name = 'Expense Type'
-        verbose_name_plural = 'Expense Types'
-        constraints = [
-            models.UniqueConstraint(
-                Lower('name'),
-                'user',
-                name='unique_expense_type_name',
-            )
-        ]
-
-    def __str__(self):
-        return self.name
-
-
-# ---------------------------------------------------------------------------
-# 10. EXPENSE
+# EXPENSE
 # ---------------------------------------------------------------------------
 
 
